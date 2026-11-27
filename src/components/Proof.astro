@@ -1,6 +1,13 @@
 ---
 // Referencie: značky, weby a nástroje. Dáta sú v src/data/proof.ts.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { clients, sites, tools } from '../data/proof';
+
+const shown = sites.filter((site) => !site.hidden);
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/references/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+});
 ---
 
 <section class="section wrap" aria-labelledby="h-clients">
@@ -30,30 +37,63 @@ import { clients, sites, tools } from '../data/proof';
 
 <section class="section section--end wrap" aria-labelledby="h-sites">
   <h2 class="intro" id="h-sites">Weby, ktoré sme postavili.</h2>
-  <ul class="sites" data-reveal="children">
+  <ol class="cases">
     {
-      sites.map((site) => (
-        <li>
-          {site.href ? (
-            <a class="site" href={site.href} target="_blank" rel="noopener">
-              <i class="cross" style="left:-6px;top:-6px" />
-              <i class="cross" style="right:-6px;bottom:-6px" />
-              <span class="lab">{site.note}</span>
-              <b>{site.name}</b>
-              <span class="go" aria-hidden="true">↗</span>
-            </a>
-          ) : (
-            <div class="site site--soon">
-              <i class="cross" style="left:-6px;top:-6px" />
-              <i class="cross" style="right:-6px;bottom:-6px" />
-              <span class="lab">{site.note}</span>
-              <b>{site.name}</b>
-            </div>
-          )}
-        </li>
-      ))
+      shown.map((site, i) => {
+        const img = site.shot ? shots[`../assets/references/${site.shot}`]?.default : undefined;
+        const Tag = site.soon ? 'div' : 'a';
+        const link = site.soon ? {} : { href: site.href, target: '_blank', rel: 'noopener' };
+        return (
+          <li data-reveal>
+            <Tag class:list={['case', { 'case--soon': site.soon }]} {...link}>
+              <div class="case__frame">
+                <i class="cross" style="left:-6px;top:-6px" />
+                <i class="cross" style="right:-6px;bottom:-6px" />
+                <div class="case__bar" aria-hidden="true">
+                  <span class="case__dots" />
+                  <span class="lab">{site.href.replace(/^https?:\/\//, '')}</span>
+                </div>
+                <div class="case__view">
+                  {img ? (
+                    <Image
+                      src={img}
+                      alt=""
+                      widths={[640, 960, 1440, 1920]}
+                      sizes="(min-width: 56rem) 58vw, calc(100vw - 2rem)"
+                      format="webp"
+                      quality={78}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="case__draft">
+                      <span class="lab">Náhľad doplníme</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div class="case__text">
+                <span class="lab">
+                  {String(i + 1).padStart(2, '0')}
+                  {site.year && ` · ${site.year}`}
+                  {site.soon && ' · Pred spustením'}
+                </span>
+                <h3>
+                  {site.name}
+                  {!site.soon && <span class="go" aria-hidden="true">↗</span>}
+                </h3>
+                <p>{site.summary}</p>
+                <ul class="case__work" aria-label="Čo sme robili">
+                  {site.work.map((w) => (
+                    <li class="lab">{w}</li>
+                  ))}
+                </ul>
+              </div>
+            </Tag>
+          </li>
+        );
+      })
     }
-  </ul>
+  </ol>
 </section>
 
 <style>
@@ -132,51 +172,134 @@ import { clients, sites, tools } from '../data/proof';
     }
   }
 
-  .sites {
+  /* Weby: rámček prehliadača so screenshotom a popis */
+  .cases {
     display: grid;
-    gap: 1.25rem;
+    border-top: 1px solid var(--ink);
   }
-  .site {
-    position: relative;
+  .cases > li {
+    border-bottom: 1px solid var(--hair);
+  }
+  .case {
     display: grid;
-    gap: 0.6rem;
-    align-content: space-between;
-    min-height: clamp(9rem, 22vw, 15rem);
-    padding: clamp(1rem, 2.5vw, 1.75rem);
-    border: 1px solid var(--ink);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    padding-block: clamp(1.5rem, 4vw, 3.5rem);
     text-decoration: none;
-    transition:
-      background-color 0.3s,
-      color 0.3s;
+    color: inherit;
   }
-  .site b {
+  .case__frame {
+    position: relative;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .case__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    height: 2rem;
+    padding-inline: 0.75rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  .case__bar .lab {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .case__dots,
+  .case__dots::before,
+  .case__dots::after {
+    display: block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+  }
+  .case__dots {
+    position: relative;
+    margin-right: 22px;
+  }
+  .case__dots::before,
+  .case__dots::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+  }
+  .case__dots::before {
+    left: 10px;
+  }
+  .case__dots::after {
+    left: 21px;
+  }
+  .case__view {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .case__view img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    transition: object-position 6s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  a.case:hover .case__view img,
+  a.case:focus-visible .case__view img {
+    object-position: 50% 100%;
+  }
+  /* Bez screenshotu: prázdne pole ako na výkrese */
+  .case__draft {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 0.5px), var(--hair) 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--hair) 50%, transparent calc(50% + 0.5px));
+  }
+  .case__draft .lab {
+    padding: 0.35rem 0.6rem;
+    background: var(--paper);
+  }
+
+  .case__text {
+    display: grid;
+    align-content: end;
+    gap: 0.75rem;
+  }
+  .case h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
     font-size: var(--step-2);
-    font-weight: 360;
-    line-height: 1.04;
-    letter-spacing: -0.022em;
     overflow-wrap: anywhere;
   }
-  .site .go {
-    position: absolute;
-    right: clamp(1rem, 2.5vw, 1.75rem);
-    top: clamp(0.8rem, 2vw, 1.4rem);
+  .case .go {
+    flex: none;
     font-size: var(--step-1);
     transition: transform 0.3s var(--ease);
   }
-  a.site:hover {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  a.site:hover .lab {
-    color: var(--inv-mid);
-  }
-  a.site:hover .go {
+  a.case:hover .go {
     transform: translate(0.2rem, -0.2rem);
   }
-  .site--soon {
+  .case p {
+    max-width: 28em;
+    color: var(--mid);
+  }
+  .case__work {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+  .case__work li {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--hair);
+    color: var(--ink);
+  }
+  .case--soon .case__frame {
     border-style: dashed;
     border-color: var(--mid);
-    color: var(--mid);
   }
 
   @media (min-width: 56rem) {
@@ -191,8 +314,8 @@ import { clients, sites, tools } from '../data/proof';
       padding-left: 1.5rem;
       border-left: 1px solid var(--hair);
     }
-    .sites {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .case {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -204,6 +327,9 @@ import { clients, sites, tools } from '../data/proof';
     }
     .tape__run[aria-hidden] {
       display: none;
+    }
+    .case__view img {
+      transition: none;
     }
   }
 </style>

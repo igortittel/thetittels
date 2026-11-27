@@ -18,6 +18,7 @@ npm run build    # produkčný build
 | Služby (texty, FAQ, poradie = poradie dielov stroja) | `src/data/services.ts` |
 | Dopyt (problémy, roly, otázky) | `src/data/assessment.ts` |
 | Referencie (značky, weby, nástroje) | `src/data/proof.ts` |
+| Screenshoty webov v referenciách | `src/assets/references/` (`npm run shots`) |
 | Pohyb pri skrolovaní (GSAP) | `src/scripts/motion.ts` |
 | 3D stroj na úvode (tvary dielov) | `src/scripts/machine.ts` |
 | Články | `src/content/blog/*.md` |
@@ -25,6 +26,14 @@ npm run build    # produkčný build
 
 Nový článok je nový `.md` súbor v `src/content/blog/` s hlavičkou `title`, `description`, `date`.
 S `draft: true` sa nezverejní.
+
+## Referencie webov
+
+Každý web v `src/data/proof.ts` má doménu, jednu vetu o projekte, štítky s tým, čo sme robili,
+a screenshot. S `hidden: true` sa nezobrazí, so `soon: true` sa ukáže bez odkazu ako pripravovaný.
+
+Screenshoty vyrobí `npm run shots` (stačí raz predtým `npm i --no-save playwright && npx playwright install chromium`),
+pre jeden web `npm run shots -- btw.sk`. Uložia sa do `src/assets/references/` a pri builde sa zmenšia do WebP.
 
 ## Premenné prostredia (Vercel)
 
