@@ -300,15 +300,17 @@ export function mountAssembly({
     });
     axisMaterial.opacity = 0.15 + explode * 0.4;
 
-    // Kamera: v úvode bližšie k zloženému stroju, pri dieloch prípadne sleduje aktívny diel.
-    let zoomTarget = 1 + (introZoom - 1) * (1 - explode);
-    let shiftTarget = introLift + (lift - introLift) * explode;
-    if (single && explode > 0.5) {
-      if (follow) zoomTarget = follow;
-      shiftTarget = lift - heights[active] * track;
-    }
-    zoom += (zoomTarget - zoom) * 0.08;
-    shift += (shiftTarget - shift) * 0.08;
+    // Kamera sa počíta priamo zo skrolovania, nie z krokov, aby nikde neskočila.
+    // `focus` je plynulá poloha v poradí služieb (0 = prvá); pri každej službe chvíľu postojí.
+    const u = Math.max(0, Math.min(PART_COUNT, ((p - 0.08) / 0.84) * PART_COUNT)) - 0.5;
+    const base = Math.max(0, Math.min(PART_COUNT - 1, Math.floor(u)));
+    const focus = Math.min(PART_COUNT - 1, base + smooth(0.3, 0.7, u - base));
+    // Výška sledovaného miesta v stroji: služby idú zhora nadol, diel 7 je hore.
+    const focusY = (PART_COUNT - 1 - focus - 3.5) * gap;
+    const zoomTarget = introZoom + ((follow ?? 1) - introZoom) * explode;
+    const shiftTarget = introLift + (lift - focusY * track - introLift) * explode;
+    zoom += (zoomTarget - zoom) * 0.12;
+    shift += (shiftTarget - shift) * 0.12;
     if (Math.abs(stage.camera.zoom - zoom) > 1e-4) {
       stage.camera.zoom = zoom;
       stage.camera.updateProjectionMatrix();

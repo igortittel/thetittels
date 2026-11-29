@@ -91,6 +91,13 @@ import { services } from '../data/services';
       return span > 0 ? Math.max(0, Math.min(1, -rect.top / span)) : 0;
     };
 
+    // Variant A: úvodný text sa stráca v tempe, v akom sa stroj rozkladá (stroj sa rozloží do 8 % skrolovania).
+    if (section.dataset.v === 'a') {
+      const fade = () => section.style.setProperty('--intro', String(Math.max(0, 1 - progress() / 0.05)));
+      addEventListener('scroll', fade, { passive: true });
+      fade();
+    }
+
     const variant = section.dataset.v;
     const camera =
       variant === 'a'
@@ -337,6 +344,10 @@ import { services } from '../data/services';
     bottom: auto;
     padding-top: 5rem;
     background: linear-gradient(to top, transparent, var(--paper) 4rem);
+  }
+  .mech[data-v='a']:global(.is-intro) .panel {
+    opacity: var(--intro, 1);
+    transform: translateY(calc((1 - var(--intro, 1)) * -1.5rem));
   }
   .mech[data-v='a']:global(.is-intro) .panel .actions,
   .mech[data-v='a']:global(.is-intro) .rail {
