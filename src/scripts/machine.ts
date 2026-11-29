@@ -22,6 +22,8 @@ import {
 const INK = 0x0f0f0f;
 const PAPER = 0xf0f0f0;
 export const PART_COUNT = 8;
+/** Ktorý diel stroja patrí službe s daným poradím. Diely sú v stroji zdola nahor, služby zhora nadol. */
+export const partFor = (service: number) => PART_COUNT - 1 - service;
 
 type Hole = [radius: number, x: number, y: number];
 type Part = { group: Group; material: LineBasicMaterial; spin: number };
@@ -283,14 +285,16 @@ export function mountAssembly({
     stage.root.rotation.x = stage.tilt * 0.6;
 
     const single = step >= 0 && step < PART_COUNT;
+    // Služby idú zhora nadol: prvá je najvyšší diel, aby sa stroj pri skrolovaní hýbal s prstom.
+    const active = single ? partFor(step) : -1;
     parts.forEach((part, i) => {
       const y = (i - 3.5) * gap;
       heights[i] = heights[i] === undefined ? y : heights[i] + (y - heights[i]) * 0.18;
       part.group.position.y = heights[i];
       if (!reduce) part.group.rotation.y = part.spin * t * (1 - explode * 0.7);
-      const opacity = !single || i === step ? 1 : 0.2;
+      const opacity = !single || i === active ? 1 : 0.2;
       part.material.opacity += (opacity - part.material.opacity) * 0.14;
-      const scale = single && i === step ? 1.06 : 1;
+      const scale = single && i === active ? 1.06 : 1;
       part.group.scale.x += (scale - part.group.scale.x) * 0.14;
       part.group.scale.z = part.group.scale.x;
     });
@@ -301,7 +305,7 @@ export function mountAssembly({
     let shiftTarget = introLift + (lift - introLift) * explode;
     if (single && explode > 0.5) {
       if (follow) zoomTarget = follow;
-      shiftTarget = lift - heights[step] * track;
+      shiftTarget = lift - heights[active] * track;
     }
     zoom += (zoomTarget - zoom) * 0.08;
     shift += (shiftTarget - shift) * 0.08;
@@ -313,7 +317,7 @@ export function mountAssembly({
     stage.renderer.render(stage.scene, stage.camera);
 
     if (single && explode > 0.6) {
-      parts[step].group.getWorldPosition(point);
+      parts[active].group.getWorldPosition(point);
       point.project(stage.camera);
       onAnchor({ x: (point.x * 0.5 + 0.5) * stage.size.w, y: (-point.y * 0.5 + 0.5) * stage.size.h }, step);
     } else {
@@ -328,7 +332,7 @@ export function mountPart(canvas: HTMLCanvasElement, host: HTMLElement, index: n
   const stage = createStage(canvas, host, 1.85, 2.35);
   if (!stage) return false;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const part = buildPart(index);
+  const part = buildPart(partFor(index));
   stage.root.add(part.group);
   loop(host, () => {
     if (!stage.dragging && !reduce) stage.yaw += 0.004;
