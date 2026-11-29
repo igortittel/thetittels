@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Part from '../../components/Part.astro';
+import Journey from '../../components/Journey.astro';
 import { services, type Service } from '../../data/services';
 import { site } from '../../data/site';
 
@@ -107,8 +108,10 @@ const schema = [
     </ul>
   </section>
 
+  {service.focus?.ring && <Journey {...service.focus} />}
+
   {
-    service.focus && (
+    service.focus && !service.focus.ring && (
       <section class="section wrap focus" aria-labelledby="h-focus">
         <div class="focus__head">
           <h2 id="h-focus">{service.focus.title}</h2>

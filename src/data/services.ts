@@ -10,7 +10,8 @@ export type Service = {
   get: string[];
   faq: { q: string; a: string }[];
   // Voliteľná sekcia navyše: téma, ktorú služba pokrýva do hĺbky.
-  focus?: { title: string; lead: string; items: { title: string; text: string }[] };
+  // `ring`: kroky idú dookola, zobrazia sa ako kruh, ktorý sa otáča pri skrolovaní.
+  focus?: { title: string; lead: string; items: { title: string; text: string }[]; ring?: boolean };
 };
 
 export const services: Service[] = [
@@ -268,6 +269,7 @@ export const services: Service[] = [
     ],
     focus: {
       title: 'Cesta zákazníka dookola',
+      ring: true,
       lead: 'Každý krok vidíme ako súčasť jednej cesty. To, čo sa stalo v jednom kanáli, určuje, čo zákazník dostane v ďalšom.',
       items: [
         { title: 'Uvidí reklamu', text: 'Kampaň osloví ľudí, ktorí sú vašimi zákazníkmi najbližšie.' },
