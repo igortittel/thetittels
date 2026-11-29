@@ -66,7 +66,11 @@ import { services } from '../data/services';
 <script is:inline>
   // Rozloženie pre stroj sa zapne ešte pred prvým vykreslením, aby stránka nepreskočila.
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
-    document.querySelector('[data-mech]').classList.add('is-live');
+    var mech = document.querySelector('[data-mech]');
+    mech.classList.add('is-live');
+    // Ukážka mobilných variantov: ?v=a (stroj cez celú obrazovku) alebo ?v=b (kamera sleduje diel).
+    var v = new URLSearchParams(location.search).get('v');
+    if ((v === 'a' || v === 'b') && matchMedia('(max-width: 59.99rem)').matches) mech.dataset.v = v;
   }
 </script>
 
@@ -87,13 +91,27 @@ import { services } from '../data/services';
       return span > 0 ? Math.max(0, Math.min(1, -rect.top / span)) : 0;
     };
 
+    const variant = section.dataset.v;
+    const camera =
+      variant === 'a'
+        ? { introZoom: 1.3, introLift: -1.6, lift: 1.3, track: 0.75 }
+        : variant === 'b'
+          ? { introZoom: 1.9, follow: 2.4, track: 1 }
+          : {};
+    let seen = false;
+
     import('../scripts/machine')
       .then(({ mountAssembly }) => {
         const ok = mountAssembly({
           canvas,
           host: view,
           progress,
+          ...camera,
           onStep(step) {
+            section.classList.toggle('is-intro', step < 0);
+            // Variant B: krátke ťuknutie pri prechode na ďalší diel (kde to prehliadač dovolí).
+            if (variant === 'b' && seen && step >= 0 && 'vibrate' in navigator) navigator.vibrate(8);
+            seen = true;
             items.forEach((el) => {
               const on = Number(el.dataset.item) === step;
               el.classList.toggle('is-on', on);
@@ -293,6 +311,62 @@ import { services } from '../data/services';
     left: var(--gutter);
     bottom: 1rem;
     pointer-events: none;
+  }
+
+  /* Variant A (mobil): stroj cez celú obrazovku, text ako pás dole, nadpis úvodu hore. */
+  .mech[data-v='a']:global(.is-live) .stage {
+    display: block;
+    position: sticky;
+  }
+  .mech[data-v='a'] .view {
+    position: absolute;
+    inset: 3.75rem 0 0 0;
+  }
+  .mech[data-v='a'] .panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    min-height: 0;
+    padding: 3rem var(--gutter) 1rem;
+    background: linear-gradient(to bottom, transparent, var(--paper) 2.75rem);
+  }
+  .mech[data-v='a']:global(.is-intro) .panel {
+    top: 0;
+    bottom: auto;
+    padding-top: 5rem;
+    background: linear-gradient(to top, transparent, var(--paper) 4rem);
+  }
+  .mech[data-v='a']:global(.is-intro) .panel .actions,
+  .mech[data-v='a']:global(.is-intro) .rail {
+    display: none;
+  }
+  .mech[data-v='a'] .item dl > div:first-child {
+    display: none;
+  }
+  .mech[data-v='a'] .item .actions {
+    margin-top: 0;
+  }
+  .mech[data-v='a'] .more {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.9rem;
+    font-size: var(--step--1);
+  }
+  .mech[data-v='a'] .item dt {
+    display: none;
+  }
+  .mech[data-v='a'] .scrollhint {
+    bottom: 1.25rem;
+    z-index: 3;
+  }
+  .mech[data-v='a'] .tag {
+    z-index: 1;
+  }
+
+  /* Variant B (mobil): kratšie skrolovanie, kamera sleduje aktívny diel. */
+  .mech[data-v='b']:global(.is-live) {
+    height: 560vh;
   }
 
   @media (max-width: 59.99rem) {

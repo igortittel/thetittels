@@ -223,9 +223,30 @@ export type AssemblyOptions = {
   onStep: (step: number) => void;
   /** Poloha aktívneho dielu na plátne v pixeloch, alebo null. */
   onAnchor: (point: { x: number; y: number } | null, step: number) => void;
+  /** Priblíženie zloženého stroja v úvode (1 = bez priblíženia). */
+  introZoom?: number;
+  /** Posun stroja nahor v jednotkách scény, napr. aby nebol pod textom. */
+  lift?: number;
+  /** Posun stroja v úvode, keď je zložený (predvolene rovnaký ako `lift`). */
+  introLift?: number;
+  /** Ak je nastavené, kamera priblíži aktívny diel touto hodnotou. */
+  follow?: number;
+  /** Ako veľmi sa kamera posunie k aktívnemu dielu (0 = vôbec, 1 = diel v strede). */
+  track?: number;
 };
 
-export function mountAssembly({ canvas, host, progress, onStep, onAnchor }: AssemblyOptions) {
+export function mountAssembly({
+  canvas,
+  host,
+  progress,
+  onStep,
+  onAnchor,
+  introZoom = 1,
+  lift = 0,
+  introLift = lift,
+  follow,
+  track = 0,
+}: AssemblyOptions) {
   const stage = createStage(canvas, host, 4.9, 2.9);
   if (!stage) return false;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,6 +265,8 @@ export function mountAssembly({ canvas, host, progress, onStep, onAnchor }: Asse
   let last = -2;
   const heights: number[] = [];
   const point = new Vector3();
+  let zoom = introZoom;
+  let shift = introLift;
 
   loop(host, (t) => {
     const p = progress();
@@ -272,6 +295,21 @@ export function mountAssembly({ canvas, host, progress, onStep, onAnchor }: Asse
       part.group.scale.z = part.group.scale.x;
     });
     axisMaterial.opacity = 0.15 + explode * 0.4;
+
+    // Kamera: v úvode bližšie k zloženému stroju, pri dieloch prípadne sleduje aktívny diel.
+    let zoomTarget = 1 + (introZoom - 1) * (1 - explode);
+    let shiftTarget = introLift + (lift - introLift) * explode;
+    if (single && explode > 0.5) {
+      if (follow) zoomTarget = follow;
+      shiftTarget = lift - heights[step] * track;
+    }
+    zoom += (zoomTarget - zoom) * 0.08;
+    shift += (shiftTarget - shift) * 0.08;
+    if (Math.abs(stage.camera.zoom - zoom) > 1e-4) {
+      stage.camera.zoom = zoom;
+      stage.camera.updateProjectionMatrix();
+    }
+    stage.root.position.y = shift;
     stage.renderer.render(stage.scene, stage.camera);
 
     if (single && explode > 0.6) {
