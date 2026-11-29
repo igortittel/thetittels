@@ -82,8 +82,8 @@ export const roles: Role[] = [
   },
   {
     id: 'ops',
-    title: 'Konzultant pre procesy a AI',
-    text: 'Nájdeme, kde váš tím stráca hodiny, a opakovanú prácu prenecháme automatizácii a AI agentom.',
+    title: 'Špecialista na procesy a AI',
+    text: 'Nájdeme, kde váš tím stráca hodiny, a automatizácie aj AI agentov rovno postavíme a zavedieme do praxe.',
     services: ['automatizacia-procesov', 'ai'],
   },
   {

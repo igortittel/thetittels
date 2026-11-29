@@ -6,17 +6,20 @@ const year = new Date().getFullYear();
 const cta = !Astro.url.pathname.startsWith('/kontakt/');
 ---
 
+{
+  cta && (
+    <section class="cta" aria-label="Kontakt">
+      <div class="wrap">
+        <p class="cta__big">Napíšte, ktorý diel u vás drhne.</p>
+        <p class="cta__go"><a class="btn" href="/kontakt/">Napísať správu</a></p>
+      </div>
+    </section>
+  )
+}
+
 <footer class="foot inv">
   <div class="wrap">
-    {
-      cta && (
-        <div class="foot__cta">
-          <p class="foot__big">Napíšte, ktorý diel u vás drhne.</p>
-          <p class="foot__mail"><a class="btn btn--line" href="/kontakt/">Napísať správu</a></p>
-        </div>
-      )
-    }
-    <div class="foot__cols" class:list={{ 'foot__cols--top': !cta }}>
+    <div class="foot__cols">
       <nav aria-label="Služby">
         <h2 class="lab">Služby</h2>
         <ul>
@@ -37,13 +40,11 @@ const cta = !Astro.url.pathname.startsWith('/kontakt/');
 </footer>
 
 <style>
-  .foot {
-    padding-block: var(--section) 2.5rem;
+  .cta {
+    padding-block: var(--section);
+    border-top: 1px solid var(--ink);
   }
-  .foot :focus-visible {
-    outline-color: var(--paper);
-  }
-  .foot__big {
+  .cta__big {
     font-size: var(--step-3);
     font-weight: 360;
     line-height: 1.06;
@@ -51,26 +52,20 @@ const cta = !Astro.url.pathname.startsWith('/kontakt/');
     max-width: 14em;
     text-wrap: balance;
   }
-  .foot__mail {
+  .cta__go {
     margin-top: 1.75rem;
-    font-size: var(--step-1);
   }
-  .foot__mail .btn {
-    color: var(--paper);
-    border-color: var(--paper);
+
+  .foot {
+    padding-block: clamp(3rem, 6vw, 5rem) 2.5rem;
+  }
+  .foot :focus-visible {
+    outline-color: var(--paper);
   }
   .foot__cols {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
     gap: 2.5rem;
-    margin-top: clamp(3rem, 7vw, 6rem);
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--inv-hair);
-  }
-  .foot__cols--top {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
   }
   h2 {
     margin-bottom: 0.75rem;
