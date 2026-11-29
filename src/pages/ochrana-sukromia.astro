@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { site } from '../data/site';
 ---
 
 <!-- Miesta v [hranatých zátvorkách] treba doplniť. Kým nie sú doplnené, stránka má noindex. -->
@@ -19,8 +18,8 @@ import { site } from '../data/site';
       <h2>Prevádzkovateľ</h2>
       <p>
         Prevádzkovateľom osobných údajov je [obchodné meno], so sídlom [adresa], IČO [IČO], zapísaný v [register]
-        (ďalej „my“). Vo veciach osobných údajov nám napíšte na
-        <a href={`mailto:${site.email}`}>{site.email}</a>.
+        (ďalej „my“). Vo veciach osobných údajov nám napíšte cez
+        <a href="/kontakt/">kontaktný formulár</a>.
       </p>
 
       <h2>Aké údaje spracúvame a prečo</h2>
@@ -83,7 +82,7 @@ import { site } from '../data/site';
         <li>kedykoľvek odvolať súhlas, ak je spracúvanie založené na ňom.</li>
       </ul>
       <p>
-        Stačí napísať na <a href={`mailto:${site.email}`}>{site.email}</a>, odpovieme do 30 dní. Ak si myslíte, že s
+        Stačí napísať cez <a href="/kontakt/">kontaktný formulár</a>, odpovieme do 30 dní. Ak si myslíte, že s
         vašimi údajmi nenakladáme správne, môžete podať návrh na začatie konania na Úrade na ochranu osobných údajov
         Slovenskej republiky.
       </p>

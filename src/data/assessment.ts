@@ -11,11 +11,15 @@ export const problems: Problem[] = [
   { id: 't2', label: 'E-shop nemá poriadne meranie nákupov', phrase: 'e-shop nemá poriadne meranie', services: ['nastavenie-trackingu'] },
   { id: 'a1', label: 'Zákazníci nakúpia raz a nevrátia sa', phrase: 'zákazníci sa nevracajú', services: ['marketingova-automatizacia'] },
   { id: 'a2', label: 'Všetkým posielame ten istý e-mail', phrase: 'všetkým posielame to isté', services: ['marketingova-automatizacia'] },
-  { id: 'o1', label: 'E-mail, SMS a obchod idú každý po svojom', phrase: 'kanály idú každý po svojom', services: ['omnichannel'] },
+  { id: 'a3', label: 'Zákazníkov oslovujeme len e-mailom', phrase: 'oslovujeme len e-mailom', services: ['marketingova-automatizacia'] },
+  { id: 'o1', label: 'Reklama, web, e-mail a obchod idú každý po svojom', phrase: 'kanály idú každý po svojom', services: ['omnichannel'] },
+  { id: 'o2', label: 'Nevidíme celú cestu zákazníka od reklamy po ďalší nákup', phrase: 'nevidíme celú cestu zákazníka', services: ['omnichannel', 'marketingova-automatizacia'] },
   { id: 'p1', label: 'Veľa vecí robíme ručne a dookola', phrase: 'veľa robíme ručne', services: ['automatizacia-procesov'] },
   { id: 'i1', label: 'AI skúšame, ale v práci nám nepomáha', phrase: 'AI nám v práci nepomáha', services: ['ai'] },
+  { id: 'i2', label: 'Chceme AI agenta, ktorý vybaví opakované úlohy', phrase: 'chceme AI agenta', services: ['ai', 'automatizacia-procesov'] },
   { id: 'w1', label: 'Web je pomalý a ťažko sa upravuje', phrase: 'web je pomalý', services: ['web-development'] },
   { id: 'w2', label: 'Potrebujeme nový web alebo e-shop', phrase: 'potrebujeme nový web', services: ['web-development'] },
+  { id: 'w3', label: 'Nevieme, či je web bezpečný a aktuálny', phrase: 'nevieme, či je web bezpečný', services: ['web-development'] },
   { id: 'b1', label: 'Značka vyzerá všade inak', phrase: 'značka vyzerá všade inak', services: ['brand'] },
   // Tieto dve nemajú konkrétnu službu, vedú rovno k role.
   { id: 's1', label: 'Chýba nám marketingová stratégia a plán', phrase: 'nemáme stratégiu ani plán', services: [], role: 'strateg' },
@@ -49,13 +53,13 @@ export const roles: Role[] = [
   {
     id: 'automation',
     title: 'Špecialista na automatizáciu',
-    text: 'Postavíme scenáre, ktoré sa o zákazníka starajú samy od prvého nákupu.',
+    text: 'Postavíme scenáre cez e-mail, SMS aj WhatsApp, ktoré sa o zákazníka starajú samy od prvého nákupu.',
     services: ['marketingova-automatizacia'],
   },
   {
     id: 'crm',
     title: 'CRM manažér',
-    text: 'Postavíme komunikáciu, ktorá sa o zákazníka stará sama a nadväzuje naprieč kanálmi.',
+    text: 'Prepojíme celú cestu zákazníka, od reklamy po ďalší nákup, aby na seba kanály nadväzovali.',
     services: ['marketingova-automatizacia', 'omnichannel'],
   },
   {
@@ -73,19 +77,19 @@ export const roles: Role[] = [
   {
     id: 'ai',
     title: 'AI konzultant',
-    text: 'Ukážeme, kde AI vášmu tímu ušetrí čas, a zapojíme ju do nástrojov, ktoré už používate.',
+    text: 'Ukážeme, kde AI vášmu tímu ušetrí čas, zapojíme ju do nástrojov, ktoré už používate, a kde treba, postavíme AI agenta.',
     services: ['ai'],
   },
   {
     id: 'ops',
     title: 'Konzultant pre procesy a AI',
-    text: 'Nájdeme, kde váš tím stráca hodiny, a opakovanú prácu prenecháme automatizácii a AI.',
+    text: 'Nájdeme, kde váš tím stráca hodiny, a opakovanú prácu prenecháme automatizácii a AI agentom.',
     services: ['automatizacia-procesov', 'ai'],
   },
   {
     id: 'dev',
     title: 'Web developer',
-    text: 'Postavíme web alebo e-shop, ktorý je rýchly, dá sa spravovať a má meranie od prvého dňa.',
+    text: 'Postavíme alebo dáme do poriadku web, ktorý je rýchly, bezpečný, aktuálny a má meranie od prvého dňa.',
     services: ['web-development'],
   },
   {

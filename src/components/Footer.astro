@@ -2,13 +2,21 @@
 import { site } from '../data/site';
 import { services } from '../data/services';
 const year = new Date().getFullYear();
+// Na stránke s formulárom je výzva zbytočná.
+const cta = !Astro.url.pathname.startsWith('/kontakt/');
 ---
 
 <footer class="foot inv">
   <div class="wrap">
-    <p class="foot__big">Napíšte, ktorý diel u vás drhne.</p>
-    <p class="foot__mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-    <div class="foot__cols">
+    {
+      cta && (
+        <div class="foot__cta">
+          <p class="foot__big">Napíšte, ktorý diel u vás drhne.</p>
+          <p class="foot__mail"><a class="btn btn--line" href="/kontakt/">Napísať správu</a></p>
+        </div>
+      )
+    }
+    <div class="foot__cols" class:list={{ 'foot__cols--top': !cta }}>
       <nav aria-label="Služby">
         <h2 class="lab">Služby</h2>
         <ul>
@@ -47,11 +55,9 @@ const year = new Date().getFullYear();
     margin-top: 1.75rem;
     font-size: var(--step-1);
   }
-  .foot__mail a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    overflow-wrap: anywhere;
+  .foot__mail .btn {
+    color: var(--paper);
+    border-color: var(--paper);
   }
   .foot__cols {
     display: grid;
@@ -60,6 +66,11 @@ const year = new Date().getFullYear();
     margin-top: clamp(3rem, 7vw, 6rem);
     padding-top: 1.25rem;
     border-top: 1px solid var(--inv-hair);
+  }
+  .foot__cols--top {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
   h2 {
     margin-bottom: 0.75rem;

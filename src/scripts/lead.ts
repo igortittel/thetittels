@@ -30,7 +30,7 @@ export function wireLeadForm(form: HTMLFormElement, extra: () => Record<string, 
         done.focus();
       }
     } catch {
-      say(`Správu sa nepodarilo odoslať. Skúste to znova alebo napíšte na ${form.dataset.email}.`, true);
+      say('Správu sa nepodarilo odoslať. Skontrolujte pripojenie a skúste to o chvíľu znova.', true);
       button?.removeAttribute('disabled');
     }
   });

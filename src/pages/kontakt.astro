@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { site } from '../data/site';
 ---
 
 <Base title="Kontakt" description="Napíšte, čo riešite. Odpovieme do dvoch pracovných dní.">
-  <PageHead title="Napíšte, ktorý diel u vás drhne." lede="Stačí pár viet. Odpovieme do dvoch pracovných dní, aj keby odpoveď bola, že vám pomôcť nevieme." />
+  <PageHead title="Kontakt" lede="Stačí pár viet. Odpovieme do dvoch pracovných dní, aj keby odpoveď bola, že vám pomôcť nevieme." />
 
   <section class="section wrap cols">
     <div>
-      <form class="form" data-lead="kontakt" data-email={site.email} data-done="#hotovo">
+      <form class="form" data-lead="kontakt" data-done="#hotovo">
         <div class="field">
           <label for="c-name">Meno</label>
           <input id="c-name" name="name" autocomplete="name" required />
@@ -42,8 +41,6 @@ import { site } from '../data/site';
     </div>
 
     <aside>
-      <h2 class="lab">Radšej e-mailom</h2>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <h2 class="lab">Chcete konkrétnejšiu odpoveď</h2>
       <p>
         Odpovedzte na <a href="/dopyt/">štyri krátke otázky</a>. Zaberie to dve minúty a my budeme hneď vedieť, s čím prichádzate.
@@ -81,12 +78,6 @@ import { site } from '../data/site';
   aside p {
     margin-top: 0.75rem;
     max-width: 30em;
-  }
-  aside p + h2 {
-    margin-top: 2.5rem;
-  }
-  aside a {
-    overflow-wrap: anywhere;
   }
   .done:focus {
     outline: none;

@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { problems, steps } from '../data/assessment';
 import { services } from '../data/services';
-import { site } from '../data/site';
 
 const names = Object.fromEntries(services.map((s) => [s.slug, s.name]));
 const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...steps[key] }));
@@ -19,7 +18,7 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
   />
 
   <section class="section section--end wrap">
-    <form class="wiz" data-lead="mixer" data-email={site.email} data-done="#hotovo">
+    <form class="wiz" data-lead="mixer" data-done="#hotovo">
       <div class="wiz__top">
         <p class="wiz__progress lab" data-progress aria-live="polite"></p>
         <div class="wiz__bar" aria-hidden="true"><span data-bar></span></div>
@@ -115,7 +114,7 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
     <div id="hotovo" class="done" tabindex="-1" hidden>
       <h2>Ďakujeme, máme to.</h2>
       <p class="lede">Ozveme sa do dvoch pracovných dní s konkrétnym návrhom ďalšieho kroku.</p>
-      <p><a href="/blog/">Zatiaľ si môžete prečítať blog</a></p>
+      <p><a href="/sluzby/">Zatiaľ si môžete pozrieť služby</a></p>
     </div>
   </section>
 </Base>

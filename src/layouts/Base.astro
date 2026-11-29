@@ -26,7 +26,6 @@ const org = {
   name: site.name,
   url: site.url,
   description: site.description,
-  email: site.email,
   areaServed: { '@type': 'Country', name: 'Slovensko' },
   founder: { '@type': 'Person', '@id': `${site.url}/#igor`, name: site.person },
 };
@@ -44,7 +43,6 @@ const graph = [org, ...schema];
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href="/rss.xml" />
     <meta name="theme-color" content="#f0f0f0" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="sk_SK" />

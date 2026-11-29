@@ -9,27 +9,60 @@ export type Service = {
   when: string[];
   get: string[];
   faq: { q: string; a: string }[];
+  // Voliteľná sekcia navyše: téma, ktorú služba pokrýva do hĺbky.
+  focus?: { title: string; lead: string; items: { title: string; text: string }[] };
 };
 
 export const services: Service[] = [
   {
     slug: 'web-development',
     name: 'Web development',
-    short: 'Weby a e-shopy na mieru. WordPress alebo vlastný kód.',
+    short: 'Weby a e-shopy na mieru, aktuálne a bezpečné. WordPress alebo vlastný kód.',
     tag: 'WEB',
-    today: 'Každá úprava webu trvá týždne.',
-    after: 'Text si zmeníte sami a stránka sa načíta skôr, než stihnete žmurknúť.',
-    lead: 'Staviame weby a e-shopy, ktoré sú rýchle, dajú sa spravovať a majú meranie pripravené od prvého dňa. Na WordPresse tam, kde potrebujete redakčný systém, a vo vlastnom kóde tam, kde rozhoduje výkon.',
+    today: 'Každá úprava webu trvá týždne a nikto nevie, kedy sa naposledy aktualizoval.',
+    after: 'Text si zmeníte sami, web je aktuálny a citlivé údaje z neho neunikajú.',
+    lead: 'Staviame weby a e-shopy, ktoré sú rýchle, dajú sa spravovať a majú meranie pripravené od prvého dňa. Na WordPresse tam, kde potrebujete redakčný systém, a vo vlastnom kóde tam, kde rozhoduje výkon. Existujúce weby skontrolujeme aj z pohľadu bezpečnosti.',
     when: [
       'Web je pomalý a každá úprava trvá týždne.',
       'Spúšťate nový produkt, službu alebo e-shop.',
       'Súčasný web vyzerá dobre, ale neprináša dopyty.',
+      'Neviete, či sú pluginy aktuálne a či z webu neunikajú údaje zákazníkov.',
     ],
     get: [
       'Štruktúru a obsah navrhnuté podľa toho, čo má návštevník urobiť.',
       'Web pripravený pre vyhľadávače aj AI asistentov: čistý kód, štruktúrované dáta, rýchle načítanie.',
       'Meranie, formuláre a zaškolenie, aby ste si obsah menili sami.',
     ],
+    focus: {
+      title: 'Bezpečnosť webu',
+      lead: 'Väčšina napadnutých webov nepadne pre šikovného hackera, ale pre plugin, ktorý roky nikto neaktualizoval. Web skontrolujeme tak, ako ho vidí útočník, a výsledok dostanete v reči, ktorej rozumiete.',
+      items: [
+        {
+          title: 'Aktuálne verzie',
+          text: 'Jadro, pluginy a šablóny porovnáme s verejnými databázami známych zraniteľností.',
+        },
+        {
+          title: 'Citlivé informácie',
+          text: 'Či z webu neuniká konfigurácia, zálohy, prístupové kľúče v kóde alebo mená používateľov.',
+        },
+        {
+          title: 'Cookies a súhlas',
+          text: 'Či sa sledovacie nástroje naozaj zastavia, keď návštevník cookies odmietne.',
+        },
+        {
+          title: 'E-mail a doména',
+          text: 'SPF, DKIM a DMARC, aby sa za vašu doménu nemohol vydávať podvodník.',
+        },
+        {
+          title: 'Server a hlavičky',
+          text: 'HTTPS, bezpečnostné hlavičky a nastavenie cookies, ktoré chránia prihlásenie.',
+        },
+        {
+          title: 'Report podľa naliehavosti',
+          text: 'Čo riešiť dnes, čo tento týždeň a čo pri najbližšej úprave. Bez strašenia a bez žargónu.',
+        },
+      ],
+    },
     faq: [
       {
         q: 'WordPress alebo vlastný kód?',
@@ -48,6 +81,14 @@ export const services: Service[] = [
         a: 'Vy, ak chcete. Web odovzdáme so zaškolením a všetky prístupy sú na vaše meno. Ak sa o aktualizácie a úpravy starať nechcete, dohodneme sa na správe.',
       },
       {
+        q: 'Viete skontrolovať bezpečnosť nášho súčasného webu?',
+        a: 'Áno. Základný sken je pasívny: web navštívime ako bežný návštevník, prečítame jeho kód, cookies a verejné DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Dostanete report so zoznamom nálezov, rizikom a riešením ku každému z nich.',
+      },
+      {
+        q: 'Nahrádza to penetračný test?',
+        a: 'Nie. Odhalí najčastejšie problémy: zastarané pluginy, známe zraniteľnosti, uniknuté údaje a chyby v súhlasoch. Ak váš web potrebuje hĺbkový test, povieme vám to a odporučíme špecialistu.',
+      },
+      {
         q: 'Bude web pripravený na kampane a meranie?',
         a: 'Áno. Meranie, súhlasy a konverzie nastavujeme ako súčasť webu, nie až po spustení.',
       },
@@ -59,8 +100,8 @@ export const services: Service[] = [
     short: 'GTM, GA4, Conversions API a e-commerce eventy, ktorým sa dá veriť.',
     tag: 'TRACKING',
     today: 'GA4, reklamné účty a e-shop ukazujú každý iné číslo.',
-    after: 'Jedno číslo, ktorému veria marketing aj účtovníčka.',
-    lead: 'Bez spoľahlivých dát sa kampane riadia podľa pocitu. Nastavíme Google Tag Manager, GA4, Meta Conversions API a e-commerce meranie tak, aby čísla v nástrojoch sedeli s tým, čo vidíte v objednávkach.',
+    after: 'Objednávky v e-shope, GA4 aj reklame sedia tak blízko, ako sa len dá.',
+    lead: 'Bez spoľahlivých dát sa kampane riadia podľa pocitu. Nastavíme Google Tag Manager, GA4, Meta Conversions API a e-commerce meranie tak, aby čísla v nástrojoch sedeli s tým, čo vidíte v objednávkach. Cieľom je, aby sa každá objednávka objavila v každom nástroji.',
     when: [
       'E-shop, GA4 a reklamné účty ukazujú každý iné čísla.',
       'Po zmene webu alebo cookie lišty prestali chodiť konverzie.',
@@ -71,6 +112,28 @@ export const services: Service[] = [
       'Nastavený GTM kontajner, GA4, Consent Mode a server-side odosielanie (CAPI).',
       'Dokumentáciu, podľa ktorej sa v meraní vyzná aj ďalší človek.',
     ],
+    focus: {
+      title: 'Prečo čísla nesedia a čo s tým robíme',
+      lead: 'Povieme to na rovinu: presne 1:1 to nebude vždy. Časť návštevníkov meranie obmedzuje a nedá sa to obísť bez porušenia ich voľby. Robíme maximum preto, aby bol rozdiel čo najmenší a vedeli ste ho vysvetliť.',
+      items: [
+        {
+          title: 'iPhone a Safari',
+          text: 'iOS skracuje životnosť cookies, maže sledovacie parametre z odkazov a skrýva IP adresu. Časť ciest k nákupu sa tak roztrhne.',
+        },
+        {
+          title: 'Blokovače reklám',
+          text: 'Rozšírenia v prehliadači a niektoré prehliadače samy blokujú meracie skripty úplne.',
+        },
+        {
+          title: 'Odmietnuté cookies',
+          text: 'Kto súhlas nedá, toho nemeriame. Consent Mode aspoň dopočíta odhad, koľko konverzií chýba.',
+        },
+        {
+          title: 'Čo s tým robíme',
+          text: 'Server-side meranie, Conversions API, rozšírené konverzie a pravidelné porovnanie s objednávkami naprieč všetkými nástrojmi.',
+        },
+      ],
+    },
     faq: [
       {
         q: 'Čo je Conversions API a potrebujem ho?',
@@ -86,7 +149,7 @@ export const services: Service[] = [
       },
       {
         q: 'Prečo čísla v GA4 nikdy nesedia presne s e-shopom?',
-        a: 'Úplná zhoda nie je reálna. Časť ľudí odmietne cookies a časť meranie blokuje. Cieľom je rozdiel, ktorý je malý, stabilný a viete ho vysvetliť.',
+        a: 'Časť ľudí odmietne cookies, časť má blokovač reklám a iPhone obmedzuje meranie sám. Snažíme sa, aby objednávky sedeli 1:1 vo všetkých nástrojoch. Kde to nejde, zostane rozdiel, ktorý je malý, stabilný a viete ho vysvetliť.',
       },
       {
         q: 'Čo od nás budete potrebovať?',
@@ -100,8 +163,8 @@ export const services: Service[] = [
     short: 'Meta a Google Ads, ktoré sa riadia podľa zisku, nie podľa preklikov.',
     tag: 'KAMPANE',
     today: 'Reklama beží a nikto nevie povedať, či sa vracia.',
-    after: 'Každý mesiac viete, koľko ste minuli a čo ste za to dostali.',
-    lead: 'Nastavíme a spravujeme kampane v Meta a Google Ads. Rozpočet presúvame tam, kde zarába, a čo nezarába, vypneme. Každý mesiac viete, koľko ste minuli a čo ste za to dostali.',
+    after: 'Každý mesiac viete, koľko ste minuli, čo ste za to dostali a prečo.',
+    lead: 'Nastavíme a spravujeme kampane v Meta a Google Ads. Rozpočet presúvame tam, kde zarába, a čo nezarába, vypneme. Reporty píšeme ľudskou rečou: nielen čísla, ale aj čo znamenajú pre váš biznis a čo s nimi urobíme.',
     when: [
       'Do reklamy dávate peniaze a neviete povedať, či sa vracajú.',
       'Kampane beží niekto „popri práci" a mesiace sa v nich nič nezmenilo.',
@@ -110,7 +173,7 @@ export const services: Service[] = [
     get: [
       'Audit účtov s konkrétnym zoznamom, čo nechať, čo opraviť a čo vypnúť.',
       'Štruktúru kampaní, publiká a kreatívne zadania.',
-      'Priebežnú optimalizáciu a mesačný report, ktorý sa dá prečítať za päť minút.',
+      'Priebežnú optimalizáciu a mesačný report ľudskou rečou, s praktickými súvislosťami a ďalšími krokmi.',
     ],
     faq: [
       {
@@ -126,6 +189,10 @@ export const services: Service[] = [
         a: 'Prvé dáta prídu v priebehu dní. Na rozhodnutia treba počkať, kým sa nazbiera dosť konverzií. Pred spustením si povieme, aký je cieľ a kedy ho vyhodnotíme.',
       },
       {
+        q: 'Ako vyzerá mesačný report?',
+        a: 'Ako krátky list, nie tabuľka plná skratiek. Čo sa stalo, prečo sa to stalo a čo s tým urobíme. Napríklad: tržby z kampaní klesli, lebo konkurencia zlacnila, preto presúvame rozpočet na produkty, kde máme lepšiu cenu.',
+      },
+      {
         q: 'Komu patria reklamné účty?',
         a: 'Vám. Kampane bežia vo vašich účtoch a keď spolupráca skončí, všetko zostáva u vás.',
       },
@@ -138,18 +205,19 @@ export const services: Service[] = [
   {
     slug: 'marketingova-automatizacia',
     name: 'Marketingová automatizácia',
-    short: 'Správa v pravý čas pravému človeku, bez ručného posielania.',
+    short: 'E-mail, SMS, WhatsApp a ďalšie priame kanály. Správa v pravý čas, bez ručného posielania.',
     tag: 'AUTOMATIZÁCIA',
-    today: 'Všetkým chodí ten istý newsletter.',
-    after: 'Správa príde vtedy, keď ju človek čaká, a nikto ju neposiela ručne.',
-    lead: 'Navrhneme a postavíme automatizované scenáre: uvítaciu sériu, opustený košík, starostlivosť po nákupe aj návrat neaktívnych zákazníkov. Obsah sa prispôsobuje tomu, čo človek naozaj urobil.',
+    today: 'Všetkým chodí ten istý newsletter a ďalšie kanály ležia ladom.',
+    after: 'Správa príde vtedy a tam, kde ju človek čaká, a nikto ju neposiela ručne.',
+    lead: 'Navrhneme a postavíme automatizované scenáre: uvítaciu sériu, opustený košík, starostlivosť po nákupe aj návrat neaktívnych zákazníkov. Nekončíme pri e-maile. Zapojíme aj SMS, WhatsApp, push notifikácie a ďalšie priame kanály a obsah prispôsobíme tomu, čo človek naozaj urobil.',
     when: [
       'Všetkým kontaktom posielate ten istý newsletter.',
       'Zákazníci nakúpia raz a viac sa neozvú.',
       'Máte nástroj na automatizáciu, ale používate z neho desatinu.',
+      'E-maily už ľudia neotvárajú a chcete ich osloviť tam, kde naozaj sú.',
     ],
     get: [
-      'Mapu scenárov zoradenú podľa toho, čo prinesie najviac.',
+      'Mapu scenárov s vhodným kanálom pre každý krok: e-mail, SMS, WhatsApp alebo push.',
       'Segmentáciu a personalizáciu postavenú na vašich dátach.',
       'Nastavené a otestované automatizácie vrátane merania výsledkov.',
     ],
@@ -157,6 +225,10 @@ export const services: Service[] = [
       {
         q: 'V akom nástroji pracujete?',
         a: 'Pracujeme s tým, čo už máte, ak to stačí. Skúsenosti máme s HubSpotom, Bloomreachom aj ActiveCampaign. Nový nástroj odporučíme až vtedy, keď ten súčasný brzdí to, čo potrebujete.',
+      },
+      {
+        q: 'Kedy dáva zmysel SMS alebo WhatsApp namiesto e-mailu?',
+        a: 'Keď je správa krátka a záleží na čase: potvrdenie objednávky, doručenie, pripomienka termínu alebo opustený košík. Na dlhší obsah a newsletter zostáva e-mail. Každý kanál použijeme tam, kde má najväčší zmysel, a len s potrebným súhlasom.',
       },
       {
         q: 'Koľko kontaktov treba mať, aby sa to oplatilo?',
@@ -179,29 +251,43 @@ export const services: Service[] = [
   {
     slug: 'omnichannel',
     name: 'Omnichannel',
-    short: 'E-mail, SMS, reklama a obchodník ako jedna súvislá komunikácia.',
+    short: '360° pohľad na zákazníka: od prvej reklamy po ďalší nákup.',
     tag: 'OMNICHANNEL',
-    today: 'E-mail, SMS a obchodník idú každý po svojom.',
-    after: 'Zákazník počuje jednu nadväzujúcu komunikáciu, nech sa ozve ktokoľvek.',
-    lead: 'Prepojíme automatizáciu s priamou komunikáciou. Zákazník dostane nadväzujúce správy naprieč kanálmi a váš obchod alebo podpora vidí, čo sa s ním dialo predtým.',
+    today: 'Reklama, web, e-mail a obchodník idú každý po svojom.',
+    after: 'Vidíte celú cestu zákazníka a každý krok nadväzuje na ten predošlý.',
+    lead: 'Pozrieme sa na zákazníka z každej strany: od chvíle, keď prvýkrát uvidí reklamu, cez web a nákup až po ďalší predaj. Prepojíme kampane, web, automatizáciu aj priamu komunikáciu, aby na seba nadväzovali a váš obchod alebo podpora videli, čo sa so zákazníkom dialo predtým.',
     when: [
       'Kanály spravujú rôzni ľudia a navzájom o sebe nevedia.',
       'Zákazník dostane zľavu e-mailom deň po tom, čo nakúpil za plnú cenu.',
       'Obchodníci volajú ľuďom bez toho, aby vedeli, čo si pozerali.',
     ],
     get: [
-      'Návrh komunikácie podľa fázy zákazníka, nie podľa kanála.',
+      'Mapu celej cesty zákazníka a návrh komunikácie podľa jeho fázy, nie podľa kanála.',
       'Prepojenie nástrojov a dát, aby mali všetci rovnaký obraz.',
       'Pravidlá, kedy správu posiela systém a kedy sa ozve človek.',
     ],
+    focus: {
+      title: 'Cesta zákazníka dookola',
+      lead: 'Každý krok vidíme ako súčasť jednej cesty. To, čo sa stalo v jednom kanáli, určuje, čo zákazník dostane v ďalšom.',
+      items: [
+        { title: 'Uvidí reklamu', text: 'Kampaň osloví ľudí, ktorí sú vašimi zákazníkmi najbližšie.' },
+        { title: 'Preklikne sa', text: 'Cez kanál, ktorý mu sedí, a pristane na stránke, ktorá nadväzuje na to, čo videl.' },
+        { title: 'Pozerá web', text: 'Web reaguje na to, odkiaľ prišiel a čo hľadá.' },
+        { title: 'Odíde bez nákupu', text: 'Pripomenieme sa remarketingom, e-mailom alebo správou, podľa toho, kde skončil.' },
+        { title: 'Nakúpi', text: 'Potvrdenie, doručenie a starostlivosť po nákupe idú bez ručnej práce.' },
+        { title: 'Komunikuje s vami', text: 'Podpora aj obchod vidia, čo kúpil a čo dostal, a nadviažu na to.' },
+        { title: 'Kúpi znova', text: 'Doplnok, ďalší produkt alebo vyššia verzia v čase, keď to dáva zmysel.' },
+        { title: 'Zostáva s vami', text: 'Newsletter a remarketing, ktoré nerušia, a cesta začína odznova.' },
+      ],
+    },
     faq: [
       {
         q: 'Je omnichannel len pre veľké firmy?',
-        a: 'Nie. Aj malý e-shop vie prepojiť e-mail, SMS a remarketing. Rozdiel je len v počte scenárov, nie v princípe.',
+        a: 'Nie. Aj malý e-shop vie prepojiť reklamu, web, e-mail, SMS a remarketing. Rozdiel je len v počte scenárov, nie v princípe.',
       },
       {
         q: 'Čím sa to líši od marketingovej automatizácie?',
-        a: 'Automatizácia rieši, čo pošle systém sám. Omnichannel rieši, aby na seba nadväzovali všetky kanály vrátane ľudí: obchodníka, podpory aj reklamy.',
+        a: 'Automatizácia rieši, čo pošle systém sám. Omnichannel rieši celú cestu zákazníka, aby na seba nadväzovali všetky kanály vrátane reklamy, webu a ľudí: obchodníka aj podpory.',
       },
       {
         q: 'Aké nástroje na to potrebujeme?',
@@ -253,22 +339,49 @@ export const services: Service[] = [
   {
     slug: 'ai',
     name: 'AI v praxi',
-    short: 'AI zapojená do každodennej práce tak, aby šetrila hodiny.',
+    short: 'AI zapojená do každodennej práce a AI agenti, ktorí za vás vybavia opakované úlohy.',
     tag: 'AI',
     today: 'AI skúša každý sám a výsledky sa nedajú porovnať.',
     after: 'Tím má postupy, ktoré mu každý týždeň ušetria hodiny.',
-    lead: 'Pomôžeme vám nájsť činnosti, kde AI ušetrí najviac času, a zapojíme ju priamo do nástrojov, ktoré váš tím používa každý deň.',
+    lead: 'Pomôžeme vám nájsť činnosti, kde AI ušetrí najviac času, a zapojíme ju priamo do nástrojov, ktoré váš tím používa každý deň. Kde to dáva zmysel, postavíme AI agenta, ktorý celú úlohu vybaví sám a človeka zavolá len vtedy, keď treba rozhodnúť.',
     when: [
       'AI v tíme skúša každý sám a výsledky sa nedajú porovnať.',
       'Opakovane píšete podobné texty, odpovede alebo reporty.',
       'Chcete vedieť, kde sa AI oplatí a kde je to len módna vlna.',
+      'Tím sa topí v dopytoch, e-mailoch alebo objednávkach, ktoré sa vybavujú stále rovnako.',
     ],
     get: [
       'Prehľad činností s odhadom ušetreného času.',
-      'Nastavené pracovné postupy a prepojenie s vašimi nástrojmi.',
+      'Nastavené pracovné postupy, AI agentov a prepojenie s vašimi nástrojmi.',
       'Školenie tímu na vlastných úlohách, nie na ukážkových príkladoch.',
     ],
+    focus: {
+      title: 'AI agenti',
+      lead: 'Chatbot odpovie na otázku. Agent vybaví celú úlohu: prečíta si podklady, pozrie sa do vašich systémov, urobí niekoľko krokov za sebou a výsledok odovzdá človeku alebo rovno ďalej.',
+      items: [
+        {
+          title: 'Odpovede zákazníkom',
+          text: 'Na základe vašich podkladov, cenníka a stavu objednávky. Ťažké prípady posunie človeku.',
+        },
+        {
+          title: 'Triedenie dopytov',
+          text: 'Prečíta e-mail alebo formulár, zistí, o čo ide, doplní údaje do CRM a pridelí ho správnemu človeku.',
+        },
+        {
+          title: 'Ponuky a reporty',
+          text: 'Pozbiera čísla z viacerých nástrojov a pripraví návrh, ktorý človek len skontroluje.',
+        },
+        {
+          title: 'Jasné mantinely',
+          text: 'Agent vie, čo smie a čo nie, kedy sa má opýtať a každý jeho krok sa dá spätne dohľadať.',
+        },
+      ],
+    },
     faq: [
+      {
+        q: 'Čím sa AI agent líši od chatbota?',
+        a: 'Chatbot odpovedá na otázky. Agent samostatne vykoná viac krokov za sebou v nástrojoch, ktoré mu sprístupníte, napríklad v e-maile, CRM alebo e-shope. Preto pri ňom vopred určujeme, čo smie urobiť sám a čo musí schváliť človek.',
+      },
       {
         q: 'Kde začať s AI vo firme?',
         a: 'Pri jednej opakovanej úlohe, ktorá zaberá veľa času a kde chyba veľa nestojí. Na nej sa tím naučí pracovať s AI a výsledok sa dá ľahko zmerať.',

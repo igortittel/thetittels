@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Machine from '../components/Machine.astro';
-import Proof from '../components/Proof.astro';
 import { site } from '../data/site';
 
 const schema = [
@@ -32,22 +31,6 @@ const schema = [
     </div>
   </section>
 
-  <section class="section wrap">
-    <figure class="quote" data-reveal>
-      <blockquote>
-        <p>
-          „Dvanásť rokov som pracoval na projektoch veľkých značiek. Dnes tie isté postupy nastavujeme malým a stredným
-          firmám, v rozsahu, ktorý im dáva zmysel.“
-        </p>
-      </blockquote>
-      <figcaption>
-        <span>Igor Tittel</span>
-        <a class="textlink" href="/o-nas/">Kto sú The Tittels</a>
-      </figcaption>
-    </figure>
-  </section>
-
-  <Proof />
 </Base>
 
 <style>
@@ -76,29 +59,6 @@ const schema = [
   .tenets p {
     max-width: 30em;
     color: #c9c9c6;
-  }
-
-  figure,
-  blockquote {
-    margin: 0;
-  }
-  .quote p {
-    font-size: var(--step-2);
-    font-weight: 360;
-    line-height: 1.12;
-    letter-spacing: -0.022em;
-    max-width: 22em;
-    text-wrap: balance;
-  }
-  figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 2rem;
-    margin-top: 1.75rem;
-  }
-  figcaption span {
-    font-weight: 620;
   }
 
   @media (min-width: 56rem) {
