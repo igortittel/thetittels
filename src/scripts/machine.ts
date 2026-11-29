@@ -231,8 +231,6 @@ export type AssemblyOptions = {
   lift?: number;
   /** Posun stroja v úvode, keď je zložený (predvolene rovnaký ako `lift`). */
   introLift?: number;
-  /** Ak je nastavené, kamera priblíži aktívny diel touto hodnotou. */
-  follow?: number;
   /** Ako veľmi sa kamera posunie k aktívnemu dielu (0 = vôbec, 1 = diel v strede). */
   track?: number;
 };
@@ -246,7 +244,6 @@ export function mountAssembly({
   introZoom = 1,
   lift = 0,
   introLift = lift,
-  follow,
   track = 0,
 }: AssemblyOptions) {
   const stage = createStage(canvas, host, 4.9, 2.9);
@@ -307,7 +304,7 @@ export function mountAssembly({
     const focus = Math.min(PART_COUNT - 1, base + smooth(0.3, 0.7, u - base));
     // Výška sledovaného miesta v stroji: služby idú zhora nadol, diel 7 je hore.
     const focusY = (PART_COUNT - 1 - focus - 3.5) * gap;
-    const zoomTarget = introZoom + ((follow ?? 1) - introZoom) * explode;
+    const zoomTarget = introZoom + (1 - introZoom) * explode;
     const shiftTarget = introLift + (lift - focusY * track - introLift) * explode;
     zoom += (zoomTarget - zoom) * 0.12;
     shift += (shiftTarget - shift) * 0.12;
