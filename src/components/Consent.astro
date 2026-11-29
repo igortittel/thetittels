@@ -1,10 +1,32 @@
 ---
+// Cookie lišta ako stroj: tri diely, z ktorých beží len ten nevyhnutný, kým návštevník nezapne ďalšie.
 // GTM s Consent Mode v2. Renderuje sa len vtedy, keď je nastavené PUBLIC_GTM_ID.
+// Voľba sa ukladá do localStorage `tt-consent` ako {"analytics":bool,"marketing":bool,"ts":number}.
+// Po každej voľbe ide do dataLayer udalosť `tt_consent`, na ktorú sa dajú naviazať tagy v GTM.
 interface Props {
   id: string;
   part: 'head' | 'body';
 }
 const { id, part } = Astro.props;
+
+const parts = [
+  {
+    key: 'necessary',
+    name: 'Nevyhnutné',
+    text: 'Diel, bez ktorého web nebeží. Pamätá si napríklad, čo ste vybrali v tejto lište.',
+    locked: true,
+  },
+  {
+    key: 'analytics',
+    name: 'Meranie',
+    text: 'Google Analytics. Ukáže nám, ktoré stránky fungujú a kde ľudia odchádzajú. Len čísla, žiadne mená.',
+  },
+  {
+    key: 'marketing',
+    name: 'Marketing',
+    text: 'Meta a Google Ads. Vďaka nim vám ukážeme reklamu, ktorá dáva zmysel, a zistíme, či sa nám vracia.',
+  },
+];
 ---
 
 {
@@ -12,12 +34,20 @@ const { id, part } = Astro.props;
     <script is:inline define:vars={{ id }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
-      var saved = null;
-      try { saved = localStorage.getItem('tt-consent'); } catch (e) {}
-      var granted = saved === 'granted' ? 'granted' : 'denied';
+      var c = null;
+      try {
+        var raw = localStorage.getItem('tt-consent');
+        // Staršia verzia lišty ukladala len 'granted' alebo 'denied'.
+        if (raw === 'granted' || raw === 'denied') c = { analytics: raw === 'granted', marketing: raw === 'granted' };
+        else if (raw) c = JSON.parse(raw);
+      } catch (e) {}
+      var a = c && c.analytics ? 'granted' : 'denied';
+      var m = c && c.marketing ? 'granted' : 'denied';
       gtag('consent', 'default', {
-        ad_storage: granted, ad_user_data: granted, ad_personalization: granted, analytics_storage: granted,
+        analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m,
+        functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500,
       });
+      if (c) dataLayer.push({ event: 'tt_consent', consent_analytics: a, consent_marketing: m });
       (function (w, d, s, l, i) {
         w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
         var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
@@ -30,63 +60,302 @@ const { id, part } = Astro.props;
 
 {
   part === 'body' && (
-    <div class="consent" role="region" aria-label="Súhlas s meraním" hidden>
-      <p>
-        Meriame návštevnosť, aby sme vedeli, čo na webe funguje. Bez vášho súhlasu sa nič neukladá.
-        <a href="/ochrana-sukromia/">Viac o ochrane údajov</a>
-      </p>
-      <div class="consent__btns">
-        <button class="btn btn--line" type="button" data-consent="denied">Odmietnuť</button>
-        <button class="btn" type="button" data-consent="granted">Súhlasím</button>
+    <section class="ck" role="dialog" aria-labelledby="ck-title" aria-describedby="ck-text" data-ck hidden>
+      <i class="cross" style="left:-6px;top:-6px" />
+      <i class="cross" style="right:-6px;bottom:-6px" />
+
+      <div class="ck__top">
+        <svg class="ck__gear" viewBox="-20 -20 40 40" aria-hidden="true" data-ck-gear>
+          <path d="M-2.6 -15 L2.6 -15 L3.4 -10.6 L6.9 -9.2 L10.6 -11.8 L14.3 -8.1 L11.8 -4.4 L13.2 -0.9 L17.6 -0.1 L17.6 5.1 L13.2 5.9 L11.8 9.4 L14.3 13.1 L10.6 16.8 L6.9 14.2 L3.4 15.6 L2.6 20 L-2.6 20 L-3.4 15.6 L-6.9 14.2 L-10.6 16.8 L-14.3 13.1 L-11.8 9.4 L-13.2 5.9 L-17.6 5.1 L-17.6 -0.1 L-13.2 -0.9 L-11.8 -4.4 L-14.3 -8.1 L-10.6 -11.8 L-6.9 -9.2 L-3.4 -10.6 Z" transform="translate(0 -2.5)" />
+          <circle r="5" />
+        </svg>
+        <p class="lab" id="ck-title">Cookies · 3 diely</p>
       </div>
-    </div>
+
+      <p class="ck__text" id="ck-text">
+        Aj tento web je stroj. Nevyhnutný diel beží vždy. Meranie a marketing zapneme, len keď dovolíte. Odmietnutím sa
+        nič nepokazí.
+      </p>
+
+      <form class="ck__parts" data-ck-parts hidden>
+        <ol>
+          {
+            parts.map((p, i) => (
+              <li>
+                <label class="ck__part">
+                  <span class="ck__name">
+                    <span class="lab">{String(i + 1).padStart(2, '0')}</span>
+                    <b>{p.name}</b>
+                  </span>
+                  <input
+                    type="checkbox"
+                    name={p.key}
+                    role="switch"
+                    checked={p.locked}
+                    disabled={p.locked}
+                    aria-describedby={`ck-${p.key}`}
+                  />
+                  <span class="ck__switch" aria-hidden="true">
+                    <i />
+                  </span>
+                  <span class="ck__desc" id={`ck-${p.key}`}>
+                    {p.text}
+                    {p.locked && <> <em>Beží vždy.</em></>}
+                  </span>
+                </label>
+              </li>
+            ))
+          }
+        </ol>
+      </form>
+
+      <div class="ck__btns">
+        <button class="btn btn--line" type="button" data-ck-set="none">Len nevyhnutné</button>
+        <button class="btn btn--line" type="button" data-ck-open aria-expanded="false">Nastaviť</button>
+        <button class="btn btn--line" type="button" data-ck-set="pick" hidden>Uložiť výber</button>
+        <button class="btn" type="button" data-ck-set="all">Zapnúť všetko</button>
+      </div>
+      <p class="ck__more">
+        <a href="/ochrana-sukromia/">Ako s údajmi narábame</a>
+      </p>
+    </section>
+
     <script is:inline>
       (function () {
-        var box = document.querySelector('.consent');
-        var saved = null;
-        try { saved = localStorage.getItem('tt-consent'); } catch (e) {}
-        if (!saved) box.hidden = false;
-        box.addEventListener('click', function (e) {
-          var v = e.target && e.target.getAttribute('data-consent');
-          if (!v) return;
-          try { localStorage.setItem('tt-consent', v); } catch (err) {}
+        var box = document.querySelector('[data-ck]');
+        if (!box) return;
+        var form = box.querySelector('[data-ck-parts]');
+        var openBtn = box.querySelector('[data-ck-open]');
+        var saveBtn = box.querySelector('[data-ck-set="pick"]');
+
+        function read() {
+          try {
+            var raw = localStorage.getItem('tt-consent');
+            if (raw === 'granted' || raw === 'denied') return { analytics: raw === 'granted', marketing: raw === 'granted' };
+            return raw ? JSON.parse(raw) : null;
+          } catch (e) { return null; }
+        }
+        function sync(c) {
+          form.elements.analytics.checked = !!(c && c.analytics);
+          form.elements.marketing.checked = !!(c && c.marketing);
+        }
+        function expand(on) {
+          form.hidden = !on;
+          openBtn.hidden = on;
+          saveBtn.hidden = !on;
+          openBtn.setAttribute('aria-expanded', String(on));
+          box.classList.toggle('is-open', on);
+        }
+        function show(settings) {
+          sync(read());
+          expand(!!settings);
+          box.hidden = false;
+          // Pri prvej návšteve lišta nekradne fokus, pri otvorení z pätičky áno.
+          if (settings) box.querySelector('input:not([disabled])').focus({ preventScroll: true });
+        }
+        function save(c) {
+          c.ts = Date.now();
+          try { localStorage.setItem('tt-consent', JSON.stringify(c)); } catch (e) {}
+          var a = c.analytics ? 'granted' : 'denied';
+          var m = c.marketing ? 'granted' : 'denied';
           window.dataLayer = window.dataLayer || [];
           function gtag() { dataLayer.push(arguments); }
-          gtag('consent', 'update', {
-            ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v,
-          });
+          gtag('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
+          dataLayer.push({ event: 'tt_consent', consent_analytics: a, consent_marketing: m });
           box.hidden = true;
+        }
+
+        box.addEventListener('click', function (e) {
+          var t = e.target.closest('button');
+          if (!t) return;
+          if (t.hasAttribute('data-ck-open')) return expand(true);
+          var v = t.getAttribute('data-ck-set');
+          if (v === 'all') save({ analytics: true, marketing: true });
+          if (v === 'none') save({ analytics: false, marketing: false });
+          if (v === 'pick') save({ analytics: form.elements.analytics.checked, marketing: form.elements.marketing.checked });
         });
+        // Prepínač otočí ozubené koliesko, aby bolo vidieť, že sa diel zapol.
+        form.addEventListener('change', function () {
+          var on = form.querySelectorAll('input:checked').length;
+          box.querySelector('[data-ck-gear]').style.transform = 'rotate(' + on * 60 + 'deg)';
+        });
+        // Odkaz „Nastavenia cookies“ kdekoľvek na webe lištu otvorí znova.
+        document.addEventListener('click', function (e) {
+          var t = e.target.closest('[data-ck-reopen]');
+          if (!t) return;
+          e.preventDefault();
+          show(true);
+        });
+
+        if (!read()) show(false);
       })();
     </script>
   )
 }
 
 <style>
-  .consent {
+  .ck {
     position: fixed;
     inset: auto 0 0 0;
     z-index: 80;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    padding: 1rem var(--gutter);
+    display: grid;
+    gap: 1rem;
+    max-height: 100svh;
+    overflow-y: auto;
+    padding: 1.25rem var(--gutter) 1.25rem;
     background: var(--paper);
     border-top: 1px solid var(--ink);
     font-size: var(--step--1);
+    line-height: 1.45;
   }
-  .consent p {
-    flex: 1 1 20rem;
-    max-width: 44em;
+  .ck[hidden] {
+    display: none;
   }
-  .consent__btns {
+  .ck .cross {
+    display: none;
+  }
+  .ck__top {
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .ck__gear {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    transition: transform 0.6s var(--ease);
+  }
+  .ck__text {
+    font-size: var(--step-0);
+    line-height: 1.4;
+    max-width: 28em;
+  }
+
+  .ck__parts ol {
+    border-top: 1px solid var(--ink);
+  }
+  .ck__parts li {
+    border-bottom: 1px solid var(--hair);
+  }
+  .ck__part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    padding-block: 0.85rem;
+    cursor: pointer;
+  }
+  .ck__part:has(input:disabled) {
+    cursor: default;
+  }
+  .ck__name {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .ck__name b {
+    font-weight: 620;
+  }
+  .ck__desc {
+    grid-column: 1 / -1;
+    color: var(--mid);
+    max-width: 32em;
+  }
+  .ck__desc em {
+    font-style: normal;
+    color: var(--ink);
+  }
+
+  /* Prepínač ako páčka: hranatý, v dvoch farbách webu. */
+  .ck__part input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .ck__switch {
+    position: relative;
+    width: 3rem;
+    height: 1.5rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    transition: background-color 0.25s;
+  }
+  .ck__switch i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(1.5rem - 8px);
+    height: calc(1.5rem - 8px);
+    background: var(--ink);
+    transition:
+      transform 0.35s var(--ease),
+      background-color 0.25s;
+  }
+  .ck__part input:checked + .ck__switch {
+    background: var(--ink);
+  }
+  .ck__part input:checked + .ck__switch i {
+    background: var(--paper);
+    transform: translateX(1.5rem);
+  }
+  .ck__part input:disabled + .ck__switch {
+    opacity: 0.45;
+  }
+  .ck__part input:focus-visible + .ck__switch {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .ck__btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
   }
-  .consent .btn {
+  .ck__btns .btn {
     min-height: 2.75rem;
+    padding-inline: 0.9rem;
     font-size: var(--step--1);
+  }
+  .ck__btns .btn:not(.btn--line) {
+    grid-column: 1 / -1;
+  }
+  .ck__btns [hidden] {
+    display: none;
+  }
+  .ck__more a {
+    color: var(--mid);
+  }
+
+  /* Na širšom displeji je lišta karta v rohu, ako štítok na stroji. */
+  @media (min-width: 46rem) {
+    .ck {
+      inset: auto auto 1.5rem 1.5rem;
+      width: min(27rem, calc(100vw - 3rem));
+      max-height: calc(100svh - 3rem);
+      padding: 1.5rem;
+      border: 1px solid var(--ink);
+      overflow: visible;
+    }
+    .ck.is-open {
+      overflow-y: auto;
+    }
+    .ck .cross {
+      display: block;
+    }
+    .ck.is-open .cross {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ck__gear,
+    .ck__switch,
+    .ck__switch i {
+      transition: none;
+    }
   }
 </style>
