@@ -14,7 +14,7 @@ npm run build    # produkčný build
 
 | Čo | Súbor |
 | --- | --- |
-| Kontaktný e-mail, navigácia, popis webu | `src/data/site.ts` |
+| Kontaktný e-mail, navigácia, popis webu, údaje prevádzkovateľa, GTM | `src/data/site.ts` |
 | Služby (texty, FAQ, poradie = poradie dielov stroja) | `src/data/services.ts` |
 | Dopyt (problémy, roly, otázky) | `src/data/assessment.ts` |
 | Potvrdzovací e-mail pre návštevníka | `src/emails/confirmation.ts` |
@@ -45,5 +45,4 @@ Vzor je v `.env.example`.
 
 ## Pred spustením
 
-- Doplniť údaje prevádzkovateľa v `src/pages/ochrana-sukromia.astro` (miesta v hranatých zátvorkách).
 - Skontrolovať texty, najmä `O nás` a dva úvodné články.

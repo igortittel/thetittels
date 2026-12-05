@@ -5,6 +5,7 @@ const year = new Date().getFullYear();
 // Na stránke s formulárom je výzva zbytočná.
 const cta = !Astro.url.pathname.startsWith('/kontakt/');
 const consent = Boolean(import.meta.env.PUBLIC_GTM_ID || site.gtm);
+const c = site.company;
 ---
 
 {
@@ -38,6 +39,12 @@ const consent = Boolean(import.meta.env.PUBLIC_GTM_ID || site.gtm);
       </nav>
       <p class="lab foot__sig">© {year} {site.name}</p>
     </div>
+    <p class="foot__legal">
+      <span>
+        Prevádzkovateľ: {c.name}, {c.street}, {c.zip}&nbsp;{c.city}. IČO&nbsp;{c.ico}, DIČ&nbsp;{c.dic},
+        IČ&nbsp;DPH&nbsp;{c.icdph}. Zapísaná v {c.register}.
+      </span>
+    </p>
   </div>
 </footer>
 
@@ -83,5 +90,17 @@ const consent = Boolean(import.meta.env.PUBLIC_GTM_ID || site.gtm);
   }
   .foot__sig {
     align-self: end;
+  }
+  .foot__legal {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--inv-hair);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--inv-mid);
+  }
+  .foot__legal span {
+    display: block;
+    max-width: 75ch;
   }
 </style>
