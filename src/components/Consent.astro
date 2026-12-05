@@ -1,6 +1,6 @@
 ---
 // Cookie lišta ako stroj: tri diely, z ktorých beží len ten nevyhnutný, kým návštevník nezapne ďalšie.
-// GTM s Consent Mode v2. Renderuje sa len vtedy, keď je nastavené PUBLIC_GTM_ID.
+// GTM s Consent Mode v2. Renderuje sa, keď je známe ID kontajnera (site.gtm alebo PUBLIC_GTM_ID).
 // Voľba sa ukladá do localStorage `tt-consent` ako {"analytics":bool,"marketing":bool,"ts":number}.
 // Po každej voľbe ide do dataLayer udalosť `tt_consent`, na ktorú sa dajú naviazať tagy v GTM.
 interface Props {

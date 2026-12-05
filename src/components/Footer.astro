@@ -4,7 +4,7 @@ import { services } from '../data/services';
 const year = new Date().getFullYear();
 // Na stránke s formulárom je výzva zbytočná.
 const cta = !Astro.url.pathname.startsWith('/kontakt/');
-const consent = Boolean(import.meta.env.PUBLIC_GTM_ID);
+const consent = Boolean(import.meta.env.PUBLIC_GTM_ID || site.gtm);
 ---
 
 {
