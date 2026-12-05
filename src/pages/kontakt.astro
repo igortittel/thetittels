@@ -28,9 +28,13 @@ import PageHead from '../components/PageHead.astro';
         <div class="hp" aria-hidden="true">
           <label>Web <input name="website" tabindex="-1" autocomplete="off" /></label>
         </div>
-        <p class="fineprint">
-          Údaje použijeme len na odpoveď na vašu správu. Podrobnosti sú v <a href="/ochrana-sukromia/">ochrane osobných údajov</a>.
-        </p>
+        <label class="check">
+          <input type="checkbox" name="consent" value="áno" required />
+          <span>
+            Súhlasím so spracovaním osobných údajov. Použijeme ich len na odpoveď na vašu správu,
+            podrobnosti sú v <a href="/ochrana-sukromia/">ochrane osobných údajov</a>.
+          </span>
+        </label>
         <p data-status role="status"></p>
         <button class="btn" type="submit">Odoslať</button>
       </form>

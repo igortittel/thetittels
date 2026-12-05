@@ -17,6 +17,7 @@ npm run build    # produkčný build
 | Kontaktný e-mail, navigácia, popis webu | `src/data/site.ts` |
 | Služby (texty, FAQ, poradie = poradie dielov stroja) | `src/data/services.ts` |
 | Dopyt (problémy, roly, otázky) | `src/data/assessment.ts` |
+| Potvrdzovací e-mail pre návštevníka | `src/emails/confirmation.ts` |
 | Referencie (značky, weby, nástroje) | `src/data/proof.ts` |
 | Pohyb pri skrolovaní (GSAP) | `src/scripts/motion.ts` |
 | 3D stroj na úvode (tvary dielov) | `src/scripts/machine.ts` |
@@ -31,8 +32,12 @@ S `draft: true` sa nezverejní.
 Vzor je v `.env.example`.
 
 - `RESEND_API_KEY`, `LEAD_FROM_EMAIL`: odosielanie dopytov z formulárov e-mailom cez Resend.
-  `LEAD_FROM_EMAIL` musí byť adresa na doméne overenej v Resend. Bez týchto hodnôt formuláre vrátia
-  chybu a návštevníka odkážu na e-mail.
+  `LEAD_FROM_EMAIL` musí byť adresa presne na doméne overenej v Resend (pri overenej `mail.thetittels.sk`
+  napr. `web@mail.thetittels.sk`). Bez týchto hodnôt formuláre vrátia chybu. Dôvod každej chyby
+  (chýbajúca premenná, odpoveď Resend) je v logoch funkcie `/api/lead` na Verceli.
+- Po odoslaní formulára dostane návštevník automatické potvrdenie (`src/emails/confirmation.ts`).
+  Pri dopyte obsahuje odporúčanú rolu, služby a zhrnutie odpovedí. Voľný text (správu, firmu) zámerne
+  neopakuje, aby sa formulár nedal zneužiť na posielanie textu cudzím ľuďom.
 - `LEAD_TO_EMAIL`: kam dopyty chodia (predvolene e-mail zo `src/data/site.ts`).
 - `PUBLIC_GTM_ID`: Google Tag Manager. Keď je nastavené, načíta sa GTM s Consent Mode v2 a cookie lišta.
 

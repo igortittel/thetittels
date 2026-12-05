@@ -96,9 +96,13 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
           <div class="hp" aria-hidden="true">
             <label>Web <input name="website" tabindex="-1" autocomplete="off" /></label>
           </div>
-          <p class="fineprint">
-            Údaje použijeme len na odpoveď na váš dopyt. Podrobnosti sú v <a href="/ochrana-sukromia/">ochrane osobných údajov</a>.
-          </p>
+          <label class="check">
+            <input type="checkbox" name="consent" value="áno" required />
+            <span>
+              Súhlasím so spracovaním osobných údajov. Použijeme ich len na odpoveď na váš dopyt,
+              podrobnosti sú v <a href="/ochrana-sukromia/">ochrane osobných údajov</a>.
+            </span>
+          </label>
         </fieldset>
       </div>
 
@@ -213,10 +217,10 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
   form.classList.add('is-wizard');
   go(preset.length ? 1 : 0, false);
 
+  // Rolu a služby si server dopočíta z ID odpovedí sám.
   wireLeadForm(form, () => ({
-    problems: picked().map((i) => i.dataset.label),
+    problemIds: picked().map((i) => i.value),
     business: [...form.querySelectorAll<HTMLInputElement>('input[name="business"]:checked')].map((i) => i.value),
-    role: rec()?.role.title ?? '',
   }));
 </script>
 
@@ -337,8 +341,8 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
   .wide {
     grid-column: 1 / -1;
   }
-  .fineprint {
-    margin-top: 1.25rem;
+  .check {
+    margin-top: 1.5rem;
   }
   .wiz__msg {
     min-height: 1.6em;
