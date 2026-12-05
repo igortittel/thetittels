@@ -8,6 +8,6 @@ export default defineConfig({
   adapter: vercel(),
   devToolbar: { enabled: false },
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/ochrana-sukromia/') && !page.includes('/dakujem/') }),
+    sitemap({ filter: (page) => !page.includes('/dakujem/') }),
   ],
 });

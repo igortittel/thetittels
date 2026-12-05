@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+const c = site.company;
 ---
 
-<!-- Miesta v [hranatých zátvorkách] treba doplniť. Kým nie sú doplnené, stránka má noindex. -->
 <Base
   title="Ochrana a spracovanie osobných údajov"
   description="Aké osobné údaje The Tittels spracúva, prečo, ako dlho a aké máte práva."
-  noindex
 >
   <PageHead
     title="Ochrana a spracovanie osobných údajov"
@@ -17,9 +17,9 @@ import PageHead from '../components/PageHead.astro';
     <div class="prose">
       <h2>Prevádzkovateľ</h2>
       <p>
-        Prevádzkovateľom osobných údajov je [obchodné meno], so sídlom [adresa], IČO [IČO], zapísaný v [register]
-        (ďalej „my“). Vo veciach osobných údajov nám napíšte cez
-        <a href="/kontakt/">kontaktný formulár</a>.
+        Prevádzkovateľom osobných údajov je spoločnosť {c.name}, so sídlom {c.street}, {c.zip} {c.city},
+        IČO {c.ico}, zapísaná v {c.register} (ďalej „my“). The Tittels je značka tejto spoločnosti.
+        Vo veciach osobných údajov nám napíšte cez <a href="/kontakt/">kontaktný formulár</a>.
       </p>
 
       <h2>Aké údaje spracúvame a prečo</h2>
@@ -47,9 +47,9 @@ import PageHead from '../components/PageHead.astro';
 
       <h2>Ako dlho údaje uchovávame</h2>
       <ul>
-        <li>Dopyty, z ktorých nevznikla spolupráca: najviac [12 mesiacov] od poslednej komunikácie.</li>
+        <li>Dopyty, z ktorých nevznikla spolupráca: najviac 12 mesiacov od poslednej komunikácie.</li>
         <li>Údaje zo zmlúv a faktúr: po dobu, ktorú ukladajú účtovné a daňové predpisy (spravidla 10 rokov).</li>
-        <li>Údaje z merania návštevnosti: podľa nastavenia nástroja, najviac [14 mesiacov].</li>
+        <li>Údaje z merania návštevnosti: podľa nastavenia nástroja, najviac 14 mesiacov.</li>
       </ul>
 
       <h2>Komu údaje sprístupňujeme</h2>
@@ -57,7 +57,7 @@ import PageHead from '../components/PageHead.astro';
       <ul>
         <li>Vercel (prevádzka webu),</li>
         <li>Resend (doručenie správy z formulára na náš e-mail a potvrdenia na váš),</li>
-        <li>poskytovateľ e-mailovej schránky [doplniť],</li>
+        <li>Websupport (e-mailová schránka),</li>
         <li>Google (meranie návštevnosti, len s vaším súhlasom),</li>
         <li>účtovník, ak dôjde k fakturácii.</li>
       </ul>
@@ -89,7 +89,7 @@ import PageHead from '../components/PageHead.astro';
         Slovenskej republiky.
       </p>
 
-      <p>Tieto zásady platia od [dátum].</p>
+      <p>Tieto zásady platia od 5. decembra 2026.</p>
     </div>
   </section>
 </Base>
