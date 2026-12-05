@@ -40,7 +40,8 @@ Vzor je v `.env.example`.
   neopakuje, aby sa formulár nedal zneužiť na posielanie textu cudzím ľuďom.
   Je to servisná správa, nie reklama: bez marketingového súhlasu do nej nepatrí ponuka služieb ani výzvy.
 - `LEAD_TO_EMAIL`: kam dopyty chodia (predvolene e-mail zo `src/data/site.ts`).
-- `PUBLIC_GTM_ID`: Google Tag Manager. Keď je nastavené, načíta sa GTM s Consent Mode v2 a cookie lišta.
+- `PUBLIC_GTM_ID`: prepíše ID Google Tag Managera. Predvolené `GTM-WF63TJHL` je v `src/data/site.ts`;
+  s ním sa načíta GTM s Consent Mode v2 a cookie lišta.
 
 ## Pred spustením
 
