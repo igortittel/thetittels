@@ -3,6 +3,17 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../data/site';
 const c = site.company;
+
+// Kapitoly: z nich sa skladá obsah vpravo (na mobile nad textom).
+const toc = [
+  { id: 'prevadzkovatel', title: 'Prevádzkovateľ' },
+  { id: 'udaje', title: 'Aké údaje spracúvame a prečo' },
+  { id: 'uchovavanie', title: 'Ako dlho údaje uchovávame' },
+  { id: 'prijemcovia', title: 'Komu údaje sprístupňujeme' },
+  { id: 'cookies', title: 'Cookies' },
+  { id: 'prava', title: 'Vaše práva' },
+];
+const valid = '5. decembra 2026';
 ---
 
 <Base
@@ -13,16 +24,24 @@ const c = site.company;
     title="Ochrana a spracovanie osobných údajov"
     lede="Zbierame len to, čo potrebujeme na odpoveď na váš dopyt. Nič nepredávame a nikomu neposielame nevyžiadané správy."
   />
-  <section class="section wrap">
-    <div class="prose">
-      <h2>Prevádzkovateľ</h2>
+  <section class="section section--end wrap legal">
+    <aside class="legal__toc" aria-label="Obsah stránky">
+      <h2 class="lab">Obsah</h2>
+      <ol>
+        {toc.map((t, i) => <li><a href={`#${t.id}`} data-toc={t.id}><span>0{i + 1}</span>{t.title}</a></li>)}
+      </ol>
+      <p class="legal__meta">Platné od {valid}. Otázky k údajom nám pošlite cez <a href="/kontakt/">kontaktný formulár</a>.</p>
+    </aside>
+
+    <div class="prose legal__text">
+      <h2 id="prevadzkovatel">Prevádzkovateľ</h2>
       <p>
         Prevádzkovateľom osobných údajov je spoločnosť {c.name}, so sídlom {c.street}, {c.zip} {c.city},
         IČO {c.ico}, zapísaná v {c.register} (ďalej „my“). The Tittels je značka tejto spoločnosti.
         Vo veciach osobných údajov nám napíšte cez <a href="/kontakt/">kontaktný formulár</a>.
       </p>
 
-      <h2>Aké údaje spracúvame a prečo</h2>
+      <h2 id="udaje">Aké údaje spracúvame a prečo</h2>
       <h3>Kontaktný formulár a dopyt</h3>
       <p>
         Keď nám pošlete správu alebo vyplníte dopyt, spracúvame meno, e-mail, prípadne telefón, názov firmy alebo
@@ -45,14 +64,14 @@ const c = site.company;
         analytické ani marketingové cookies neukladajú.
       </p>
 
-      <h2>Ako dlho údaje uchovávame</h2>
+      <h2 id="uchovavanie">Ako dlho údaje uchovávame</h2>
       <ul>
         <li>Dopyty, z ktorých nevznikla spolupráca: najviac 12 mesiacov od poslednej komunikácie.</li>
         <li>Údaje zo zmlúv a faktúr: po dobu, ktorú ukladajú účtovné a daňové predpisy (spravidla 10 rokov).</li>
         <li>Údaje z merania návštevnosti: podľa nastavenia nástroja, najviac 14 mesiacov.</li>
       </ul>
 
-      <h2>Komu údaje sprístupňujeme</h2>
+      <h2 id="prijemcovia">Komu údaje sprístupňujeme</h2>
       <p>Údaje nepredávame. Prístup k nim majú len dodávatelia, bez ktorých by web nefungoval:</p>
       <ul>
         <li>Vercel (prevádzka webu),</li>
@@ -73,7 +92,7 @@ const c = site.company;
         Zmeniť ju môžete kedykoľvek cez odkaz Nastavenia cookies v pätičke webu.
       </p>
 
-      <h2>Vaše práva</h2>
+      <h2 id="prava">Vaše práva</h2>
       <p>Podľa GDPR máte právo:</p>
       <ul>
         <li>vedieť, aké údaje o vás spracúvame, a získať ich kópiu,</li>
@@ -89,7 +108,92 @@ const c = site.company;
         Slovenskej republiky.
       </p>
 
-      <p>Tieto zásady platia od 5. decembra 2026.</p>
+      <p>Tieto zásady platia od {valid}.</p>
     </div>
   </section>
 </Base>
+
+<script>
+  // Zvýrazní v obsahu kapitolu, ktorú práve čítate.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  const heads = links.map((a) => document.getElementById(a.dataset.toc!)).filter(Boolean) as HTMLElement[];
+  const mark = () => {
+    const line = window.innerHeight * 0.3;
+    let current = heads[0]?.id;
+    for (const h of heads) if (h.getBoundingClientRect().top <= line) current = h.id;
+    links.forEach((a) => a.toggleAttribute('aria-current', a.dataset.toc === current));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>
+
+<style>
+  .legal {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .legal__text > :first-child {
+    margin-top: 0;
+  }
+  .legal__toc {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--ink);
+  }
+  .legal__toc ol {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legal__toc li + li {
+    border-top: 1px solid var(--hair);
+  }
+  .legal__toc ol a {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-items: baseline;
+    min-height: 2.75rem;
+    padding: 0.55rem 0;
+    font-size: var(--step--1);
+    line-height: 1.35;
+    text-decoration: none;
+    color: var(--mid);
+    transition: color 0.2s;
+  }
+  .legal__toc ol a span {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+  .legal__toc ol a:hover {
+    color: var(--ink);
+  }
+  .legal__meta {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hair);
+    font-size: var(--step--1);
+    color: var(--mid);
+  }
+  @media (min-width: 56rem) {
+    .legal {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: 3rem clamp(2rem, 6vw, 7rem);
+    }
+    .legal__text {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .legal__toc {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 5.5rem;
+    }
+    /* Aktuálna kapitola len tam, kde obsah zostáva na obrazovke. */
+    .legal__toc ol a[aria-current] {
+      color: var(--ink);
+      font-weight: 620;
+    }
+  }
+</style>
