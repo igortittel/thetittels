@@ -20,7 +20,7 @@ export function wireLeadForm(form: HTMLFormElement, extra: () => Record<string, 
       const res = await fetch('/api/lead/', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...data, ...extra(), page: location.pathname }),
+        body: JSON.stringify({ ...data, ...extra(), source: form.dataset.lead, page: location.pathname }),
       });
       if (!res.ok) throw new Error(String(res.status));
       (window as any).dataLayer?.push({ event: 'generate_lead', lead_source: form.dataset.lead });
@@ -29,8 +29,14 @@ export function wireLeadForm(form: HTMLFormElement, extra: () => Record<string, 
         done.hidden = false;
         done.focus();
       }
-    } catch {
-      say('Správu sa nepodarilo odoslať. Skontrolujte pripojenie a skúste to o chvíľu znova.', true);
+    } catch (err) {
+      const code = err instanceof Error ? err.message : '';
+      say(
+        code === '503' || code === '502'
+          ? 'Správu sa teraz nepodarilo odoslať na našej strane. Skúste to prosím o chvíľu znova.'
+          : 'Správu sa nepodarilo odoslať. Skontrolujte pripojenie a skúste to o chvíľu znova.',
+        true,
+      );
       button?.removeAttribute('disabled');
     }
   });
