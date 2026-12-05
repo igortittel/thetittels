@@ -1,5 +1,8 @@
 // Automatické potvrdenie pre človeka, ktorý vyplnil formulár.
-// Je to zároveň ukážka našej práce: odíde hneď a obsah sa poskladá z odpovedí v dopyte.
+// Odíde hneď a pri dopyte sa obsah poskladá z odpovedí.
+//
+// Je to len servisná správa k dopytu. Nepatrí sem nič propagačné (ponuka služieb, odkazy na ne, výzvy):
+// bez marketingového súhlasu by to bola nevyžiadaná reklama.
 //
 // Zámerne nevracia voľný text, ktorý návštevník napísal (správa, firma). Formulár by sa inak dal zneužiť
 // na posielanie ľubovoľného textu na cudzie adresy z našej domény.
@@ -99,11 +102,8 @@ export function confirmationEmail(c: Confirmation) {
             <p style="margin:0;font-family:${C.serif};font-size:17px;line-height:26px;color:${C.paper};">${esc(c.role.text)}</p>
             ${
               services.length
-                ? `<p style="margin:20px 0 0;font-family:${C.mono};font-size:11px;line-height:20px;letter-spacing:1.2px;text-transform:uppercase;">${services
-                    .map(
-                      (s) =>
-                        `<a href="${url(`/sluzby/${s.slug}/`)}" style="color:${C.invMid};text-decoration:underline;">${esc(s.name)}</a>`,
-                    )
+                ? `<p style="margin:20px 0 0;font-family:${C.mono};font-size:11px;line-height:20px;letter-spacing:1.2px;text-transform:uppercase;color:${C.invMid};">${services
+                    .map((s) => esc(s.name))
                     .join('&nbsp;&nbsp;·&nbsp;&nbsp;')}</p>`
                 : ''
             }
@@ -130,11 +130,6 @@ export function confirmationEmail(c: Confirmation) {
       </td></tr>`
     : '';
 
-  const demoText =
-    c.kind === 'dopyt'
-      ? 'Tento e-mail odišiel automaticky v tej istej sekunde, ako ste stlačili Odoslať, a jeho obsah sa poskladal z vašich odpovedí. Na rovnakom princípe staviame automatizácie pre klientov: správna správa, správnemu človeku, v správnej chvíli. Cez e-mail, SMS aj WhatsApp.'
-      : 'Tento e-mail odišiel automaticky v tej istej sekunde, ako ste stlačili Odoslať. Formulár, potvrdenie pre vás a upozornenie pre nás tvoria malú automatizáciu. Na rovnakom princípe staviame klientom celé scenáre: od potvrdenia dopytu po starostlivosť o zákazníka po nákupe. Cez e-mail, SMS aj WhatsApp.';
-
   const html = `<!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -144,7 +139,7 @@ export function confirmationEmail(c: Confirmation) {
 <title>${esc(subject)}</title>
 </head>
 <body style="margin:0;padding:0;background:${C.paper};-webkit-text-size-adjust:100%;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Ozveme sa do dvoch pracovných dní. Medzitým: tento e-mail je ukážka toho, čo robíme.</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Ozveme sa do dvoch pracovných dní.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.paper};">
   <tr><td align="center" style="padding:24px 12px 40px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
@@ -171,16 +166,6 @@ export function confirmationEmail(c: Confirmation) {
       <tr><td style="padding:32px 32px 0;">
         ${label('Čo bude ďalej')}
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${stepRows}
-        </table>
-      </td></tr>
-
-      <tr><td style="padding:16px 32px 0;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${C.ink};">
-          <tr><td style="padding:24px 24px 22px;">
-            ${label('Mimochodom')}
-            <p style="margin:0 0 16px;font-family:${C.serif};font-size:16px;line-height:25px;color:${C.ink};">${demoText}</p>
-            <a href="${url('/sluzby/marketingova-automatizacia/')}" style="display:inline-block;padding:12px 18px;background:${C.ink};color:${C.paper};font-family:${C.mono};font-size:12px;line-height:16px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;">Marketingová automatizácia</a>
-          </td></tr>
         </table>
       </td></tr>
 
@@ -217,7 +202,7 @@ export function confirmationEmail(c: Confirmation) {
   }
   t.push('ČO BUDE ĎALEJ');
   steps(c.kind).forEach((s, i) => t.push(`0${i + 1} ${s.when}: ${s.title}. ${s.text}`));
-  t.push('', 'MIMOCHODOM', demoText, url('/sluzby/marketingova-automatizacia/'), '');
+  t.push('');
   t.push('Chcete niečo doplniť? Stačí odpovedať na tento e-mail.', '', site.person, site.name, '');
   t.push(
     '--',
