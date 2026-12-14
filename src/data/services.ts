@@ -35,11 +35,11 @@ export const services: Service[] = [
     after: 'Za pár sekúnd vie, čo robíte, prečo práve vy a ako sa vám ozvať.',
     lead: 'Skôr než vám zákazník zavolá, pozrie sa na váš web. Za pár sekúnd sa rozhodne, či ste ten pravý, a vy pri tom nie ste. Staviame weby pre živnostníkov a malé firmy, ktoré ten prvý rozhovor zvládnu za vás: jasne povedia, čo robíte, a dovedú návštevníka až ku kontaktu.',
     pitch: {
-      title: 'Web, ktorý predáva',
+      title: 'Postavený na predaj, nie na obdiv',
       text: [
-        'Väčšina webov vzniká tak, že grafik nakreslí pekný dizajn a programátor ho oživí. Nikto z nich sa nepýta, prečo by si mal zákazník vybrať práve vás.',
-        'My weby robíme ako marketéri. Viac ako dvanásť rokov nastavujeme kampane a meranie, takže denne vidíme, pri ktorej vete sa ľudia rozhodnú a pri ktorej odídu. Každý web preto začíname otázkou, čo má návštevník urobiť, a až potom riešime farby.',
-        'A keď web beží, v číslach vidíme, či funguje. Ak nie, upravíme ho.',
+        'Pekný web ešte nič nepredá. Rozhoduje, či návštevník rýchlo pochopí, prečo si vybrať práve vás, a vie, čo urobiť ďalej.',
+        'Za každým naším webom je viac ako dvanásť rokov praxe v kampaniach a meraní. Vieme, pri ktorej vete sa zákazník rozhodne a pri ktorej odíde. Preto najprv navrhujeme cestu k dopytu a až potom vzhľad.',
+        'Po spustení sledujeme výsledky v číslach a web podľa nich ďalej zlepšujeme.',
       ],
     },
     when: [
