@@ -57,6 +57,11 @@ import PageHead from '../components/PageHead.astro';
   import { wireLeadForm } from '../scripts/lead';
   const form = document.querySelector<HTMLFormElement>('[data-lead="kontakt"]');
   if (form) wireLeadForm(form);
+  // Odkaz z ponuky bezplatnej kontroly webu predvyplní správu.
+  const message = form?.querySelector<HTMLTextAreaElement>('[name="message"]');
+  if (message && !message.value && new URLSearchParams(location.search).get('tema') === 'kontrola-webu') {
+    message.value = 'Prosím o bezplatnú kontrolu webu: https://';
+  }
 </script>
 
 <style>

@@ -11,87 +11,136 @@ export type Service = {
   faq: { q: string; a: string }[];
   // Voliteľná sekcia navyše: téma, ktorú služba pokrýva do hĺbky.
   // `ring`: kroky idú dookola, zobrazia sa ako kruh, ktorý sa otáča pri skrolovaní.
-  focus?: { title: string; lead: string; items: { title: string; text: string }[]; ring?: boolean };
+  // `cta`: tlačidlo pod sekciou, napríklad na kontaktný formulár s predvyplnenou správou.
+  focus?: {
+    title: string;
+    lead: string;
+    items: { title: string; text: string }[];
+    ring?: boolean;
+    cta?: { label: string; href: string };
+  };
+  // Voliteľná sekcia hneď po úvode: prečo práve my.
+  pitch?: { title: string; text: string[] };
+  // Voliteľný princíp v troch vrstvách: komu je ktorá vrstva určená ako prvému.
+  layers?: { title: string; lead: string; items: { layer: string; motto: string; text: string }[] };
 };
 
 export const services: Service[] = [
   {
     slug: 'web-development',
-    name: 'Web development',
-    short: 'Weby a e-shopy na mieru, aktuálne a bezpečné. WordPress alebo vlastný kód.',
+    name: 'Tvorba webu',
+    short: 'Weby pre živnostníkov a malé firmy, ktoré za vás zvládnu prvý rozhovor so zákazníkom.',
     tag: 'WEB',
-    today: 'Každá úprava webu trvá týždne a nikto nevie, kedy sa naposledy aktualizoval.',
-    after: 'Text si zmeníte sami, web je aktuálny a citlivé údaje z neho neunikajú.',
-    lead: 'Staviame weby a e-shopy, ktoré sú rýchle, dajú sa spravovať a majú meranie pripravené od prvého dňa. Na WordPresse tam, kde potrebujete redakčný systém, a vo vlastnom kóde tam, kde rozhoduje výkon. Existujúce weby skontrolujeme aj z pohľadu bezpečnosti.',
+    today: 'Zákazník si vás nájde, nepochopí, čo presne robíte, a zavolá konkurencii.',
+    after: 'Za pár sekúnd vie, čo robíte, prečo práve vy a ako sa vám ozvať.',
+    lead: 'Skôr než vám zákazník zavolá, pozrie sa na váš web. Za pár sekúnd sa rozhodne, či ste ten pravý, a vy pri tom nie ste. Staviame weby pre živnostníkov a malé firmy, ktoré ten prvý rozhovor zvládnu za vás: jasne povedia, čo robíte, a dovedú návštevníka až ku kontaktu.',
+    pitch: {
+      title: 'Postavený na predaj, nie na obdiv',
+      text: [
+        'Pekný web ešte nič nepredá. Rozhoduje, či návštevník rýchlo pochopí, prečo si vybrať práve vás, a vie, čo urobiť ďalej.',
+        'Za každým naším webom je viac ako dvanásť rokov praxe v kampaniach a meraní. Vieme, pri ktorej vete sa zákazník rozhodne a pri ktorej odíde. Preto najprv navrhujeme cestu k dopytu a až potom vzhľad.',
+        'Po spustení sledujeme výsledky v číslach a web podľa nich ďalej zlepšujeme.',
+      ],
+    },
     when: [
-      'Web je pomalý a každá úprava trvá týždne.',
-      'Spúšťate nový produkt, službu alebo e-shop.',
-      'Súčasný web vyzerá dobre, ale neprináša dopyty.',
-      'Neviete, či sú pluginy aktuálne a či z webu neunikajú údaje zákazníkov.',
+      'Zákazníci prichádzajú na odporúčanie, ale z webu sa neozve nikto.',
+      'Začínate podnikať alebo pridávate novú službu.',
+      'Za web sa trochu hanbíte a radšej naň nikoho neposielate.',
+      'Kvôli každej drobnej zmene musíte niekoho naháňať.',
     ],
     get: [
-      'Štruktúru a obsah navrhnuté podľa toho, čo má návštevník urobiť.',
-      'Web pripravený pre vyhľadávače aj AI asistentov: čistý kód, štruktúrované dáta, rýchle načítanie.',
-      'Meranie, formuláre a zaškolenie, aby ste si obsah menili sami.',
+      'Web, ktorý za pár sekúnd povie, čo robíte, pre koho a prečo práve vy.',
+      'Cestu ku kontaktu, ktorú netreba hľadať: telefón, formulár alebo rezervácia vždy na dosah.',
+      'Web, ktorému rozumie Google aj AI asistenti, s meraním od prvého dňa.',
     ],
-    focus: {
-      title: 'Bezpečnosť webu',
-      lead: 'Väčšina napadnutých webov nepadne pre šikovného hackera, ale pre plugin, ktorý roky nikto neaktualizoval. Web skontrolujeme tak, ako ho vidí útočník, a výsledok dostanete v reči, ktorej rozumiete.',
+    layers: {
+      title: 'Jeden web, traja čitatelia',
+      lead: 'Váš web dnes nečíta len človek. Prechádzajú ho roboty vyhľadávačov a čoraz častejšie aj AI asistenti, ktorí za zákazníka hľadajú, porovnávajú a rovno posielajú dopyt. Každému z nich web píšeme v jeho jazyku.',
       items: [
         {
-          title: 'Aktuálne verzie',
-          text: 'Jadro, pluginy a šablóny porovnáme s verejnými databázami známych zraniteľností.',
+          layer: 'Dizajn',
+          motto: 'Human first',
+          text: 'Človek sa rozhoduje očami a pocitom. Dostane prehľadnú stránku, texty bez žargónu a cestu ku kontaktu, ktorú nemusí hľadať, aj na mobile.',
         },
         {
-          title: 'Citlivé informácie',
-          text: 'Či z webu neuniká konfigurácia, zálohy, prístupové kľúče v kóde alebo mená používateľov.',
+          layer: 'Kód',
+          motto: 'Robots first',
+          text: 'Robot dizajn nevidí, číta kód. Dostane sémantické HTML, štruktúrované dáta, mapu stránok a llms.txt, aby presne vedel, čo na webe je a kde.',
         },
         {
-          title: 'Cookies a súhlas',
-          text: 'Či sa sledovacie nástroje naozaj zastavia, keď návštevník cookies odmietne.',
+          layer: 'Obsah',
+          motto: 'AI agents first',
+          text: 'AI asistent nehádá, hľadá fakty. Čo robíte, pre koho, kde, za koľko a ako sa k vám dostať, píšeme jednoznačne, aby vás mohol s istotou odporučiť.',
+        },
+      ],
+    },
+    focus: {
+      title: 'Začnite bezplatnou kontrolou webu',
+      lead: 'O novom webe sa nemusíte rozhodnúť hneď. Pošlite nám adresu toho súčasného a zadarmo sa naň pozrieme. Dostanete krátky report bez žargónu: čo funguje, čo stojí za opravu a kedy sa oplatí začať odznova.',
+      cta: { label: 'Chcem bezplatnú kontrolu', href: '/kontakt/?tema=kontrola-webu' },
+      items: [
+        {
+          title: 'Cesta k dopytu',
+          text: 'Či návštevník do pár sekúnd pochopí, čo ponúkate, a nájde cestu ku kontaktu.',
+        },
+        {
+          title: 'Rýchlosť a mobil',
+          text: 'Ako rýchlo sa web načíta a či sa dá pohodlne používať na telefóne.',
+        },
+        {
+          title: 'Vyhľadávače a AI',
+          text: 'Či webu rozumie Google aj AI asistenti: štruktúrované dáta, nadpisy, indexácia.',
+        },
+        {
+          title: 'Aktuálnosť a bezpečnosť',
+          text: 'Zastarané pluginy, známe zraniteľnosti a údaje, ktoré by z webu nemali unikať.',
+        },
+        {
+          title: 'Cookies a meranie',
+          text: 'Či meranie funguje a či rešpektuje voľbu návštevníka v cookie lište.',
         },
         {
           title: 'E-mail a doména',
           text: 'SPF, DKIM a DMARC, aby sa za vašu doménu nemohol vydávať podvodník.',
         },
-        {
-          title: 'Server a hlavičky',
-          text: 'HTTPS, bezpečnostné hlavičky a nastavenie cookies, ktoré chránia prihlásenie.',
-        },
-        {
-          title: 'Report podľa naliehavosti',
-          text: 'Čo riešiť dnes, čo tento týždeň a čo pri najbližšej úprave. Bez strašenia a bez žargónu.',
-        },
       ],
     },
     faq: [
       {
-        q: 'WordPress alebo vlastný kód?',
-        a: 'WordPress sa hodí, keď obsah upravuje viac ľudí a potrebujete hotové rozšírenia. Vlastný kód je vhodný pre menší web, kde chcete maximálnu rýchlosť a minimum údržby. Odporučíme to, čo vám ušetrí viac starostí.',
+        q: 'Koľko stojí web?',
+        a: 'Jednoduchý web začína na 499 € bez DPH. Väčší web s viacerými podstránkami, rezerváciami či e-shopom naceníme podľa rozsahu. Presnú sumu poznáte po úvodnom rozhovore, ešte predtým, než sa do čohokoľvek pustíme.',
       },
       {
-        q: 'Robíte aj e-shopy?',
-        a: 'Áno, vrátane platieb, dopravy a e-commerce merania.',
+        q: 'Čo je v cene jednoduchého webu?',
+        a: 'Jednostránkový web so všetkým, čo k nemu patrí: ochrana osobných údajov, zásady cookies, identifikačné údaje firmy, funkčná cookie lišta a nastavené základné meranie. Doménu a hosting si zabezpečujete vy, takže sú od začiatku na vaše meno.',
+      },
+      {
+        q: 'Kto dodá texty a fotky?',
+        a: 'Ideálne vy. Svoje podnikanie poznáte najlepšie a vlastné fotky pôsobia dôveryhodnejšie než fotobanka. Ak ich nemáte, pripravíme základné texty, ktoré potom spolu doladíme.',
+      },
+      {
+        q: 'Vlastný kód alebo WordPress?',
+        a: 'Väčšina klientov nechce web spravovať, chce, aby fungoval. Pre nich je lepší vlastný kód: je rýchlejší, nepotrebuje pluginy ani ich aktualizácie a úpravy urobíme za vás. WordPress odporučíme, keď chcete obsah meniť často sami alebo ho upravuje viac ľudí.',
+      },
+      {
+        q: 'Kto sa o web stará po spustení a koľko to stojí?',
+        a: 'Máme dve úrovne. Dohľad za 39 € mesačne bez DPH je pre jednoduchý web: zálohy, kontrola, či web beží, a drobné úpravy do 30 minút mesačne. Správa od 100 € mesačne bez DPH je pre WordPress a väčšie weby: aktualizácie, zálohy, bezpečnosť a pravidelné úpravy v dohodnutom rozsahu. Ak sa o web chcete starať sami, nemusíte si brať ani jedno. Prístupy sú vždy na vaše meno.',
       },
       {
         q: 'Viete prebrať a opraviť existujúci web?',
         a: 'Áno. Najprv sa pozrieme, čo sa dá opraviť. Prerábať od základu odporučíme len vtedy, keď by opravy vyšli drahšie než nový web.',
       },
       {
-        q: 'Kto sa o web stará po spustení?',
-        a: 'Vy, ak chcete. Web odovzdáme so zaškolením a všetky prístupy sú na vaše meno. Ak sa o aktualizácie a úpravy starať nechcete, dohodneme sa na správe.',
+        q: 'Robíte aj e-shopy?',
+        a: 'Áno, vrátane platieb a dopravy. A keďže robíme aj meranie a kampane, e-shop na ne napojíme hneď od spustenia, nie dodatočne.',
       },
       {
-        q: 'Viete skontrolovať bezpečnosť nášho súčasného webu?',
-        a: 'Áno. Základný sken je pasívny: web navštívime ako bežný návštevník, prečítame jeho kód, cookies a verejné DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Dostanete report so zoznamom nálezov, rizikom a riešením ku každému z nich.',
+        q: 'Prečo riešiť AI agentov už teraz?',
+        a: 'AI asistenti už vedia sami prehľadať weby, porovnať ponuky a vyplniť formulár za človeka. Ak im váš web nedá jasné odpovede, odporučia konkurenciu, ktorá ich dáva. Ľuďom sa web nezhorší, len k nim pribudne ďalší čitateľ.',
       },
       {
-        q: 'Nahrádza to penetračný test?',
-        a: 'Nie. Odhalí najčastejšie problémy: zastarané pluginy, známe zraniteľnosti, uniknuté údaje a chyby v súhlasoch. Ak váš web potrebuje hĺbkový test, povieme vám to a odporučíme špecialistu.',
-      },
-      {
-        q: 'Bude web pripravený na kampane a meranie?',
-        a: 'Áno. Meranie, súhlasy a konverzie nastavujeme ako súčasť webu, nie až po spustení.',
+        q: 'Je kontrola webu bezpečnostný audit?',
+        a: 'Nie. Kontrola je bezplatná a pasívna: web navštívime ako bežný návštevník, prečítame jeho kód, cookies a verejné DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Odhalí najčastejšie problémy, no nenahrádza penetračný test. Ak ho váš web potrebuje, odporučíme špecialistu.',
       },
     ],
   },
