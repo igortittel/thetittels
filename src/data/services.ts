@@ -19,6 +19,8 @@ export type Service = {
     ring?: boolean;
     cta?: { label: string; href: string };
   };
+  // Voliteľná sekcia hneď po úvode: prečo práve my.
+  pitch?: { title: string; text: string[] };
   // Voliteľný princíp v troch vrstvách: komu je ktorá vrstva určená ako prvému.
   layers?: { title: string; lead: string; items: { layer: string; motto: string; text: string }[] };
 };
@@ -32,6 +34,14 @@ export const services: Service[] = [
     today: 'Zákazník si vás nájde, nepochopí, čo presne robíte, a zavolá konkurencii.',
     after: 'Za pár sekúnd vie, čo robíte, prečo práve vy a ako sa vám ozvať.',
     lead: 'Skôr než vám zákazník zavolá, pozrie sa na váš web. Za pár sekúnd sa rozhodne, či ste ten pravý, a vy pri tom nie ste. Staviame weby pre živnostníkov a malé firmy, ktoré ten prvý rozhovor zvládnu za vás: jasne povedia, čo robíte, a dovedú návštevníka až ku kontaktu.',
+    pitch: {
+      title: 'Web, ktorý predáva',
+      text: [
+        'Väčšina webov vzniká tak, že grafik nakreslí pekný dizajn a programátor ho oživí. Nikto z nich sa nepýta, prečo by si mal zákazník vybrať práve vás.',
+        'My weby robíme ako marketéri. Viac ako dvanásť rokov nastavujeme kampane a meranie, takže denne vidíme, pri ktorej vete sa ľudia rozhodnú a pri ktorej odídu. Každý web preto začíname otázkou, čo má návštevník urobiť, a až potom riešime farby.',
+        'A keď web beží, v číslach vidíme, či funguje. Ak nie, upravíme ho.',
+      ],
+    },
     when: [
       'Zákazníci prichádzajú na odporúčanie, ale z webu sa neozve nikto.',
       'Začínate podnikať alebo pridávate novú službu.',
