@@ -117,6 +117,10 @@ export const services: Service[] = [
         a: 'Väčšinou my. Úpravy textov, nové podstránky aj technickú stránku riešime za vás. Ak si web chcete spravovať sami, postavíme ho na WordPresse a zaškolíme vás. Všetky prístupy sú v oboch prípadoch na vaše meno.',
       },
       {
+        q: 'Koľko stojí starostlivosť o web?',
+        a: 'Máme dve úrovne. Dohľad za 39 € mesačne bez DPH je pre jednoduchý web: zálohy, kontrola, či web beží, a drobné úpravy do 30 minút mesačne. Správa od 100 € mesačne bez DPH je pre WordPress a väčšie weby: aktualizácie, zálohy, bezpečnosť a pravidelné úpravy v dohodnutom rozsahu. Ak sa o web chcete starať sami, nemusíte si brať ani jedno.',
+      },
+      {
         q: 'Viete prebrať a opraviť existujúci web?',
         a: 'Áno. Najprv sa pozrieme, čo sa dá opraviť. Prerábať od základu odporučíme len vtedy, keď by opravy vyšli drahšie než nový web.',
       },
