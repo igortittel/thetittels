@@ -108,6 +108,26 @@ const schema = [
     </ul>
   </section>
 
+  {
+    service.layers && (
+      <section class="section wrap focus layers" aria-labelledby="h-layers">
+        <div class="focus__head">
+          <h2 id="h-layers">{service.layers.title}</h2>
+          <p class="lede">{service.layers.lead}</p>
+        </div>
+        <ol class="layers__list" data-reveal="children">
+          {service.layers.items.map((item) => (
+            <li>
+              <span class="lab">{item.layer}</span>
+              <h3>{item.motto}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
   {service.focus?.ring && <Journey {...service.focus} />}
 
   {
@@ -293,6 +313,28 @@ const schema = [
     color: var(--mid);
   }
 
+  .layers__list {
+    display: grid;
+    border-top: 1px solid var(--ink);
+  }
+  .layers__list li {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding-block: clamp(1.25rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--hair);
+  }
+  .layers__list h3 {
+    font-size: calc(var(--step-1) * 1.35);
+    font-weight: 360;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .layers__list p {
+    max-width: 30em;
+    color: var(--mid);
+  }
+
   .faq {
     display: grid;
     gap: 1.5rem;
@@ -425,6 +467,10 @@ const schema = [
     }
     .focus__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3rem;
+    }
+    .layers__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: 3rem;
     }
     .faq {

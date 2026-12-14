@@ -12,6 +12,8 @@ export type Service = {
   // Voliteľná sekcia navyše: téma, ktorú služba pokrýva do hĺbky.
   // `ring`: kroky idú dookola, zobrazia sa ako kruh, ktorý sa otáča pri skrolovaní.
   focus?: { title: string; lead: string; items: { title: string; text: string }[]; ring?: boolean };
+  // Voliteľný princíp v troch vrstvách: komu je ktorá vrstva určená ako prvému.
+  layers?: { title: string; lead: string; items: { layer: string; motto: string; text: string }[] };
 };
 
 export const services: Service[] = [
@@ -31,9 +33,30 @@ export const services: Service[] = [
     ],
     get: [
       'Štruktúru a obsah navrhnuté podľa toho, čo má návštevník urobiť.',
-      'Web pripravený pre vyhľadávače aj AI asistentov: čistý kód, štruktúrované dáta, rýchle načítanie.',
+      'Web pripravený pre ľudí, vyhľadávače aj AI agentov: čistý kód, štruktúrované dáta, rýchle načítanie.',
       'Meranie, formuláre a zaškolenie, aby ste si obsah menili sami.',
     ],
+    layers: {
+      title: 'Pre ľudí, roboty aj AI agentov',
+      lead: 'Web dnes nečíta len človek. Vyhľadávače ho prechádzajú robotmi a čoraz častejšie za zákazníka nakúpi, rezervuje alebo pošle dopyt AI agent. Preto web staviame tak, aby každý z nich našiel všetky informácie, ktoré potrebuje na vykonanie želanej akcie.',
+      items: [
+        {
+          layer: 'Frontend',
+          motto: 'Human first',
+          text: 'To, čo vidí a ovláda človek, navrhujeme pre človeka: jasná cesta k cieľu, čitateľné texty, prístupnosť a rýchle načítanie aj na mobile.',
+        },
+        {
+          layer: 'Backend',
+          motto: 'Robots first',
+          text: 'Pod povrchom je web pripravený pre stroje: sémantický kód, štruktúrované dáta, sitemap, llms.txt, stabilné adresy a rýchla odpoveď servera.',
+        },
+        {
+          layer: 'Obsah',
+          motto: 'AI agents first',
+          text: 'Ceny, podmienky, dostupnosť a postup objednávky píšeme ako jednoznačné fakty, nie slogany. AI agent tak bez hádania zistí, čo ponúkate, a akciu dokončí za svojho používateľa.',
+        },
+      ],
+    },
     focus: {
       title: 'Bezpečnosť webu',
       lead: 'Väčšina napadnutých webov nepadne pre šikovného hackera, ale pre plugin, ktorý roky nikto neaktualizoval. Web skontrolujeme tak, ako ho vidí útočník, a výsledok dostanete v reči, ktorej rozumiete.',
@@ -88,6 +111,10 @@ export const services: Service[] = [
       {
         q: 'Nahrádza to penetračný test?',
         a: 'Nie. Odhalí najčastejšie problémy: zastarané pluginy, známe zraniteľnosti, uniknuté údaje a chyby v súhlasoch. Ak váš web potrebuje hĺbkový test, povieme vám to a odporučíme špecialistu.',
+      },
+      {
+        q: 'Prečo riešiť AI agentov už teraz?',
+        a: 'Noví AI asistenti už vedia sami prehľadať weby, porovnať ponuky a vyplniť formulár za človeka. Ak im web nedá jasné informácie, odporučia konkurenciu, ktorá ich dáva. Pre ľudí sa web nezhorší, len k nim pribudne ďalší typ návštevníka.',
       },
       {
         q: 'Bude web pripravený na kampane a meranie?',
