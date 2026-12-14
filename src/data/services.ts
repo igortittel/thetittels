@@ -27,46 +27,46 @@ export const services: Service[] = [
   {
     slug: 'web-development',
     name: 'Tvorba webu',
-    short: 'Weby pre živnostníkov a malé firmy, ktoré prinášajú dopyty. Postavíme ich aj sa o ne postaráme.',
+    short: 'Weby pre živnostníkov a malé firmy, ktoré za vás zvládnu prvý rozhovor so zákazníkom.',
     tag: 'WEB',
-    today: 'Web kedysi niekto spravil, odvtedy sa nemení a dopyty z neho nechodia.',
-    after: 'Web jasne povie, čo robíte, a z návštevníka spraví dopyt. O zvyšok sa postaráme my.',
-    lead: 'Staviame weby pre živnostníkov a menšie firmy, ktoré poskytujú služby. Web má jednu úlohu: aby návštevník rýchlo pochopil, čo ponúkate, a ozval sa vám. Väčšinou ho píšeme vo vlastnom kóde a staráme sa oň za vás. Ak chcete obsah meniť sami, postavíme ho na WordPresse. Robíme aj e-shopy. Jednoduchý web začína na 499 € bez DPH.',
+    today: 'Zákazník si vás nájde, nepochopí, čo presne robíte, a zavolá konkurencii.',
+    after: 'Za pár sekúnd vie, čo robíte, prečo práve vy a ako sa vám ozvať.',
+    lead: 'Skôr než vám zákazník zavolá, pozrie sa na váš web. Za pár sekúnd sa rozhodne, či ste ten pravý, a vy pri tom nie ste. Staviame weby pre živnostníkov a malé firmy, ktoré ten prvý rozhovor zvládnu za vás: jasne povedia, čo robíte, a dovedú návštevníka až ku kontaktu.',
     when: [
-      'Web máte, ale zákazníci chodia z odporúčaní, nie z neho.',
-      'Začínate podnikať alebo spúšťate novú službu.',
-      'Každá úprava webu znamená hľadať niekoho, kto sa v ňom vyzná.',
-      'Neviete, kedy sa web naposledy aktualizoval a kto k nemu má prístup.',
+      'Zákazníci prichádzajú na odporúčanie, ale z webu sa neozve nikto.',
+      'Začínate podnikať alebo pridávate novú službu.',
+      'Za web sa trochu hanbíte a radšej naň nikoho neposielate.',
+      'Kvôli každej drobnej zmene musíte niekoho naháňať.',
     ],
     get: [
-      'Štruktúru a texty postavené okolo toho, čo má návštevník urobiť: zavolať, napísať alebo objednať.',
-      'Web pripravený pre ľudí, vyhľadávače aj AI agentov.',
-      'Meranie a formuláre od prvého dňa a všetky prístupy na vaše meno.',
+      'Web, ktorý za pár sekúnd povie, čo robíte, pre koho a prečo práve vy.',
+      'Cestu ku kontaktu, ktorú netreba hľadať: telefón, formulár alebo rezervácia vždy na dosah.',
+      'Web, ktorému rozumie Google aj AI asistenti, s meraním od prvého dňa.',
     ],
     layers: {
-      title: 'Pre ľudí, roboty aj AI agentov',
-      lead: 'Web dnes nečíta len človek. Vyhľadávače ho prechádzajú robotmi a čoraz častejšie za zákazníka hľadá, porovnáva a posiela dopyt AI asistent. Každý z nich preto má na webe svoju vrstvu a v nej všetko, čo potrebuje, aby sa rozhodol a konal.',
+      title: 'Jeden web, traja čitatelia',
+      lead: 'Váš web dnes nečíta len človek. Prechádzajú ho roboty vyhľadávačov a čoraz častejšie aj AI asistenti, ktorí za zákazníka hľadajú, porovnávajú a rovno posielajú dopyt. Každému z nich web píšeme v jeho jazyku.',
       items: [
         {
           layer: 'Dizajn',
           motto: 'Human first',
-          text: 'Čo vidí človek, navrhujeme pre človeka: jasná cesta ku kontaktu, čitateľné texty, prístupnosť a rýchle načítanie aj na mobile.',
+          text: 'Človek sa rozhoduje očami a pocitom. Dostane prehľadnú stránku, texty bez žargónu a cestu ku kontaktu, ktorú nemusí hľadať, aj na mobile.',
         },
         {
           layer: 'Kód',
           motto: 'Robots first',
-          text: 'Pod povrchom je web zrozumiteľný pre stroje: sémantické HTML, štruktúrované dáta, sitemap, llms.txt a formuláre, ktoré vie vyplniť aj AI agent.',
+          text: 'Robot dizajn nevidí, číta kód. Dostane sémantické HTML, štruktúrované dáta, mapu stránok a llms.txt, aby presne vedel, čo na webe je a kde.',
         },
         {
           layer: 'Obsah',
           motto: 'AI agents first',
-          text: 'Čo robíte, pre koho, kde, za koľko a ako vás kontaktovať, píšeme ako jednoznačné fakty. Agent ich nemusí hádať a človek ich ocení tiež.',
+          text: 'AI asistent nehádá, hľadá fakty. Čo robíte, pre koho, kde, za koľko a ako sa k vám dostať, píšeme jednoznačne, aby vás mohol s istotou odporučiť.',
         },
       ],
     },
     focus: {
-      title: 'Začnite bezplatnou kontrolou súčasného webu',
-      lead: 'Tušíte, že s webom niečo nie je v poriadku? Pošlite nám jeho adresu a zadarmo sa naň pozrieme. Dostanete krátky report v reči, ktorej rozumiete: čo funguje, čo stojí za opravu a kedy sa oplatí začať odznova.',
+      title: 'Začnite bezplatnou kontrolou webu',
+      lead: 'O novom webe sa nemusíte rozhodnúť hneď. Pošlite nám adresu toho súčasného a zadarmo sa naň pozrieme. Dostanete krátky report bez žargónu: čo funguje, čo stojí za opravu a kedy sa oplatí začať odznova.',
       cta: { label: 'Chcem bezplatnú kontrolu', href: '/kontakt/?tema=kontrola-webu' },
       items: [
         {
@@ -98,27 +98,23 @@ export const services: Service[] = [
     faq: [
       {
         q: 'Koľko stojí web?',
-        a: 'Jednoduchý web začína na 499 € bez DPH. Väčší web s viacerými podstránkami, rezerváciami či e-shopom naceníme podľa rozsahu. Presnú sumu dostanete po úvodnom rozhovore, ešte predtým, než sa do čohokoľvek pustíme.',
+        a: 'Jednoduchý web začína na 499 € bez DPH. Väčší web s viacerými podstránkami, rezerváciami či e-shopom naceníme podľa rozsahu. Presnú sumu poznáte po úvodnom rozhovore, ešte predtým, než sa do čohokoľvek pustíme.',
       },
       {
         q: 'Čo je v cene jednoduchého webu?',
-        a: 'Jednostránkový web so všetkým, čo potrebuje: podstránky ochrana osobných údajov a zásady cookies, identifikačné údaje firmy, funkčná cookie lišta a nastavené základné meranie. Doménu a hosting si zabezpečujete vy, takže sú od začiatku na vaše meno.',
+        a: 'Jednostránkový web so všetkým, čo k nemu patrí: ochrana osobných údajov, zásady cookies, identifikačné údaje firmy, funkčná cookie lišta a nastavené základné meranie. Doménu a hosting si zabezpečujete vy, takže sú od začiatku na vaše meno.',
       },
       {
         q: 'Kto dodá texty a fotky?',
-        a: 'Najlepšie vy, svoje podnikanie poznáte najlepšie a vlastné fotky pôsobia dôveryhodnejšie než fotobanka. Ak ich nemáte, pripravíme základné texty, ktoré si potom môžete upraviť.',
+        a: 'Ideálne vy. Svoje podnikanie poznáte najlepšie a vlastné fotky pôsobia dôveryhodnejšie než fotobanka. Ak ich nemáte, pripravíme základné texty, ktoré potom spolu doladíme.',
       },
       {
         q: 'Vlastný kód alebo WordPress?',
         a: 'Väčšina klientov nechce web spravovať, chce, aby fungoval. Pre nich je lepší vlastný kód: je rýchlejší, nepotrebuje pluginy ani ich aktualizácie a úpravy urobíme za vás. WordPress odporučíme, keď chcete obsah meniť často sami alebo ho upravuje viac ľudí.',
       },
       {
-        q: 'Kto sa o web stará po spustení?',
-        a: 'Väčšinou my. Úpravy textov, nové podstránky aj technickú stránku riešime za vás. Ak si web chcete spravovať sami, postavíme ho na WordPresse a zaškolíme vás. Všetky prístupy sú v oboch prípadoch na vaše meno.',
-      },
-      {
-        q: 'Koľko stojí starostlivosť o web?',
-        a: 'Máme dve úrovne. Dohľad za 39 € mesačne bez DPH je pre jednoduchý web: zálohy, kontrola, či web beží, a drobné úpravy do 30 minút mesačne. Správa od 100 € mesačne bez DPH je pre WordPress a väčšie weby: aktualizácie, zálohy, bezpečnosť a pravidelné úpravy v dohodnutom rozsahu. Ak sa o web chcete starať sami, nemusíte si brať ani jedno.',
+        q: 'Kto sa o web stará po spustení a koľko to stojí?',
+        a: 'Máme dve úrovne. Dohľad za 39 € mesačne bez DPH je pre jednoduchý web: zálohy, kontrola, či web beží, a drobné úpravy do 30 minút mesačne. Správa od 100 € mesačne bez DPH je pre WordPress a väčšie weby: aktualizácie, zálohy, bezpečnosť a pravidelné úpravy v dohodnutom rozsahu. Ak sa o web chcete starať sami, nemusíte si brať ani jedno. Prístupy sú vždy na vaše meno.',
       },
       {
         q: 'Viete prebrať a opraviť existujúci web?',
@@ -126,11 +122,11 @@ export const services: Service[] = [
       },
       {
         q: 'Robíte aj e-shopy?',
-        a: 'Áno, vrátane platieb a dopravy. Keďže robíme aj meranie a kampane, e-shop na ne napojíme od prvého dňa.',
+        a: 'Áno, vrátane platieb a dopravy. A keďže robíme aj meranie a kampane, e-shop na ne napojíme hneď od spustenia, nie dodatočne.',
       },
       {
         q: 'Prečo riešiť AI agentov už teraz?',
-        a: 'Noví AI asistenti už vedia sami prehľadať weby, porovnať ponuky a vyplniť formulár za človeka. Ak im web nedá jasné informácie, odporučia konkurenciu, ktorá ich dáva. Pre ľudí sa web nezhorší, len k nim pribudne ďalší typ návštevníka.',
+        a: 'AI asistenti už vedia sami prehľadať weby, porovnať ponuky a vyplniť formulár za človeka. Ak im váš web nedá jasné odpovede, odporučia konkurenciu, ktorá ich dáva. Ľuďom sa web nezhorší, len k nim pribudne ďalší čitateľ.',
       },
       {
         q: 'Je kontrola webu bezpečnostný audit?',
