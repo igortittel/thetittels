@@ -19,12 +19,12 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: 'web-development',
-    name: 'Web development',
+    name: 'Tvorba webu',
     short: 'Weby pre živnostníkov a malé firmy, ktoré prinášajú dopyty. Postavíme ich aj sa o ne postaráme.',
     tag: 'WEB',
     today: 'Web kedysi niekto spravil, odvtedy sa nemení a dopyty z neho nechodia.',
     after: 'Web jasne povie, čo robíte, a z návštevníka spraví dopyt. O zvyšok sa postaráme my.',
-    lead: 'Staviame weby pre živnostníkov a menšie firmy, ktoré poskytujú služby. Web má jednu úlohu: aby návštevník rýchlo pochopil, čo ponúkate, a ozval sa vám. Väčšinou ho píšeme vo vlastnom kóde a staráme sa oň za vás. Ak chcete obsah meniť sami, postavíme ho na WordPresse. Robíme aj e-shopy.',
+    lead: 'Staviame weby pre živnostníkov a menšie firmy, ktoré poskytujú služby. Web má jednu úlohu: aby návštevník rýchlo pochopil, čo ponúkate, a ozval sa vám. Väčšinou ho píšeme vo vlastnom kóde a staráme sa oň za vás. Ak chcete obsah meniť sami, postavíme ho na WordPresse. Robíme aj e-shopy. Jednoduchý web začína na 499 € bez DPH.',
     when: [
       'Web máte, ale zákazníci chodia z odporúčaní, nie z neho.',
       'Začínate podnikať alebo spúšťate novú službu.',
@@ -58,8 +58,8 @@ export const services: Service[] = [
       ],
     },
     focus: {
-      title: 'Začnite kontrolou súčasného webu',
-      lead: 'Než sa rozhodnete pre nový web, pozrieme sa na ten súčasný. Dostanete krátky report v reči, ktorej rozumiete: čo funguje, čo stojí za opravu a kedy sa oplatí začať odznova.',
+      title: 'Začnite bezplatnou kontrolou súčasného webu',
+      lead: 'Než sa rozhodnete pre nový web, pozrieme sa zadarmo na ten súčasný. Dostanete krátky report v reči, ktorej rozumiete: čo funguje, čo stojí za opravu a kedy sa oplatí začať odznova.',
       items: [
         {
           title: 'Cesta k dopytu',
@@ -89,6 +89,10 @@ export const services: Service[] = [
     },
     faq: [
       {
+        q: 'Koľko stojí web?',
+        a: 'Jednoduchý web začína na 499 € bez DPH. Konečná cena závisí od počtu podstránok, textov a napojení, ako sú rezervácie či e-shop. Presnú sumu dostanete po úvodnom rozhovore, ešte predtým, než sa do čohokoľvek pustíme.',
+      },
+      {
         q: 'Vlastný kód alebo WordPress?',
         a: 'Väčšina klientov nechce web spravovať, chce, aby fungoval. Pre nich je lepší vlastný kód: je rýchlejší, nepotrebuje pluginy ani ich aktualizácie a úpravy urobíme za vás. WordPress odporučíme, keď chcete obsah meniť často sami alebo ho upravuje viac ľudí.',
       },
@@ -110,7 +114,7 @@ export const services: Service[] = [
       },
       {
         q: 'Je kontrola webu bezpečnostný audit?',
-        a: 'Nie. Kontrola je pasívna: web navštívime ako bežný návštevník, prečítame jeho kód, cookies a verejné DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Odhalí najčastejšie problémy, no nenahrádza penetračný test. Ak ho váš web potrebuje, odporučíme špecialistu.',
+        a: 'Nie. Kontrola je bezplatná a pasívna: web navštívime ako bežný návštevník, prečítame jeho kód, cookies a verejné DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Odhalí najčastejšie problémy, no nenahrádza penetračný test. Ak ho váš web potrebuje, odporučíme špecialistu.',
       },
     ],
   },
