@@ -146,6 +146,13 @@ const schema = [
             </li>
           ))}
         </ol>
+        {service.focus.cta && (
+          <p class="focus__cta">
+            <a class="btn" href={service.focus.cta.href}>
+              {service.focus.cta.label}
+            </a>
+          </p>
+        )}
       </section>
     )
   }
@@ -311,6 +318,10 @@ const schema = [
   .focus__list p {
     max-width: 30em;
     color: var(--mid);
+  }
+
+  .focus__cta {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   .layers__list {

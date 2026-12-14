@@ -11,7 +11,14 @@ export type Service = {
   faq: { q: string; a: string }[];
   // Voliteľná sekcia navyše: téma, ktorú služba pokrýva do hĺbky.
   // `ring`: kroky idú dookola, zobrazia sa ako kruh, ktorý sa otáča pri skrolovaní.
-  focus?: { title: string; lead: string; items: { title: string; text: string }[]; ring?: boolean };
+  // `cta`: tlačidlo pod sekciou, napríklad na kontaktný formulár s predvyplnenou správou.
+  focus?: {
+    title: string;
+    lead: string;
+    items: { title: string; text: string }[];
+    ring?: boolean;
+    cta?: { label: string; href: string };
+  };
   // Voliteľný princíp v troch vrstvách: komu je ktorá vrstva určená ako prvému.
   layers?: { title: string; lead: string; items: { layer: string; motto: string; text: string }[] };
 };
@@ -59,7 +66,8 @@ export const services: Service[] = [
     },
     focus: {
       title: 'Začnite bezplatnou kontrolou súčasného webu',
-      lead: 'Než sa rozhodnete pre nový web, pozrieme sa zadarmo na ten súčasný. Dostanete krátky report v reči, ktorej rozumiete: čo funguje, čo stojí za opravu a kedy sa oplatí začať odznova.',
+      lead: 'Tušíte, že s webom niečo nie je v poriadku? Pošlite nám jeho adresu a zadarmo sa naň pozrieme. Dostanete krátky report v reči, ktorej rozumiete: čo funguje, čo stojí za opravu a kedy sa oplatí začať odznova.',
+      cta: { label: 'Chcem bezplatnú kontrolu', href: '/kontakt/?tema=kontrola-webu' },
       items: [
         {
           title: 'Cesta k dopytu',
@@ -90,7 +98,15 @@ export const services: Service[] = [
     faq: [
       {
         q: 'Koľko stojí web?',
-        a: 'Jednoduchý web začína na 499 € bez DPH. Konečná cena závisí od počtu podstránok, textov a napojení, ako sú rezervácie či e-shop. Presnú sumu dostanete po úvodnom rozhovore, ešte predtým, než sa do čohokoľvek pustíme.',
+        a: 'Jednoduchý web začína na 499 € bez DPH. Väčší web s viacerými podstránkami, rezerváciami či e-shopom naceníme podľa rozsahu. Presnú sumu dostanete po úvodnom rozhovore, ešte predtým, než sa do čohokoľvek pustíme.',
+      },
+      {
+        q: 'Čo je v cene jednoduchého webu?',
+        a: 'Jednostránkový web so všetkým, čo potrebuje: podstránky ochrana osobných údajov a zásady cookies, identifikačné údaje firmy, funkčná cookie lišta a nastavené základné meranie. Doménu a hosting si zabezpečujete vy, takže sú od začiatku na vaše meno.',
+      },
+      {
+        q: 'Kto dodá texty a fotky?',
+        a: 'Najlepšie vy, svoje podnikanie poznáte najlepšie a vlastné fotky pôsobia dôveryhodnejšie než fotobanka. Ak ich nemáte, pripravíme základné texty, ktoré si potom môžete upraviť.',
       },
       {
         q: 'Vlastný kód alebo WordPress?',
