@@ -73,8 +73,9 @@ const parts = [
       </div>
 
       <p class="ck__text" id="ck-text">
-        Aj tento web je stroj. Nevyhnutný diel beží vždy. Meranie a marketing zapneme, len keď dovolíte. Odmietnutím sa
-        nič nepokazí.
+        <span class="ck__extra">Aj tento web je stroj. Nevyhnutný diel beží vždy.</span>{' '}
+        Meranie a marketing zapneme, len keď dovolíte.{' '}
+        <span class="ck__extra">Odmietnutím sa nič nepokazí.</span>
       </p>
 
       <form class="ck__parts" data-ck-parts hidden>
@@ -328,6 +329,45 @@ const parts = [
   }
   .ck__more a {
     color: var(--mid);
+  }
+
+  /* Na mobile je zatvorená lišta nízka, aby v úvode nezakryla stroj. Celá sa ukáže po „Nastaviť“. */
+  @media (max-width: 45.99rem) {
+    .ck:not(.is-open) {
+      gap: 0.6rem;
+      padding-block: 0.85rem 0.6rem;
+    }
+    .ck:not(.is-open) .ck__top,
+    .ck:not(.is-open) .ck__extra {
+      display: none;
+    }
+    .ck:not(.is-open) .ck__text {
+      font-size: var(--step--1);
+    }
+    .ck:not(.is-open) .ck__btns {
+      grid-template-columns: auto auto auto;
+      gap: 0.4rem;
+    }
+    .ck:not(.is-open) .ck__btns .btn {
+      grid-column: auto;
+      padding-inline: 0.4rem;
+      white-space: nowrap;
+    }
+  }
+  /* Užšie telefóny: menšie písmo v tlačidlách, na najužších dva riadky. */
+  @media (max-width: 25rem) {
+    .ck:not(.is-open) .ck__btns .btn {
+      padding-inline: 0.25rem;
+      font-size: 0.8125rem;
+    }
+  }
+  @media (max-width: 21.99rem) {
+    .ck:not(.is-open) .ck__btns {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ck:not(.is-open) .ck__btns .btn:not(.btn--line) {
+      grid-column: 1 / -1;
+    }
   }
 
   /* Na širšom displeji je lišta karta v rohu, ako štítok na stroji. */
