@@ -30,7 +30,7 @@ const valid = '5. decembra 2026';
       <ol>
         {toc.map((t, i) => <li><a href={`#${t.id}`} data-toc={t.id}><span>0{i + 1}</span>{t.title}</a></li>)}
       </ol>
-      <p class="legal__meta">Platné od {valid}. Otázky k údajom nám pošlite cez <a href="/kontakt/">kontaktný formulár</a>.</p>
+      <p class="legal__meta">Platné od {valid}. Otázky k údajom nám pošlite na <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     </aside>
 
     <div class="prose legal__text">
@@ -38,7 +38,7 @@ const valid = '5. decembra 2026';
       <p>
         Prevádzkovateľom osobných údajov je spoločnosť {c.name}, so sídlom {c.street}, {c.zip} {c.city},
         IČO {c.ico}, zapísaná v {c.register} (ďalej „my“). The Tittels je značka tejto spoločnosti.
-        Vo veciach osobných údajov nám napíšte cez <a href="/kontakt/">kontaktný formulár</a>.
+        Vo veciach osobných údajov nám napíšte na <a href={`mailto:${site.email}`}>{site.email}</a> alebo cez <a href="/kontakt/">kontaktný formulár</a>.
       </p>
 
       <h2 id="udaje">Aké údaje spracúvame a prečo</h2>
@@ -103,7 +103,7 @@ const valid = '5. decembra 2026';
         <li>kedykoľvek odvolať súhlas, ak je spracúvanie založené na ňom.</li>
       </ul>
       <p>
-        Stačí napísať cez <a href="/kontakt/">kontaktný formulár</a>, odpovieme do 30 dní. Ak si myslíte, že s
+        Stačí napísať na <a href={`mailto:${site.email}`}>{site.email}</a> alebo cez <a href="/kontakt/">kontaktný formulár</a>, odpovieme do 30 dní. Ak si myslíte, že s
         vašimi údajmi nenakladáme správne, môžete podať návrh na začatie konania na Úrade na ochranu osobných údajov
         Slovenskej republiky.
       </p>

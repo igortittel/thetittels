@@ -74,23 +74,23 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
           <div class="grid">
             <div class="field">
               <label for="m-name">Meno</label>
-              <input id="m-name" name="name" autocomplete="name" required />
+              <input id="m-name" name="name" autocomplete="name" maxlength="100" required />
             </div>
             <div class="field">
               <label for="m-email">E-mail</label>
-              <input id="m-email" name="email" type="email" autocomplete="email" required />
+              <input id="m-email" name="email" type="email" autocomplete="email" maxlength="254" required />
             </div>
             <div class="field">
               <label for="m-company">Firma alebo web</label>
-              <input id="m-company" name="company" autocomplete="organization" />
+              <input id="m-company" name="company" autocomplete="organization" maxlength="300" />
             </div>
             <div class="field">
               <label for="m-phone">Telefón <span class="hint">nepovinné</span></label>
-              <input id="m-phone" name="phone" type="tel" autocomplete="tel" />
+              <input id="m-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" />
             </div>
             <div class="field wide">
               <label for="m-message">Chcete niečo dodať? <span class="hint">nepovinné</span></label>
-              <textarea id="m-message" name="message"></textarea>
+              <textarea id="m-message" name="message" maxlength="5000"></textarea>
             </div>
           </div>
           <div class="hp" aria-hidden="true">

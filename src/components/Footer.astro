@@ -33,6 +33,7 @@ const c = site.company;
         <ul>
           {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
           <li><a href="/dopyt/">Dopyt</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href="/ochrana-sukromia/">Ochrana osobných údajov</a></li>
           {consent && <li><a href="/ochrana-sukromia/#cookies" data-ck-reopen>Nastavenia cookies</a></li>}
         </ul>

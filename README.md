@@ -8,6 +8,7 @@ Web značky The Tittels. Statický web v [Astro](https://astro.build), nasadenie
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # produkčný build
+npm test         # testy formulára, bez siete a bez skutočných e-mailov
 ```
 
 ## Kde čo meniť
@@ -17,6 +18,8 @@ npm run build    # produkčný build
 | Kontaktný e-mail, navigácia, popis webu, údaje prevádzkovateľa, GTM | `src/data/site.ts` |
 | Služby (texty, FAQ, poradie = poradie dielov stroja) | `src/data/services.ts` |
 | Dopyt (problémy, roly, otázky) | `src/data/assessment.ts` |
+| Kontrola a odoslanie formulárov | `src/server/lead.ts` |
+| Bezpečnostné hlavičky a CSP | `vercel.json` |
 | Potvrdzovací e-mail pre návštevníka | `src/emails/confirmation.ts` |
 | Referencie (značky, weby, nástroje) | `src/data/proof.ts` |
 | Pohyb pri skrolovaní (GSAP) | `src/scripts/motion.ts` |
@@ -42,6 +45,18 @@ Vzor je v `.env.example`.
 - `LEAD_TO_EMAIL`: kam dopyty chodia (predvolene e-mail zo `src/data/site.ts`).
 - `PUBLIC_GTM_ID`: prepíše ID Google Tag Managera. Predvolené `GTM-WF63TJHL` je v `src/data/site.ts`;
   s ním sa načíta GTM s Consent Mode v2 a cookie lišta.
+
+## Limit odoslaní formulára
+
+Najviac 5 odoslaní za 10 minút z jednej IP stráži pravidlo vo Vercel Firewall (Project → Firewall → Rules),
+nie kód: cesta `/api/lead` (začiatok cesty), metóda `POST`, Rate Limit, Fixed Window, 600 sekúnd, 5 požiadaviek,
+kľúč IP, akcia 429. Formulár na 429 ukáže zrozumiteľnú správu.
+
+## Bezpečnostné hlavičky
+
+CSP je zatiaľ len `Report-Only`: nič neblokuje, porušenia vypíše konzola prehliadača. `'unsafe-inline'` v skriptoch
+je potrebné pre GTM (vlastné HTML tagy, napríklad Meta Pixel) a inline skripty na statických stránkach.
+Keď v GTM pribudne nový nástroj, treba jeho domény doplniť do `vercel.json`.
 
 ## Pred spustením
 

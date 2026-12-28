@@ -10,12 +10,14 @@ import { services } from '../data/services';
       <div class="items">
         <div class="item is-on" data-item="-1">
           <h1>Biznis funguje ako dobre vyladený stroj.</h1>
+          <p class="offer">Robíme weby, kampane, meranie a automatizáciu pre malé a stredné firmy.</p>
           <p class="sub">
             Osem dielov, ktoré do seba zapadajú. Keď jeden chýba alebo drhne, ostatné sa točia naprázdno. Staviame ich,
             ladíme a opravujeme.
           </p>
           <div class="actions">
-            <a class="btn" href="#diel-1" data-start>Zistiť viac</a>
+            <a class="btn" href="/dopyt/">Vyplniť dopyt</a>
+            <a class="btn btn--line" href="#diel-1" data-start>Zistiť viac</a>
           </div>
         </div>
         {
@@ -99,7 +101,11 @@ import { services } from '../data/services';
     }
 
     // Mobil: kamera bližšie k stroju a sleduje aktívny diel, aby nebol pod textom.
-    const camera = mobile ? { introZoom: 1.3, introLift: -1.6, lift: 1.3, track: 0.75 } : {};
+    // Na nižšom displeji je v úvode menší a nižšie, aby sa nedotýkal tlačidla.
+    const low = window.innerHeight < 780;
+    const camera = mobile
+      ? { introZoom: low ? 1.1 : 1.3, introLift: low ? -2 : -1.6, lift: 1.3, track: 0.75 }
+      : {};
 
     import('../scripts/machine')
       .then(({ mountAssembly }) => {
@@ -186,6 +192,12 @@ import { services } from '../data/services';
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.12em;
+  }
+  .offer {
+    font-size: var(--step-1);
+    font-weight: 620;
+    line-height: 1.34;
+    max-width: 26em;
   }
   .sub {
     font-size: var(--step-1);
@@ -343,7 +355,7 @@ import { services } from '../data/services';
     opacity: var(--intro, 1);
     transform: translateY(calc((1 - var(--intro, 1)) * -1.5rem));
   }
-  .mech[data-mobile]:global(.is-intro) .panel .actions,
+  .mech[data-mobile]:global(.is-intro) .panel [data-start],
   .mech[data-mobile]:global(.is-intro) .rail {
     display: none;
   }
@@ -379,6 +391,7 @@ import { services } from '../data/services';
     .mech:global(.is-live) .item h2 {
       font-size: clamp(1.9rem, 1rem + 4.4vw, 3rem);
     }
+    .mech:global(.is-live) .offer,
     .mech:global(.is-live) .sub,
     .mech:global(.is-live) dd {
       font-size: var(--step-0);
