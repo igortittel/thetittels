@@ -140,7 +140,88 @@ export const services: Service[] = [
       },
       {
         q: 'Je kontrola webu bezpečnostný audit?',
-        a: 'Nie. Kontrola je bezplatná a pasívna: web navštívime ako bežný návštevník, prečítame jeho kód, cookies a verejné DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Odhalí najčastejšie problémy, no nenahrádza penetračný test. Ak ho váš web potrebuje, odporučíme špecialistu.',
+        a: 'Nie. Kontrola je bezplatná a pasívna: web navštívime ako bežný návštevník, prečítame jeho kód, cookies a verejné DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Odhalí najčastejšie problémy, no nenahrádza penetračný test. Ak ho váš web potrebuje, odporučíme špecialistu. Hlbšiu kontrolu s prístupom nájdete v službe Bezpečnosť webu.',
+      },
+    ],
+  },
+  {
+    slug: 'bezpecnost-webu',
+    name: 'Bezpečnosť webu',
+    short: 'Nájdeme slabé miesta vášho webu, opravíme ich a pripravíme vás na deň, keď sa niečo pokazí.',
+    tag: 'BEZPEČNOSŤ',
+    today: 'Web beží, tak sa predpokladá, že je v poriadku.',
+    after: 'Viete, kde sú slabé miesta, čo je opravené a komu volať, keď sa niečo stane.',
+    lead: 'Väčšina webov sa po spustení už nikdy neskontroluje. Pozrieme sa na ten váš zvonka aj zvnútra, zoradíme riziká podľa dôležitosti a opravíme ich. Dostanete report, ktorému rozumie aj človek mimo IT.',
+    when: [
+      'Web zbiera údaje zákazníkov: objednávky, rezervácie, dopyty alebo prihlásenia.',
+      'Aplikáciu ste postavili s pomocou AI a pred spustením ju nikto neskontroloval.',
+      'Neviete, kto má do webu prístup a kedy naposledy niekto vyskúšal obnovu zálohy.',
+      'Ste agentúra a chcete klientom ponúknuť kontrolu, na ktorú nemáte vlastného človeka.',
+    ],
+    get: [
+      'Report s rizikami zoradenými podľa dôležitosti a s postupom opravy.',
+      'Hodinový hovor, na ktorom výsledky prejdeme a dohodneme, čo riešiť ako prvé.',
+      'Jasnú cenu opráv, ak ich chcete nechať na nás.',
+    ],
+    focus: {
+      title: 'Čo pri kontrole pozeráme',
+      lead: 'Pracujeme s vaším písomným súhlasom a v dohodnutom rozsahu. Automatické nástroje nájdu známe chyby, zvyšok overíme ručne.',
+      cta: { label: 'Mám záujem o kontrolu', href: '/kontakt/?tema=bezpecnost-webu' },
+      items: [
+        {
+          title: 'Prístup k údajom',
+          text: 'Či sa jeden zákazník nedostane k objednávkam alebo dokladom iného.',
+        },
+        {
+          title: 'Kľúče a heslá',
+          text: 'Či neunikajú v kóde stránky ani v histórii projektu.',
+        },
+        {
+          title: 'Kód a doplnky',
+          text: 'Zastarané pluginy a knižnice so známymi zraniteľnosťami.',
+        },
+        {
+          title: 'Databáza a súbory',
+          text: 'Kto čo vidí a či nie sú citlivé súbory verejné.',
+        },
+        {
+          title: 'Zálohy',
+          text: 'Či existujú a či sa z nich dá web naozaj obnoviť.',
+        },
+        {
+          title: 'Účty a dodávatelia',
+          text: 'Prístupy, dvojfaktorové overenie a plán pre prípad, že vypadne hosting alebo databáza.',
+        },
+      ],
+    },
+    faq: [
+      {
+        q: 'Koľko stojí bezpečnostná kontrola?',
+        a: 'Bežný web alebo menšia aplikácia 490 € bez DPH. Väčší projekt naceníme podľa rozsahu a cenu poznáte vopred. Opravy naceníme až podľa toho, čo nájdeme.',
+      },
+      {
+        q: 'Čím sa líši od bezplatnej kontroly webu?',
+        a: 'Bezplatná kontrola vidí len to, čo bežný návštevník. Táto ide aj dovnútra: do kódu, databázy, prístupov a záloh. Preto na ňu potrebujeme váš súhlas a prístup.',
+      },
+      {
+        q: 'Je to penetračný test?',
+        a: 'Nie. Kontrola odhalí časté a známe slabiny. Penetračný test ide hlbšie a robí ho špecialista. Ak ho potrebujete, povieme vám to a pomôžeme s prípravou aj s opravami.',
+      },
+      {
+        q: 'Môže kontrola web poškodiť alebo zhodiť?',
+        a: 'Testujeme prednostne na kópii webu a s čerstvou zálohou. Čo by mohlo obmedziť prevádzku, vopred dohodneme.',
+      },
+      {
+        q: 'Bude potom web stopercentne bezpečný?',
+        a: 'Nie, to vám nemôže sľúbiť nikto. Riziko výrazne znížime a pripravíme postup, čo robiť, ak sa niečo stane.',
+      },
+      {
+        q: 'Čo po kontrole?',
+        a: 'Web sa mení a nové chyby pribúdajú. V rámci správy od 100 € mesačne bez DPH sa postaráme o aktualizácie, zálohy a priebežnú bezpečnosť.',
+      },
+      {
+        q: 'Spolupracujete s agentúrami?',
+        a: 'Áno. Kontrolu dodáme vám a klientovi ju odovzdáte pod vlastnou značkou.',
       },
     ],
   },
@@ -254,23 +335,39 @@ export const services: Service[] = [
   },
   {
     slug: 'marketingova-automatizacia',
-    name: 'Marketingová automatizácia',
-    short: 'E-mail, SMS, WhatsApp a ďalšie priame kanály. Správa v pravý čas, bez ručného posielania.',
+    name: 'Automatizácia a omnichannel',
+    short: 'E-mail, SMS, WhatsApp a reklama, ktoré na seba nadväzujú. Správa v pravý čas, bez ručného posielania.',
     tag: 'AUTOMATIZÁCIA',
-    today: 'Všetkým chodí ten istý newsletter a ďalšie kanály ležia ladom.',
-    after: 'Správa príde vtedy a tam, kde ju človek čaká, a nikto ju neposiela ručne.',
-    lead: 'Navrhneme a postavíme automatizované scenáre: uvítaciu sériu, opustený košík, starostlivosť po nákupe aj návrat neaktívnych zákazníkov. Nekončíme pri e-maile. Zapojíme aj SMS, WhatsApp, push notifikácie a ďalšie priame kanály a obsah prispôsobíme tomu, čo človek naozaj urobil.',
+    today: 'Všetkým chodí ten istý newsletter a každý kanál ide po svojom.',
+    after: 'Správa príde vtedy a tam, kde ju človek čaká, a každý krok nadväzuje na predošlý.',
+    lead: 'Prepojíme e-mail, SMS, WhatsApp, web a reklamu do jednej cesty zákazníka. Postavíme automatizované scenáre od uvítania cez opustený košík až po ďalší nákup a obsah prispôsobíme tomu, čo človek naozaj urobil.',
     when: [
       'Všetkým kontaktom posielate ten istý newsletter.',
       'Zákazníci nakúpia raz a viac sa neozvú.',
-      'Máte nástroj na automatizáciu, ale používate z neho desatinu.',
-      'E-maily už ľudia neotvárajú a chcete ich osloviť tam, kde naozaj sú.',
+      'Kanály spravujú rôzni ľudia a navzájom o sebe nevedia.',
+      'Zákazník dostane zľavu e-mailom deň po tom, čo nakúpil za plnú cenu.',
     ],
     get: [
-      'Mapu scenárov s vhodným kanálom pre každý krok: e-mail, SMS, WhatsApp alebo push.',
+      'Mapu celej cesty zákazníka s vhodným kanálom pre každý krok: e-mail, SMS, WhatsApp alebo push.',
       'Segmentáciu a personalizáciu postavenú na vašich dátach.',
+      'Prepojenie nástrojov a dát, aby mali všetci rovnaký obraz.',
       'Nastavené a otestované automatizácie vrátane merania výsledkov.',
     ],
+    focus: {
+      title: 'Cesta zákazníka dookola',
+      ring: true,
+      lead: 'Každý krok vidíme ako súčasť jednej cesty. To, čo sa stalo v jednom kanáli, určuje, čo zákazník dostane v ďalšom.',
+      items: [
+        { title: 'Uvidí reklamu', text: 'Kampaň osloví ľudí, ktorí sú vašimi zákazníkmi najbližšie.' },
+        { title: 'Preklikne sa', text: 'Cez kanál, ktorý mu sedí, a pristane na stránke, ktorá nadväzuje na to, čo videl.' },
+        { title: 'Pozerá web', text: 'Web reaguje na to, odkiaľ prišiel a čo hľadá.' },
+        { title: 'Odíde bez nákupu', text: 'Pripomenieme sa remarketingom, e-mailom alebo správou, podľa toho, kde skončil.' },
+        { title: 'Nakúpi', text: 'Potvrdenie, doručenie a starostlivosť po nákupe idú bez ručnej práce.' },
+        { title: 'Komunikuje s vami', text: 'Podpora aj obchod vidia, čo kúpil a čo dostal, a nadviažu na to.' },
+        { title: 'Kúpi znova', text: 'Doplnok, ďalší produkt alebo vyššia verzia v čase, keď to dáva zmysel.' },
+        { title: 'Zostáva s vami', text: 'Newsletter a remarketing, ktoré nerušia, a cesta začína odznova.' },
+      ],
+    },
     faq: [
       {
         q: 'V akom nástroji pracujete?',
@@ -296,57 +393,9 @@ export const services: Service[] = [
         q: 'Nebudú automatické správy pôsobiť ako spam?',
         a: 'Nie, ak vychádzajú z toho, čo človek naozaj urobil, a prídu v správnom čase. Súčasťou návrhu sú aj pravidlá, kedy správu neposlať.',
       },
-    ],
-  },
-  {
-    slug: 'omnichannel',
-    name: 'Omnichannel',
-    short: '360° pohľad na zákazníka: od prvej reklamy po ďalší nákup.',
-    tag: 'OMNICHANNEL',
-    today: 'Reklama, web, e-mail a obchodník idú každý po svojom.',
-    after: 'Vidíte celú cestu zákazníka a každý krok nadväzuje na ten predošlý.',
-    lead: 'Pozrieme sa na zákazníka z každej strany: od chvíle, keď prvýkrát uvidí reklamu, cez web a nákup až po ďalší predaj. Prepojíme kampane, web, automatizáciu aj priamu komunikáciu, aby na seba nadväzovali a váš obchod alebo podpora videli, čo sa so zákazníkom dialo predtým.',
-    when: [
-      'Kanály spravujú rôzni ľudia a navzájom o sebe nevedia.',
-      'Zákazník dostane zľavu e-mailom deň po tom, čo nakúpil za plnú cenu.',
-      'Obchodníci volajú ľuďom bez toho, aby vedeli, čo si pozerali.',
-    ],
-    get: [
-      'Mapu celej cesty zákazníka a návrh komunikácie podľa jeho fázy, nie podľa kanála.',
-      'Prepojenie nástrojov a dát, aby mali všetci rovnaký obraz.',
-      'Pravidlá, kedy správu posiela systém a kedy sa ozve človek.',
-    ],
-    focus: {
-      title: 'Cesta zákazníka dookola',
-      ring: true,
-      lead: 'Každý krok vidíme ako súčasť jednej cesty. To, čo sa stalo v jednom kanáli, určuje, čo zákazník dostane v ďalšom.',
-      items: [
-        { title: 'Uvidí reklamu', text: 'Kampaň osloví ľudí, ktorí sú vašimi zákazníkmi najbližšie.' },
-        { title: 'Preklikne sa', text: 'Cez kanál, ktorý mu sedí, a pristane na stránke, ktorá nadväzuje na to, čo videl.' },
-        { title: 'Pozerá web', text: 'Web reaguje na to, odkiaľ prišiel a čo hľadá.' },
-        { title: 'Odíde bez nákupu', text: 'Pripomenieme sa remarketingom, e-mailom alebo správou, podľa toho, kde skončil.' },
-        { title: 'Nakúpi', text: 'Potvrdenie, doručenie a starostlivosť po nákupe idú bez ručnej práce.' },
-        { title: 'Komunikuje s vami', text: 'Podpora aj obchod vidia, čo kúpil a čo dostal, a nadviažu na to.' },
-        { title: 'Kúpi znova', text: 'Doplnok, ďalší produkt alebo vyššia verzia v čase, keď to dáva zmysel.' },
-        { title: 'Zostáva s vami', text: 'Newsletter a remarketing, ktoré nerušia, a cesta začína odznova.' },
-      ],
-    },
-    faq: [
       {
         q: 'Je omnichannel len pre veľké firmy?',
         a: 'Nie. Aj malý e-shop vie prepojiť reklamu, web, e-mail, SMS a remarketing. Rozdiel je len v počte scenárov, nie v princípe.',
-      },
-      {
-        q: 'Čím sa to líši od marketingovej automatizácie?',
-        a: 'Automatizácia rieši, čo pošle systém sám. Omnichannel rieši celú cestu zákazníka, aby na seba nadväzovali všetky kanály vrátane reklamy, webu a ľudí: obchodníka aj podpory.',
-      },
-      {
-        q: 'Aké nástroje na to potrebujeme?',
-        a: 'Väčšinou stačí to, čo už máte: nástroj na e-maily, reklamné účty a CRM. Dôležité je, aby si medzi sebou vymieňali dáta.',
-      },
-      {
-        q: 'Kde začať?',
-        a: 'Pri jednom momente, kde nesúlad zákazník cíti najviac. Typicky je to chvíľa po nákupe alebo po dopyte.',
       },
     ],
   },
