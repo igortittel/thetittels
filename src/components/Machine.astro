@@ -130,8 +130,8 @@ import { services } from '../data/services';
             const width = view.clientWidth;
             tagText.textContent = items.find((el) => Number(el.dataset.item) === step)?.dataset.tagname ?? '';
             // Popisok sa drží pri diele, ale nikdy nevyjde za okraj.
-            const x = Math.min(point.x + Math.min(width * 0.2, 110), width - tag.offsetWidth - 12);
-            tag.style.transform = `translate(${Math.round(x)}px, ${Math.round(point.y - 8)}px)`;
+            const x = Math.min(point.x + Math.min(width * 0.2, 110), width - tag.offsetWidth - (mobile ? 6 : 12));
+            tag.style.transform = `translate(${Math.round(x)}px, ${Math.round(point.y - tag.offsetHeight / 2)}px)`;
             tag.style.opacity = '1';
           },
         });
@@ -287,7 +287,7 @@ import { services } from '../data/services';
     top: 0;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s;
@@ -303,6 +303,9 @@ import { services } from '../data/services';
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     white-space: nowrap;
+    /* Čiary dielov nesmú prechádzať cez text. */
+    padding: 0.15rem 0.25rem;
+    background: var(--paper);
   }
   .scrollhint {
     position: absolute;
@@ -364,6 +367,11 @@ import { services } from '../data/services';
   }
   .mech[data-mobile] .tag {
     z-index: 1;
+  }
+  /* Najdlhší štítok sa musí zmestiť vedľa dielu. */
+  .mech[data-mobile] .tag span {
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
   }
 
   @media (max-width: 59.99rem) {
