@@ -26,7 +26,7 @@ export const PART_COUNT = 8;
 export const partFor = (service: number) => PART_COUNT - 1 - service;
 
 type Hole = [radius: number, x: number, y: number];
-type Part = { group: Group; material: LineBasicMaterial; spin: number };
+type Part = { group: Group; material: LineBasicMaterial };
 
 const hole = ([r, x, y]: Hole) => new Path().absarc(x, y, r, 0, Math.PI * 2, true);
 
@@ -74,41 +74,68 @@ function around(distance: number, count: number, radius: number): Hole[] {
   });
 }
 
-// Poradie zodpovedá poradiu služieb v src/data/services.ts.
-// Stroj sa stavia odspodu: prvý diel je základ, posledný je navrchu.
-const BLUEPRINTS: ([Shape, number] | null)[] = [
-  [polygon(1.95, 4, [[0.85, 0, 0], ...around(1.55, 4, 0.12)]), 0.16], // web: základová doska
-  [disc(1.78, [[1.5, 0, 0]]), 0.1], // tracking: číselník so stupnicou
-  [gear(1.55, 26, 0.42), 0.16], // kampane: hnacie koleso
-  [gear(1.05, 16, 0.3), 0.2], // automatizácia: menšie koleso
-  [disc(1.32, [[0.3, 0, 0], ...around(0.78, 3, 0.36)]), 0.12], // omnichannel: tri kanály
-  [polygon(1.5, 6, [[0.5, 0, 0], ...around(1.05, 6, 0.13)]), 0.14], // procesy: príruba
-  null, // AI: jadro
-  [disc(1.18, [[1.02, 0, 0]]), 0.42], // brand: puzdro, ktoré to celé drží pokope
+// Stroj sa stavia odspodu: prvý diel je základ, posledný je navrchu. Je to opačné poradie
+// než majú služby v src/data/services.ts, prevod robí partFor().
+type Blueprint = [shape: Shape, depth: number];
+const SCALE = 1;
+const GYRO = 6;
+const CORE = 7;
+const BLUEPRINTS: Blueprint[] = [
+  [polygon(1.95, 4, [[0.85, 0, 0], ...around(1.55, 4, 0.12)]), 0.16], // Brand: základová doska
+  [disc(1.78, [[1.5, 0, 0]]), 0.1], // AI: číselník so stupnicou
+  [gear(1.55, 26, 0.42), 0.16], // Procesy: hnacie koleso
+  [disc(1.32, [[0.3, 0, 0], ...around(0.78, 3, 0.36)]), 0.12], // Automatizácia a omnichannel: tri kanály
+  [polygon(1.5, 6, [[0.5, 0, 0], ...around(1.05, 6, 0.13)]), 0.14], // Kampane: príruba
+  [disc(1.18, [[1.02, 0, 0]]), 0.42], // Tracking: puzdro
+  // GYRO: Bezpečnosť webu, tri obrúče okolo jadra (buildGyro)
+  // CORE: Tvorba webu, jadro (dvadsaťsten)
 ];
-const SPIN = [0, 0, 0.35, -0.55, 0.2, 0, 0.6, 0];
+/** Rýchlosť otáčania dielov v rad/s. */
+const SPIN = [0, 0, 0.35, 0.2, 0, 0, 0, 0.6];
+/** Obrúče gyroskopu od vonkajšej: [vonkajší polomer, vnútorný polomer, hrúbka]. */
+const RINGS = [
+  [1.12, 1.01, 0.12],
+  [0.98, 0.88, 0.1],
+  [0.85, 0.76, 0.09],
+];
+/** Menšie koleso pre dvojicu na stránke O nás. V stroji nie je. */
+const PAIR_GEAR: Blueprint = [gear(1.05, 16, 0.3), 0.2];
 
-function buildPart(index: number): Part {
-  const blueprint = BLUEPRINTS[index];
-  const group = new Group();
-  let geometry: BufferGeometry;
-  if (blueprint) {
-    const [shape, depth] = blueprint;
-    const extruded = new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 28 });
-    extruded.translate(0, 0, -depth / 2);
-    extruded.rotateX(-Math.PI / 2);
-    geometry = extruded;
-  } else {
-    geometry = new IcosahedronGeometry(0.62, 0);
-  }
+const inkMaterial = () => new LineBasicMaterial({ color: INK, transparent: true, opacity: 1 });
+
+function extrude([shape, depth]: Blueprint) {
+  const geometry = new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 28 });
+  geometry.translate(0, 0, -depth / 2);
+  geometry.rotateX(-Math.PI / 2);
+  return geometry;
+}
+
+/** Plocha vo farbe papiera zakryje skryté čiary, hrany sa kreslia navrch. */
+function addSolid(group: Group, geometry: BufferGeometry, material: LineBasicMaterial, edgeAngle = 24) {
   const fill = new Mesh(
     geometry,
     new MeshBasicMaterial({ color: PAPER, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
   );
-  const material = new LineBasicMaterial({ color: INK, transparent: true, opacity: 1 });
-  group.add(fill, new LineSegments(new EdgesGeometry(geometry, blueprint ? 24 : 1), material));
+  group.add(fill, new LineSegments(new EdgesGeometry(geometry, edgeAngle), material));
+}
 
-  if (index === 1) {
+function buildSolid(blueprint: Blueprint): Part {
+  const group = new Group();
+  const material = inkMaterial();
+  addSolid(group, extrude(blueprint), material);
+  return { group, material };
+}
+
+/** Diel stroja podľa indexu zdola, okrem gyroskopu. */
+function buildPart(index: number): Part {
+  if (index === CORE) {
+    const group = new Group();
+    const material = inkMaterial();
+    addSolid(group, new IcosahedronGeometry(0.62, 0), material, 1);
+    return { group, material };
+  }
+  const part = buildSolid(BLUEPRINTS[index]);
+  if (index === SCALE) {
     const points: Vector3[] = [];
     for (let k = 0; k < 60; k++) {
       const a = (k / 60) * Math.PI * 2;
@@ -116,9 +143,35 @@ function buildPart(index: number): Part {
       points.push(new Vector3(Math.cos(a) * 1.56, 0.051, Math.sin(a) * 1.56));
       points.push(new Vector3(Math.cos(a) * outer, 0.051, Math.sin(a) * outer));
     }
-    group.add(new LineSegments(new BufferGeometry().setFromPoints(points), material));
+    part.group.add(new LineSegments(new BufferGeometry().setFromPoints(points), part.material));
   }
-  return { group, material, spin: SPIN[index] };
+  return part;
+}
+
+type Gyro = Part & {
+  /** `open` 0 = obrúče ležia naplocho v sebe, 1 = stoja kolmo. `orb` je uhol krúženia. */
+  pose: (open: number, orb: number) => void;
+};
+
+function buildGyro(): Gyro {
+  const group = new Group();
+  const material = inkMaterial();
+  // Vonkajšia skupina sa otáča okolo Y, vnútorná sa v nej sklápa okolo X.
+  const [, middle, small] = RINGS.map(([outer, inner, depth]) => {
+    const turn = new Group();
+    const tip = new Group();
+    addSolid(tip, extrude([disc(outer, [[inner, 0, 0]]), depth]), material);
+    turn.add(tip);
+    group.add(turn);
+    return { turn, tip };
+  });
+  const pose = (open: number, orb: number) => {
+    middle.tip.rotation.x = small.tip.rotation.x = (open * Math.PI) / 2;
+    middle.turn.rotation.y = orb + 0.2;
+    small.turn.rotation.y = -orb + 0.2 + Math.PI / 2;
+  };
+  pose(0, 0);
+  return { group, material, pose };
 }
 
 type Stage = {
@@ -190,16 +243,18 @@ function createStage(canvas: HTMLCanvasElement, host: HTMLElement, halfHeight: n
 }
 
 // Kreslí len vtedy, keď je plátno v zábere.
-function loop(host: HTMLElement, frame: (seconds: number) => void) {
+// `dt` je čas od predošlej snímky; po pauze sa zastropuje, aby diely neposkočili.
+function loop(host: HTMLElement, frame: (dt: number) => void) {
   let visible = true;
   let running = false;
-  const started = performance.now();
+  let previous = performance.now();
   const tick = (now: number) => {
     if (!visible) {
       running = false;
       return;
     }
-    frame((now - started) / 1000);
+    frame(Math.max(0, Math.min(0.1, (now - previous) / 1000)));
+    previous = now;
     requestAnimationFrame(tick);
   };
   new IntersectionObserver(([entry]) => {
@@ -215,6 +270,12 @@ const smooth = (a: number, b: number, x: number) => {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
+
+/** Kam sa pozerá kamera pri danej službe (index dielu). Gyroskop vystúpi k jadru, preto má jeho výšku. */
+const focusLevel = (service: number) => (partFor(service) === GYRO ? CORE : partFor(service));
+
+/** Ako dlho sa gyroskop roztvára okolo webu. */
+const LOCK_SECONDS = 1.1;
 
 export type AssemblyOptions = {
   canvas: HTMLCanvasElement;
@@ -246,10 +307,11 @@ export function mountAssembly({
   introLift = lift,
   track = 0,
 }: AssemblyOptions) {
-  const stage = createStage(canvas, host, 4.9, 2.9);
+  const stage = createStage(canvas, host, 5.2, 2.9);
   if (!stage) return false;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const parts = Array.from({ length: PART_COUNT }, (_, i) => buildPart(i));
+  const gyro = buildGyro();
+  const parts = Array.from({ length: PART_COUNT }, (_, i) => (i === GYRO ? gyro : buildPart(i)));
   parts.forEach((p) => stage.root.add(p.group));
 
   const axisMaterial = new LineDashedMaterial({ color: INK, dashSize: 0.12, gapSize: 0.1, transparent: true, opacity: 0.2 });
@@ -263,11 +325,17 @@ export function mountAssembly({
   let explode = 0;
   let last = -2;
   const heights: number[] = [];
+  // Gyroskop: `lock` 1 = obrúče stoja roztvorené okolo webu, `orb` = uhol krúženia, `rest` = kde zastanú.
+  let lock = 0;
+  let orb = 0;
+  let rest: number | null = null;
+  // S obmedzeným pohybom sa nič nedoťahuje, hneď platí cieľový stav.
+  const ease = (from: number, to: number, k: number) => (reduce ? to : from + (to - from) * k);
   const point = new Vector3();
   let zoom = introZoom;
   let shift = introLift;
 
-  loop(host, (t) => {
+  loop(host, (dt) => {
     const p = progress();
     const target = smooth(0.01, 0.08, p) * (1 - smooth(0.93, 0.995, p));
     const step = p < 0.08 ? -1 : p > 0.92 ? PART_COUNT : Math.min(PART_COUNT - 1, Math.floor(((p - 0.08) / 0.84) * PART_COUNT));
@@ -275,7 +343,7 @@ export function mountAssembly({
       last = step;
       onStep(step);
     }
-    explode += (target - explode) * 0.12;
+    explode = ease(explode, target, 0.12);
     const gap = 0.17 + explode * 0.86;
     if (!stage.dragging && !reduce) stage.yaw += 0.0016;
     stage.root.rotation.y = stage.yaw;
@@ -284,30 +352,49 @@ export function mountAssembly({
     const single = step >= 0 && step < PART_COUNT;
     // Služby idú zhora nadol: prvá je najvyšší diel, aby sa stroj pri skrolovaní hýbal s prstom.
     const active = single ? partFor(step) : -1;
+    const secured = active === GYRO;
+
+    const locking = secured && explode > 0.8;
+    if (reduce) lock = locking ? 1 : 0;
+    else lock = Math.max(0, Math.min(1, lock + (locking ? dt : -dt) / LOCK_SECONDS));
+    if (!reduce) {
+      orb += 0.35 * (1 - lock) * dt;
+      if (!locking) rest = null;
+      else {
+        rest ??= Math.round(orb / (Math.PI / 2)) * (Math.PI / 2);
+        orb += (rest - orb) * (1 - Math.exp(-6 * lock * dt));
+      }
+    }
+    // Najprv vystúpiť, potom roztvoriť, inak by obrúče preťali jadro.
+    const u = Math.max(1 - explode, lock);
+    const rise = smooth(0, 0.6, u);
+    gyro.pose(smooth(0.35, 1, u), orb);
+
     parts.forEach((part, i) => {
-      const y = (i - 3.5) * gap;
-      heights[i] = heights[i] === undefined ? y : heights[i] + (y - heights[i]) * 0.18;
+      const y = i === CORE ? 3.5 * gap + 0.555 * (1 - explode) : (i - 3.5) * gap;
+      heights[i] = heights[i] === undefined ? y : ease(heights[i], y, 0.18);
       part.group.position.y = heights[i];
-      if (!reduce) part.group.rotation.y = part.spin * t * (1 - explode * 0.7);
-      const opacity = !single || i === active ? 1 : 0.2;
-      part.material.opacity += (opacity - part.material.opacity) * 0.14;
-      const scale = single && i === active ? 1.06 : 1;
-      part.group.scale.x += (scale - part.group.scale.x) * 0.14;
-      part.group.scale.z = part.group.scale.x;
+      if (!reduce) part.group.rotation.y += SPIN[i] * (1 - explode * 0.7) * (i === CORE ? 1 - lock : 1) * dt;
+      const opacity = !single || i === active || (secured && i === CORE) ? 1 : 0.2;
+      part.material.opacity = ease(part.material.opacity, opacity, 0.14);
+      const scale = ease(part.group.scale.x, i === active ? 1.06 : 1, 0.14);
+      // Obrúče stoja aj zvislo, preto sa gyroskop zväčšuje rovnomerne.
+      part.group.scale.set(scale, i === GYRO ? scale : 1, scale);
     });
+    gyro.group.position.y = heights[GYRO] + (heights[CORE] - heights[GYRO]) * rise;
     axisMaterial.opacity = 0.15 + explode * 0.4;
 
     // Kamera sa počíta priamo zo skrolovania, nie z krokov, aby nikde neskočila.
-    // `focus` je plynulá poloha v poradí služieb (0 = prvá); pri každej službe chvíľu postojí.
-    const u = Math.max(0, Math.min(PART_COUNT, ((p - 0.08) / 0.84) * PART_COUNT)) - 0.5;
-    const base = Math.max(0, Math.min(PART_COUNT - 1, Math.floor(u)));
-    const focus = Math.min(PART_COUNT - 1, base + smooth(0.3, 0.7, u - base));
-    // Výška sledovaného miesta v stroji: služby idú zhora nadol, diel 7 je hore.
-    const focusY = (PART_COUNT - 1 - focus - 3.5) * gap;
+    // Medzi dielmi prechádza plynule a pri každom chvíľu postojí.
+    const at = Math.max(0, Math.min(PART_COUNT, ((p - 0.08) / 0.84) * PART_COUNT)) - 0.5;
+    const base = Math.max(0, Math.min(PART_COUNT - 1, Math.floor(at)));
+    const from = focusLevel(base);
+    const to = focusLevel(Math.min(PART_COUNT - 1, base + 1));
+    const focusY = (from + (to - from) * smooth(0.3, 0.7, at - base) - 3.5) * gap;
     const zoomTarget = introZoom + (1 - introZoom) * explode;
     const shiftTarget = introLift + (lift - focusY * track - introLift) * explode;
-    zoom += (zoomTarget - zoom) * 0.12;
-    shift += (shiftTarget - shift) * 0.12;
+    zoom = ease(zoom, zoomTarget, 0.12);
+    shift = ease(shift, shiftTarget, 0.12);
     if (Math.abs(stage.camera.zoom - zoom) > 1e-4) {
       stage.camera.zoom = zoom;
       stage.camera.updateProjectionMatrix();
@@ -326,13 +413,18 @@ export function mountAssembly({
   return true;
 }
 
-/** Jeden diel, pomaly sa otáča. Pre stránku služby. */
+/** Jeden diel, pomaly sa otáča. Pre stránku služby. Gyroskop je roztvorený a chráni jadro. */
 export function mountPart(canvas: HTMLCanvasElement, host: HTMLElement, index: number) {
   const stage = createStage(canvas, host, 1.85, 2.35);
   if (!stage) return false;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const part = buildPart(partFor(index));
-  stage.root.add(part.group);
+  if (partFor(index) === GYRO) {
+    const gyro = buildGyro();
+    gyro.pose(1, 0);
+    stage.root.add(gyro.group, buildPart(CORE).group);
+  } else {
+    stage.root.add(buildPart(partFor(index)).group);
+  }
   loop(host, () => {
     if (!stage.dragging && !reduce) stage.yaw += 0.004;
     stage.root.rotation.y = stage.yaw;
@@ -348,7 +440,7 @@ export function mountPair(canvas: HTMLCanvasElement, host: HTMLElement) {
   if (!stage) return false;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const distance = 1.05 * 2 - 1.05 * 0.11;
-  const pair = [buildPart(3), buildPart(3)];
+  const pair = [buildSolid(PAIR_GEAR), buildSolid(PAIR_GEAR)];
   pair.forEach((part, i) => {
     part.group.position.x = (i ? 1 : -1) * (distance / 2);
     stage.root.add(part.group);
@@ -356,8 +448,9 @@ export function mountPair(canvas: HTMLCanvasElement, host: HTMLElement) {
   // Os kolies je kolmo na pohľad, aby stáli vedľa seba.
   stage.yaw = Math.PI / 4;
   const offset = (Math.PI * 2) / 64;
-  loop(host, (t) => {
-    const angle = reduce ? 0 : t * 0.45;
+  let angle = 0;
+  loop(host, (dt) => {
+    if (!reduce) angle += 0.45 * dt;
     pair[0].group.rotation.y = angle;
     pair[1].group.rotation.y = -angle + offset;
     stage.root.rotation.y = stage.yaw;

@@ -11,7 +11,6 @@ export function getStaticPaths() {
 
 const { service, index } = Astro.props as { service: Service; index: number };
 const next = services[(index + 1) % services.length];
-const num = (n: number) => String(n).padStart(2, '0');
 const url = `${site.url}/sluzby/${service.slug}/`;
 
 const schema = [
@@ -58,12 +57,10 @@ const schema = [
     <div class="inv shift" data-shift>
       <div class="wrap">
         <p class="shift__now">
-          <span class="lab">Dnes</span>
           <span><span class="strike" data-strike>{service.today}</span></span>
         </p>
         <i class="shift__line" data-line aria-hidden="true"></i>
         <p class="shift__then">
-          <span class="lab">Potom</span>
           <span data-words>
             {service.after.split(' ').map((word) => (
               <>
@@ -76,13 +73,25 @@ const schema = [
     </div>
   </section>
 
+  {
+    service.pitch && (
+      <section class="section wrap pitch" aria-labelledby="h-pitch">
+        <h2 id="h-pitch">{service.pitch.title}</h2>
+        <div class="pitch__text" data-reveal="children">
+          {service.pitch.text.map((t) => (
+            <p>{t}</p>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
   <section class="section wrap" aria-labelledby="h-kedy">
     <h2 class="leadin" id="h-kedy">Ozvite sa, keď</h2>
     <ol class="cases" data-lit>
       {
-        service.when.map((item, i) => (
+        service.when.map((item) => (
           <li>
-            <span class="lab">{num(i + 1)}</span>
             <p>{item}</p>
           </li>
         ))
@@ -94,19 +103,36 @@ const schema = [
     <h2 class="leadin" id="h-co">Na konci máte v rukách</h2>
     <ul class="outs" data-reveal="children">
       {
-        service.get.map((item, i) => (
+        service.get.map((item) => (
           <li>
             <i class="cross" style="left:-6px;top:-6px" />
             <i class="cross" style="right:-6px;bottom:-6px" />
-            <span class="lab">
-              {num(i + 1)} / {num(service.get.length)}
-            </span>
             <p>{item}</p>
           </li>
         ))
       }
     </ul>
   </section>
+
+  {
+    service.layers && (
+      <section class="section wrap focus layers" aria-labelledby="h-layers">
+        <div class="focus__head">
+          <h2 id="h-layers">{service.layers.title}</h2>
+          <p class="lede">{service.layers.lead}</p>
+        </div>
+        <ol class="layers__list" data-reveal="children">
+          {service.layers.items.map((item) => (
+            <li>
+              <span class="lab">{item.layer}</span>
+              <h3>{item.motto}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
 
   {service.focus?.ring && <Journey {...service.focus} />}
 
@@ -118,14 +144,20 @@ const schema = [
           <p class="lede">{service.focus.lead}</p>
         </div>
         <ol class="focus__list" data-reveal="children">
-          {service.focus.items.map((item, i) => (
+          {service.focus.items.map((item) => (
             <li>
-              <span class="lab">{num(i + 1)}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </li>
           ))}
         </ol>
+        {service.focus.cta && (
+          <p class="focus__cta">
+            <a class="btn" href={service.focus.cta.href}>
+              {service.focus.cta.label}
+            </a>
+          </p>
+        )}
       </section>
     )
   }
@@ -261,6 +293,29 @@ const schema = [
     line-height: 1.34;
   }
 
+  .pitch {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .pitch h2 {
+    font-size: var(--step-3);
+    font-weight: 360;
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+  }
+  .pitch__text {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 34em;
+  }
+  .pitch__text p {
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+  .pitch__text p:first-child {
+    color: var(--mid);
+  }
+
   .focus__head {
     display: grid;
     gap: clamp(1rem, 2vw, 1.5rem);
@@ -289,6 +344,32 @@ const schema = [
     line-height: 1.22;
   }
   .focus__list p {
+    max-width: 30em;
+    color: var(--mid);
+  }
+
+  .focus__cta {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .layers__list {
+    display: grid;
+    border-top: 1px solid var(--ink);
+  }
+  .layers__list li {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding-block: clamp(1.25rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--hair);
+  }
+  .layers__list h3 {
+    font-size: calc(var(--step-1) * 1.35);
+    font-weight: 360;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .layers__list p {
     max-width: 30em;
     color: var(--mid);
   }
@@ -412,11 +493,19 @@ const schema = [
       gap: 3rem;
       align-items: baseline;
     }
+    .cases p {
+      grid-column: 2;
+    }
+    .pitch {
+      grid-template-columns: 4fr 8fr;
+      gap: 3rem;
+      align-items: baseline;
+    }
     .outs {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .outs li {
-      min-height: 17rem;
+      min-height: 11rem;
     }
     .focus__head {
       grid-template-columns: 4fr 8fr;
@@ -425,6 +514,10 @@ const schema = [
     }
     .focus__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3rem;
+    }
+    .layers__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: 3rem;
     }
     .faq {
