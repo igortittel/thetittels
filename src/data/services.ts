@@ -32,7 +32,7 @@ export const services: Service[] = [
     short: 'Weby pre živnostníkov a malé firmy, ktoré za vás zvládnu prvý rozhovor so zákazníkom.',
     tag: 'WEB',
     today: 'Zákazník si vás nájde, nepochopí, čo presne robíte, a zavolá konkurencii.',
-    after: 'Za pár sekúnd vie, čo robíte, prečo práve vy a ako sa vám ozvať.',
+    after: 'Zákazník hneď pochopí, čo ponúkate, a ozve sa vám.',
     lead: 'Skôr než vám zákazník zavolá, pozrie sa na váš web. Za pár sekúnd sa rozhodne, či ste ten pravý, a vy pri tom nie ste. Staviame weby pre živnostníkov a malé firmy, ktoré ten prvý rozhovor zvládnu za vás: jasne povedia, čo robíte, a dovedú návštevníka až ku kontaktu.',
     pitch: {
       title: 'Postavený na predaj, nie na obdiv',
@@ -150,7 +150,7 @@ export const services: Service[] = [
     short: 'Nájdeme slabé miesta vášho webu, opravíme ich a pripravíme vás na deň, keď sa niečo pokazí.',
     tag: 'BEZPEČNOSŤ',
     today: 'Web beží, tak sa predpokladá, že je v poriadku.',
-    after: 'Viete, kde sú slabé miesta, čo je opravené a komu volať, keď sa niečo stane.',
+    after: 'Web je skontrolovaný, chyby sú opravené a máte plán pre prípad, že sa niečo pokazí.',
     lead: 'Väčšina webov sa po spustení už nikdy neskontroluje. Pozrieme sa na ten váš zvonka aj zvnútra, zoradíme riziká podľa dôležitosti a opravíme ich. Dostanete report, ktorému rozumie aj človek mimo IT.',
     when: [
       'Web zbiera údaje zákazníkov: objednávky, rezervácie, dopyty alebo prihlásenia.',
