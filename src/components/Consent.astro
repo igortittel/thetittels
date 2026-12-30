@@ -147,10 +147,19 @@ const parts = [
           openBtn.setAttribute('aria-expanded', String(on));
           box.classList.toggle('is-open', on);
         }
+        // Koľko miesta zdola zaberá zatvorená lišta. Obsah prilepený dole sa podľa toho posunie nad ňu.
+        function room() {
+          if (box.classList.contains('is-open')) return;
+          var h = box.hidden ? 0 : Math.ceil(innerHeight - box.getBoundingClientRect().top);
+          document.documentElement.style.setProperty('--ck-room', h + 'px');
+        }
+        if ('ResizeObserver' in window) new ResizeObserver(room).observe(box);
+
         function show(settings) {
           sync(read());
           expand(!!settings);
           box.hidden = false;
+          room();
           // Pri prvej návšteve lišta nekradne fokus, pri otvorení z pätičky áno.
           if (settings) box.querySelector('input:not([disabled])').focus({ preventScroll: true });
         }
@@ -164,6 +173,8 @@ const parts = [
           gtag('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
           dataLayer.push({ event: 'tt_consent', consent_analytics: a, consent_marketing: m });
           box.hidden = true;
+          box.classList.remove('is-open');
+          room();
         }
 
         box.addEventListener('click', function (e) {
@@ -352,6 +363,12 @@ const parts = [
       grid-column: auto;
       padding-inline: 0.4rem;
       white-space: nowrap;
+    }
+  }
+  /* Kým lišta svieti, dá sa doskrolovať až na koniec pätičky. */
+  @media (max-width: 59.99rem) {
+    :global(body) {
+      padding-bottom: var(--ck-room, 0px);
     }
   }
   /* Užšie telefóny: menšie písmo v tlačidlách, na najužších dva riadky. */

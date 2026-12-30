@@ -321,13 +321,20 @@ import { services } from '../data/services';
   }
   .mech[data-mobile] .view {
     position: absolute;
-    inset: 3.75rem 0 0 0;
+    inset: 3.75rem 0 var(--ck-room, 0px) 0;
+  }
+  /* Na najnižších displejoch by zmenšený stroj vošiel do úvodného textu, preto tam pokračuje pod lištou. */
+  @media (max-height: 37.5rem) {
+    .mech[data-mobile] .view {
+      bottom: 0;
+    }
   }
   .mech[data-mobile] .panel {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
+    /* Cookie lišta nesmie zakryť text ani tlačidlo. */
+    bottom: var(--ck-room, 0px);
     z-index: 2;
     min-height: 0;
     padding: 3rem var(--gutter) 1rem;
