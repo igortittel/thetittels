@@ -43,7 +43,7 @@ export const services: Service[] = [
     lead: 'Staviame a spravujeme weby pre živnostníkov a malé firmy. Postavíme nový, opravíme ten, ktorý máte, a po spustení sa oň postaráme. Jednoduchý web začína na 499 € bez DPH.',
     actions: [
       { label: 'Chcem nový web', href: '/kontakt/?tema=novy-web' },
-      { label: 'Skontrolovať môj web zadarmo', href: '/kontakt/?tema=kontrola-webu' },
+      { label: 'Bezplatná kontrola bezpečnosti', href: '/kontakt/?tema=kontrola-webu' },
     ],
     offers: {
       title: 'Čo robíme a koľko to stojí',
@@ -131,29 +131,29 @@ export const services: Service[] = [
       ],
     },
     focus: {
-      title: 'Web už máte? Skontrolujeme ho zadarmo',
-      lead: 'Pošlite nám jeho adresu. Dostanete krátky report bez žargónu: čo funguje, čo stojí za opravu a kedy sa oplatí začať odznova.',
+      title: 'Web už máte? Skontrolujeme jeho bezpečnosť',
+      lead: 'Pošlite nám jeho adresu. Bezplatne sa pozrieme na to, čo je z neho vidieť zvonka, a dostanete zrozumiteľný report: čo je v poriadku, čo je riziko a ako ho riešiť.',
       cta: { label: 'Chcem bezplatnú kontrolu', href: '/kontakt/?tema=kontrola-webu' },
       items: [
         {
-          title: 'Cesta k dopytu',
-          text: 'Či je hneď jasné, čo ponúkate a ako sa vám ozvať.',
+          title: 'Systém a doplnky',
+          text: 'Či web prezrádza zastarané verzie, ku ktorým sú známe bezpečnostné chyby.',
         },
         {
-          title: 'Rýchlosť a mobil',
-          text: 'Ako rýchlo sa web načíta a či sa dá pohodlne používať na telefóne.',
+          title: 'Kľúče a heslá v kóde',
+          text: 'Či vo verejnom kóde webu nezostal kľúč, ktorý tam nemá byť.',
         },
         {
-          title: 'Vyhľadávače a AI',
-          text: 'Či webu rozumie Google aj AI asistenti: štruktúrované dáta, nadpisy, indexácia.',
+          title: 'Ochrana v prehliadači',
+          text: 'Či má web zapnuté nastavenia, ktoré chránia jeho návštevníkov.',
         },
         {
-          title: 'Aktuálnosť a bezpečnosť',
-          text: 'Zastarané doplnky, známe chyby a údaje, ktoré by z webu nemali unikať.',
+          title: 'Formuláre',
+          text: 'Či majú viditeľnú ochranu pred robotmi a spamom.',
         },
         {
-          title: 'Cookies a meranie',
-          text: 'Či meranie funguje a či rešpektuje voľbu návštevníka v cookie lište.',
+          title: 'Cookies a súhlas',
+          text: 'Či sledovanie nebeží skôr, než ho návštevník povolí.',
         },
         {
           title: 'E-mail a doména',
@@ -187,8 +187,8 @@ export const services: Service[] = [
         a: 'AI asistenti už vedia sami prehľadať weby, porovnať ponuky a vyplniť formulár za človeka. Ak na vašom webe nenájdu jasné odpovede, môžu odporučiť niekoho iného. A jasné odpovede ocenia aj ľudia.',
       },
       {
-        q: 'Je kontrola webu bezpečnostný audit?',
-        a: 'Nie. Kontrola je bezplatná a pasívna: web navštívime ako bežný návštevník, prečítame jeho kód, cookies a verejné DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Odhalí najčastejšie problémy, no nenahrádza penetračný test. Ak ho váš web potrebuje, odporučíme špecialistu. Hlbšiu kontrolu s prístupom nájdete v službe Bezpečnosť webu.',
+        q: 'Je bezplatná kontrola to isté ako bezpečnostný audit?',
+        a: 'Nie. Kontrola je pasívna: pozrieme sa len na to, čo vidí každý návštevník, teda na verejný kód, cookies a DNS záznamy. Do ničoho sa neprihlasujeme a nič nemeníme. Ukáže riziká viditeľné zvonka, no nenahrádza penetračný test. Ak ho váš web potrebuje, odporučíme špecialistu. Hlbšiu kontrolu s prístupom nájdete v službe Bezpečnosť webu.',
       },
     ],
   },
