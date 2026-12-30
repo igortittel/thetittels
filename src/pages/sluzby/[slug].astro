@@ -49,6 +49,17 @@ const schema = [
       <p class="lab"><a href="/sluzby/">Služby</a></p>
       <h1>{service.name}</h1>
       <p class="lede">{service.lead}</p>
+      {
+        service.actions && (
+          <div class="actions">
+            {service.actions.map((a, i) => (
+              <a class:list={['btn', i > 0 && 'btn--line']} href={a.href}>
+                {a.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
     </div>
     <Part index={index} tag={service.tag} />
   </header>
@@ -74,14 +85,21 @@ const schema = [
   </section>
 
   {
-    service.pitch && (
-      <section class="section wrap pitch" aria-labelledby="h-pitch">
-        <h2 id="h-pitch">{service.pitch.title}</h2>
-        <div class="pitch__text" data-reveal="children">
-          {service.pitch.text.map((t) => (
-            <p>{t}</p>
-          ))}
+    service.offers && (
+      <section class="section wrap focus" aria-labelledby="h-offers">
+        <div class="focus__head">
+          <h2 id="h-offers">{service.offers.title}</h2>
+          <p class="lede">{service.offers.lead}</p>
         </div>
+        <ul class="focus__list" data-reveal="children">
+          {service.offers.items.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p class="price">{item.price}</p>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     )
   }
@@ -99,20 +117,54 @@ const schema = [
     </ol>
   </section>
 
-  <section class="section wrap" aria-labelledby="h-co">
-    <h2 class="leadin" id="h-co">Na konci máte v rukách</h2>
-    <ul class="outs" data-reveal="children">
-      {
-        service.get.map((item) => (
-          <li>
-            <i class="cross" style="left:-6px;top:-6px" />
-            <i class="cross" style="right:-6px;bottom:-6px" />
-            <p>{item}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  {
+    service.pitch && (
+      <section class="section wrap pitch" aria-labelledby="h-pitch">
+        <h2 id="h-pitch">{service.pitch.title}</h2>
+        <div class="pitch__text" data-reveal="children">
+          {service.pitch.text.map((t) => (
+            <p>{t}</p>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    service.get && (
+      <section class="section wrap" aria-labelledby="h-co">
+        <h2 class="leadin" id="h-co">Na konci máte v rukách</h2>
+        <ul class="outs" data-reveal="children">
+          {service.get.map((item) => (
+            <li>
+              <i class="cross" style="left:-6px;top:-6px" />
+              <i class="cross" style="right:-6px;bottom:-6px" />
+              <p>{item}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    service.steps && (
+      <section class="section wrap steps" aria-labelledby="h-steps">
+        <h2 id="h-steps">{service.steps.title}</h2>
+        <ol class="focus__list" data-reveal="children">
+          {service.steps.items.map((item, i) => (
+            <li>
+              <span class="lab" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
 
   {
     service.layers && (
@@ -218,6 +270,10 @@ const schema = [
     margin-top: clamp(1.25rem, 2.5vw, 2rem);
   }
 
+  .head .actions {
+    margin-top: 2rem;
+  }
+
   /* Dnes → Potom: prvá veta sa pri skrolovaní prečiarkne, druhá sa vypíše. */
   .shift {
     padding-block: clamp(4rem, 12vw, 11rem);
@@ -297,7 +353,8 @@ const schema = [
     display: grid;
     gap: clamp(1.25rem, 2.5vw, 2rem);
   }
-  .pitch h2 {
+  .pitch h2,
+  .steps h2 {
     font-size: var(--step-3);
     font-weight: 360;
     line-height: 1.04;
@@ -346,6 +403,19 @@ const schema = [
   .focus__list p {
     max-width: 30em;
     color: var(--mid);
+  }
+
+  .focus__list .price {
+    font-size: calc(var(--step-1) * 1.35);
+    font-weight: 360;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .steps {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    align-items: start;
   }
 
   .focus__cta {
@@ -519,6 +589,19 @@ const schema = [
     .layers__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: 3rem;
+    }
+    .steps {
+      grid-template-columns: 4fr 8fr;
+      gap: 3rem;
+    }
+    .steps .focus__list {
+      grid-template-columns: 1fr;
+    }
+    .steps li {
+      grid-template-columns: 2rem 1fr;
+    }
+    .steps li p {
+      grid-column: 2;
     }
     .faq {
       grid-template-columns: 4fr 8fr;

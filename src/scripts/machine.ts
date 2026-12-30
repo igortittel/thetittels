@@ -88,7 +88,7 @@ const BLUEPRINTS: Blueprint[] = [
   [polygon(1.5, 6, [[0.5, 0, 0], ...around(1.05, 6, 0.13)]), 0.14], // Kampane: príruba
   [disc(1.18, [[1.02, 0, 0]]), 0.42], // Tracking: puzdro
   // GYRO: Bezpečnosť webu, tri obrúče okolo jadra (buildGyro)
-  // CORE: Tvorba webu, jadro (dvadsaťsten)
+  // CORE: Tvorba a správa webu, jadro (dvadsaťsten)
 ];
 /** Rýchlosť otáčania dielov v rad/s. */
 const SPIN = [0, 0, 0.35, 0.2, 0, 0, 0, 0.6];
