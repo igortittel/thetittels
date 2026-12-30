@@ -43,7 +43,7 @@ export const services: Service[] = [
     lead: 'Staviame a spravujeme weby pre živnostníkov a malé firmy. Postavíme nový, opravíme ten, ktorý máte, a po spustení sa oň postaráme. Jednoduchý web začína na 499 € bez DPH.',
     actions: [
       { label: 'Chcem nový web', href: '/kontakt/?tema=novy-web' },
-      { label: 'Bezplatná kontrola bezpečnosti', href: '/kontakt/?tema=kontrola-webu' },
+      { label: 'Bezplatná kontrola webu', href: '/kontakt/?tema=kontrola-webu' },
     ],
     offers: {
       title: 'Čo robíme a koľko to stojí',
@@ -131,25 +131,25 @@ export const services: Service[] = [
       ],
     },
     focus: {
-      title: 'Web už máte? Skontrolujeme jeho bezpečnosť',
-      lead: 'Pošlite nám jeho adresu. Bezplatne sa pozrieme na to, čo je z neho vidieť zvonka, a dostanete zrozumiteľný report: čo je v poriadku, čo je riziko a ako ho riešiť.',
+      title: 'Web už máte? Skontrolujeme ho zadarmo',
+      lead: 'Pošlite nám jeho adresu. Pozrieme sa naň očami návštevníka aj z pohľadu bezpečnosti a dostanete zrozumiteľný report: čo je v poriadku, čo nie a ako to riešiť.',
       cta: { label: 'Chcem bezplatnú kontrolu', href: '/kontakt/?tema=kontrola-webu' },
       items: [
+        {
+          title: 'Prvý dojem',
+          text: 'Či je na prvej obrazovke jasné, čo ponúkate a čo má návštevník urobiť. Na počítači aj na mobile.',
+        },
+        {
+          title: 'Vyhľadávače a AI',
+          text: 'Či majú Google a AI asistenti z čoho čítať: nadpisy, popisy a štruktúrované dáta.',
+        },
         {
           title: 'Systém a doplnky',
           text: 'Či web prezrádza zastarané verzie, ku ktorým sú známe bezpečnostné chyby.',
         },
         {
-          title: 'Kľúče a heslá v kóde',
-          text: 'Či vo verejnom kóde webu nezostal kľúč, ktorý tam nemá byť.',
-        },
-        {
-          title: 'Ochrana v prehliadači',
-          text: 'Či má web zapnuté nastavenia, ktoré chránia jeho návštevníkov.',
-        },
-        {
-          title: 'Formuláre',
-          text: 'Či majú viditeľnú ochranu pred robotmi a spamom.',
+          title: 'Kľúče a ochrana',
+          text: 'Či vo verejnom kóde nezostal tajný kľúč a či sú zapnuté základné ochranné nastavenia.',
         },
         {
           title: 'Cookies a súhlas',
