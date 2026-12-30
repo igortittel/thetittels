@@ -89,28 +89,25 @@ const reply =
     display: grid;
     gap: 0.4em;
     padding: 0.8em 1em;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--hair);
     background: var(--paper);
   }
+  /* Čo agent dohľadá, je len poznámka na okraji, nie ďalšia karta. */
   .find {
     margin-left: 12%;
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .find .lab {
-    color: var(--inv-mid);
+    border-width: 0 0 0 1px;
+    border-color: var(--ink);
   }
   mark {
     color: inherit;
-    font-weight: 620;
-    background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 100% / var(--on, 0%) 2px;
+    background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 96% / var(--on, 0%) 1px;
   }
   .scan {
     position: absolute;
     left: -0.6em;
     right: -0.6em;
-    height: 2px;
-    background: var(--ink);
+    height: 1px;
+    background: var(--mid);
     opacity: 0;
   }
   dl {
@@ -122,7 +119,7 @@ const reply =
     justify-content: space-between;
     gap: 1em;
     padding-block: 0.2em;
-    border-top: 1px solid var(--inv-hair);
+    border-top: 1px dashed var(--hair);
   }
   dd {
     margin: 0;
@@ -140,7 +137,8 @@ const reply =
   .state > * {
     grid-area: 1 / 1;
     padding: 0.3em 0.8em;
-    border: 1px dashed var(--mid);
+    border: 1px dashed var(--hair);
+    color: var(--mid);
     text-align: center;
     transition:
       opacity 0.3s,
@@ -148,11 +146,10 @@ const reply =
   }
   .state b {
     border: 1px solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-    font-weight: 620;
+    color: var(--ink);
+    font-weight: 400;
     opacity: 0;
-    transform: scale(1.35) rotate(-4deg);
+    transform: translateY(0.3rem);
   }
   .state:global(.is-done) span {
     opacity: 0;

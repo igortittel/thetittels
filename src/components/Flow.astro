@@ -9,30 +9,43 @@ interface Props {
 const left = ['E-shop', 'E-mail', 'Tabuľka'];
 const right = ['Faktúra', 'Sklad', 'Report'];
 const ys = [-165, 0, 165];
-const teeth = Array.from({ length: 12 }, (_, i) => i * 30);
+// Obrys ozubeného kolesa jednou čiarou.
+const gear =
+  Array.from({ length: 16 }, (_, i) =>
+    [[-7.5, 56], [-4.5, 66], [4.5, 66], [7.5, 56]].map(([d, r]) => {
+      const a = ((i * 22.5 + d) * Math.PI) / 180;
+      return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+    }),
+  )
+    .flat()
+    .map((p, i) => (i ? 'L' : 'M') + p)
+    .join('') + 'Z';
 ---
 
 <Scene id="h-visual" {...Astro.props}>
   <svg class="flow" viewBox="-300 -215 600 500" data-flow>
+    <path class="axis" d="M0 -210 V210 M-140 0 H140" />
     <g data-lines></g>
     <g data-packets></g>
     <g class="gate" data-gate>
-      <path d="M0 78 V218" />
-      <rect x="-62" y="218" width="124" height="50" />
-      <text y="250">Človek</text>
+      <path d="M0 76 V212" />
+      <circle class="port" cy="218" r="6" />
+      <text y="256">Človek</text>
     </g>
     <g data-hub>
       <g data-gear>
-        {teeth.map((a) => <rect class="tooth" x="-9" y="-72" width="18" height="16" transform={`rotate(${a})`} />)}
-        <circle class="body" r="58" />
-        <circle class="hole" r="20" />
-        {[0, 60, 120, 180, 240, 300].map((a) => <circle class="hole" cy="-39" r="6" transform={`rotate(${a})`} />)}
+        <path class="line" d={gear} />
+        <circle class="hair" r="44" />
+        <circle class="line" r="13" />
+        {[0, 60, 120, 180, 240, 300].map((a) => <circle class="hair" cy="-29" r="7" transform={`rotate(${a})`} />)}
       </g>
     </g>
     {[left, right].map((side, s) => side.map((name, i) => (
-      <g transform={`translate(${s ? 220 : -220} ${ys[i]})`}>
-        <rect class="box" x="-70" y="-29" width="140" height="58" />
-        <text y="8">{name}</text>
+      <g transform={`translate(${s ? 150 : -150} ${ys[i]})`}>
+        <circle class="port" r="6" />
+        <text class={s ? 'to' : 'from'} x={s ? 18 : -18} y="8">
+          {name}
+        </text>
       </g>
     )))}
   </svg>
@@ -76,10 +89,9 @@ const teeth = Array.from({ length: 12 }, (_, i) => i * 30);
       }),
     );
     const dots = links.map(({ k }) => {
-      const dot = document.createElementNS(NS, 'rect');
+      const dot = document.createElementNS(NS, 'circle');
       dot.setAttribute('class', 'packet');
-      dot.setAttribute('width', '14');
-      dot.setAttribute('height', '10');
+      dot.setAttribute('r', '3.5');
       packets.append(dot);
       return { dot, offset: (k * 0.37) % 1 };
     });
@@ -99,11 +111,11 @@ const teeth = Array.from({ length: 12 }, (_, i) => i * 30);
       packets.setAttribute('opacity', String(running));
     };
     const place = (time: number) => {
-      gear.setAttribute('transform', `rotate(${merge * 120 + (running ? time * 24 : 0)})`);
+      gear.setAttribute('transform', `rotate(${merge * 120 + (running ? time * 9 : 0)})`);
       links.forEach(({ at }, i) => {
-        const [x, y] = at((time * 0.16 + dots[i].offset) % 1, merge);
-        dots[i].dot.setAttribute('x', (x - 7).toFixed(1));
-        dots[i].dot.setAttribute('y', (y - 5).toFixed(1));
+        const [x, y] = at((time * 0.09 + dots[i].offset) % 1, merge);
+        dots[i].dot.setAttribute('cx', x.toFixed(1));
+        dots[i].dot.setAttribute('cy', y.toFixed(1));
       });
     };
     const loop = (now: number) => {
@@ -141,54 +153,54 @@ const teeth = Array.from({ length: 12 }, (_, i) => i * 30);
   }
   .flow :global(.link) {
     fill: none;
-    stroke: var(--ink);
-    stroke-width: 1.3;
+    stroke: var(--mid);
+    stroke-width: 0.9;
     stroke-linejoin: round;
-    transition:
-      stroke 0.4s,
-      stroke-width 0.4s;
+    transition: stroke 0.6s;
   }
   /* Zmapované: vyniknú trasy, na ktorých sa stráca najviac času. */
   .flow:global(.is-mapped) :global(.link:not(.is-busy)) {
     stroke: var(--hair);
   }
   .flow:global(.is-mapped) :global(.link.is-busy) {
-    stroke-width: 3;
+    stroke: var(--ink);
+    stroke-width: 1.3;
   }
   .flow :global(.packet) {
     fill: var(--ink);
-    stroke: var(--paper);
-    stroke-width: 2;
   }
-  .box,
-  .gate rect {
+  .line,
+  .port {
     fill: var(--paper);
     stroke: var(--ink);
-    stroke-width: 1.3;
+    stroke-width: 1.1;
   }
-  .gate rect {
-    fill: var(--ink);
+  .hair {
+    fill: none;
+    stroke: var(--mid);
+    stroke-width: 0.8;
   }
-  .gate text {
-    fill: var(--paper);
+  .axis {
+    fill: none;
+    stroke: var(--hair);
+    stroke-dasharray: 14 4 2 4;
   }
   .gate path {
     fill: none;
-    stroke: var(--ink);
-    stroke-width: 1.3;
-    stroke-dasharray: 5 5;
-  }
-  .tooth,
-  .body {
-    fill: var(--ink);
-  }
-  .hole {
-    fill: var(--paper);
+    stroke: var(--mid);
+    stroke-width: 0.9;
+    stroke-dasharray: 4 5;
   }
   text {
     fill: var(--ink);
     font-family: var(--serif);
     font-size: 25px;
     text-anchor: middle;
+  }
+  .from {
+    text-anchor: end;
+  }
+  .to {
+    text-anchor: start;
   }
 </style>

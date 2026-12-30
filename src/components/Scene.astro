@@ -47,17 +47,23 @@ const { id, title, lead, items } = Astro.props;
     const stage = section.querySelector<HTMLElement>('.scene__stage')!;
     const view = section.querySelector<HTMLElement>('[data-view]')!;
     const steps = [...section.querySelectorAll<HTMLElement>('.scene__list li')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
+    let now = -1;
     const render = () => {
       raf = 0;
       const rect = run.getBoundingClientRect();
       const top = parseFloat(getComputedStyle(stage).top) || 0;
       const span = rect.height - stage.offsetHeight;
       const p = span > 0 ? Math.max(0, Math.min(1, (top - rect.top) / span)) : 0;
-      const t = p * steps.length;
+      // Obrázok skrolovanie mäkko dobieha, aby pohyb nebol trhaný.
+      const goal = p * steps.length;
+      now = now < 0 || still || Math.abs(goal - now) < 0.002 ? goal : now + (goal - now) * 0.14;
+      const t = now;
       const on = Math.min(steps.length - 1, Math.floor(t));
       steps.forEach((el, i) => el.classList.toggle('is-on', i === on));
       view.dispatchEvent(new CustomEvent('scene', { detail: { t, step: on } }));
+      if (now !== goal) queue();
     };
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(render);
