@@ -150,7 +150,8 @@ const parts = [
         // Koľko miesta zdola zaberá zatvorená lišta. Obsah prilepený dole sa podľa toho posunie nad ňu.
         function room() {
           if (box.classList.contains('is-open')) return;
-          var h = box.hidden ? 0 : Math.ceil(innerHeight - box.getBoundingClientRect().top);
+          // Len z rozmerov lišty. innerHeight na iPhone pri načítaní nesedí s viditeľnou plochou.
+          var h = box.hidden ? 0 : Math.ceil(box.offsetHeight + (parseFloat(getComputedStyle(box).bottom) || 0));
           document.documentElement.style.setProperty('--ck-room', h + 'px');
         }
         if ('ResizeObserver' in window) new ResizeObserver(room).observe(box);
