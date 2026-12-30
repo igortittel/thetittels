@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { problems, steps } from '../data/assessment';
+import { areas, problems, steps } from '../data/assessment';
 import { services } from '../data/services';
 
 const names = Object.fromEntries(services.map((s) => [s.slug, s.name]));
+const byId = Object.fromEntries(problems.map((p) => [p.id, p]));
+const other = byId.x1;
+const seg = 360 / areas.length;
+const teeth = Array.from({ length: 48 }, (_, i) => i * 7.5);
 const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...steps[key] }));
 ---
 
@@ -13,11 +17,11 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
   description="Štyri krátke kroky. Označíte, čo riešite, a dostanete odporúčanie, s čím vám vieme pomôcť a v akej role."
 >
   <PageHead
-    title="Štyri krátke otázky."
-    lede="Na konci uvidíte, v akej role vám vieme pomôcť, a my budeme vedieť dosť na to, aby sme sa ozvali s konkrétnym návrhom."
+    title="Čo vo vašom stroji drhne?"
+    lede="Otočte koleso a označte, čo sedí. Na konci uvidíte, v akej role vám vieme pomôcť."
   />
 
-  <section class="section section--end wrap">
+  <section class="section section--end wrap ask">
     <form class="wiz" data-lead="mixer" data-done="#hotovo">
       <div class="wiz__top">
         <p class="wiz__progress lab" data-progress aria-live="polite"></p>
@@ -26,17 +30,61 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
 
       <div class="wiz__step" data-step>
         <fieldset>
-          <legend>Čo u vás práve platí</legend>
-          <p class="hint">Označte všetko, čo sedí.</p>
-          <div class="chips">
-            {
-              problems.map((p) => (
-                <label class="chip">
-                  <input type="checkbox" name="p" value={p.id} data-label={p.label} />
-                  <span>{p.label}</span>
-                </label>
-              ))
-            }
+          <legend class="visually-hidden">Čo u vás práve platí. Môžete označiť viac vecí vo viacerých oblastiach.</legend>
+          <div class="dial" data-dial>
+            <div class="dial__wheel" data-wheel aria-hidden="true">
+              <svg viewBox="-262 -278 524 546">
+                <g data-rot>
+                  {teeth.map((a) => <line class="tick" y1="-222" y2={a % seg === 0 ? -240 : -231} transform={`rotate(${a})`} />)}
+                  <circle class="rim" r="222" />
+                  <circle class="rim rim--in" r="62" />
+                  {
+                    areas.map((a, i) => (
+                      <g class="spoke" data-area={i} transform={`rotate(${i * seg})`}>
+                        <path class="hit" d="M0 0 L-92 -222 A240 240 0 0 1 92 -222 Z" />
+                        <circle cy="-222" r="11" />
+                        <g transform="translate(0 -146)">
+                          <text data-upright={i * seg} y="8">
+                            {a.name}
+                          </text>
+                        </g>
+                      </g>
+                    ))
+                  }
+                </g>
+                <path class="pin" d="M0 -246 L-12 -270 L12 -270 Z" />
+                <text class="count" y="14" data-count>
+                  0
+                </text>
+              </svg>
+            </div>
+            <div class="dial__panel">
+              <div class="dial__turn">
+                <button type="button" data-turn="-1" aria-label="Predošlá oblasť">←</button>
+                <button type="button" data-turn="1" aria-label="Ďalšia oblasť">→</button>
+              </div>
+              <div class="dial__areas" aria-live="polite">
+                {
+                  areas.map((a, i) => (
+                    <div class="dial__area" data-panel={i}>
+                      <h2>{a.ask}</h2>
+                      <div class="chips">
+                        {a.problems.map((id) => (
+                          <label class="chip">
+                            <input type="checkbox" name="p" value={id} data-label={byId[id].label} />
+                            <span>{byId[id].label}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+              <label class="chip chip--other">
+                <input type="checkbox" name="p" value={other.id} data-label={other.label} />
+                <span>Riešime niečo iné</span>
+              </label>
+            </div>
           </div>
         </fieldset>
       </div>
@@ -148,6 +196,94 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
     if (preset.includes(i.value)) i.checked = true;
   });
 
+  // Koleso: ťahaním, ťuknutím na oblasť alebo šípkami sa pod ukazovateľ dostane jedna oblasť.
+  const dial = form.querySelector<HTMLElement>('[data-dial]')!;
+  const wheel = dial.querySelector<HTMLElement>('[data-wheel]')!;
+  const rot = dial.querySelector<SVGGElement>('[data-rot]')!;
+  const spokes = [...dial.querySelectorAll<SVGGElement>('[data-area]')];
+  const uprights = [...dial.querySelectorAll<SVGTextElement>('[data-upright]')];
+  const panels = [...dial.querySelectorAll<HTMLElement>('[data-panel]')];
+  const count = dial.querySelector<SVGTextElement>('[data-count]')!;
+  const seg = 360 / spokes.length;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let angle = 0;
+  let spin = 0;
+
+  const area = () => ((Math.round(-angle / seg) % spokes.length) + spokes.length) % spokes.length;
+  const paint = () => {
+    rot.setAttribute('transform', `rotate(${angle.toFixed(2)})`);
+    // Názvy zostávajú vodorovné, nech je koleso otočené akokoľvek.
+    uprights.forEach((el) => el.setAttribute('transform', `rotate(${(-angle - Number(el.dataset.upright)).toFixed(2)})`));
+    const on = area();
+    spokes.forEach((el, i) => el.classList.toggle('is-on', i === on));
+    panels.forEach((el, i) => (el.hidden = i !== on));
+  };
+  const turnTo = (target: number) => {
+    cancelAnimationFrame(spin);
+    if (still) {
+      angle = target;
+      return paint();
+    }
+    const from = angle;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 550);
+      angle = from + (target - from) * (1 - (1 - t) ** 4);
+      paint();
+      if (t < 1) spin = requestAnimationFrame(tick);
+    };
+    spin = requestAnimationFrame(tick);
+  };
+  // Najkratšou cestou k oblasti `i`.
+  const goArea = (i: number) => {
+    const diff = ((((-i * seg - angle) % 360) + 540) % 360) - 180;
+    turnTo(angle + diff);
+  };
+  const tally = () => {
+    count.textContent = String(picked().length);
+    spokes.forEach((el, i) => el.classList.toggle('is-picked', !!panels[i].querySelector('input:checked')));
+  };
+
+  const at = (e: PointerEvent) => {
+    const r = wheel.getBoundingClientRect();
+    return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI;
+  };
+  let drag: { last: number; moved: number; target: Element | null } | null = null;
+  wheel.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    cancelAnimationFrame(spin);
+    drag = { last: at(e), moved: 0, target: (e.target as Element).closest('[data-area]') };
+    wheel.setPointerCapture(e.pointerId);
+  });
+  wheel.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const now = at(e);
+    const step = ((now - drag.last + 540) % 360) - 180;
+    drag.last = now;
+    drag.moved += Math.abs(step);
+    angle += step;
+    paint();
+  });
+  const drop = (e: PointerEvent) => {
+    if (!drag) return;
+    const { moved, target } = drag;
+    drag = null;
+    if (e.type === 'pointerup' && moved < 4 && target) goArea(spokes.indexOf(target as SVGGElement));
+    else turnTo(Math.round(angle / seg) * seg);
+  };
+  wheel.addEventListener('pointerup', drop);
+  wheel.addEventListener('pointercancel', drop);
+  dial.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach((b) =>
+    b.addEventListener('click', () => goArea((area() + Number(b.dataset.turn) + spokes.length) % spokes.length)),
+  );
+  form.addEventListener('change', tally);
+
+  dial.classList.add('is-live');
+  const first = panels.findIndex((el) => el.querySelector('input:checked'));
+  if (first > 0) angle = -first * seg;
+  paint();
+  tally();
+
   const showResult = () => {
     const r = rec();
     result.hidden = !r;
@@ -225,6 +361,12 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
 </script>
 
 <style>
+  /* Koleso má byť vidieť bez skrolovania. */
+  .ask {
+    /* Kroky prichádzajú zboku, na mobile by tým roztiahli stránku. */
+    overflow-x: clip;
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
   .wiz {
     max-width: 58rem;
   }
@@ -276,6 +418,129 @@ const groups = (keys: (keyof typeof steps)[]) => keys.map((key) => ({ key, ...st
       transform: translateX(-1.5rem);
     }
   }
+  /* Koleso. Bez JS sú to len skupiny možností pod sebou. */
+  .dial {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .dial__wheel,
+  .dial__turn {
+    display: none;
+  }
+  .dial__areas {
+    display: grid;
+    gap: 2rem;
+  }
+  .dial__area h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem);
+  }
+  .chip--other {
+    margin-top: 1.25rem;
+  }
+  .chip--other span {
+    border-style: dashed;
+  }
+  .dial:global(.is-live) .dial__wheel {
+    display: block;
+    width: min(100%, 25rem, 46svh);
+    margin-inline: auto;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dial:global(.is-live) .dial__wheel:active {
+    cursor: grabbing;
+  }
+  .dial:global(.is-live) .dial__panel {
+    position: relative;
+  }
+  .dial:global(.is-live) .dial__turn {
+    position: absolute;
+    right: 0;
+    top: -0.35rem;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .dial__turn button {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+  }
+  .dial__turn button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .dial:global(.is-live) .dial__area h2 {
+    min-height: 2.1em;
+    padding-right: 6.5rem;
+  }
+  .dial svg {
+    width: 100%;
+    overflow: hidden;
+  }
+  .rim {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .rim--in {
+    fill: var(--ink);
+  }
+  .tick {
+    stroke: var(--ink);
+  }
+  .hit {
+    fill: transparent;
+  }
+  .spoke {
+    cursor: pointer;
+  }
+  .spoke circle {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .spoke:global(.is-picked) circle {
+    fill: var(--ink);
+  }
+  .spoke text {
+    fill: var(--mid);
+    font-family: var(--serif);
+    font-size: 25px;
+    text-anchor: middle;
+  }
+  .spoke:global(.is-on) text {
+    fill: var(--ink);
+    font-weight: 620;
+    font-size: 28px;
+  }
+  .pin {
+    fill: var(--ink);
+  }
+  .count {
+    fill: var(--paper);
+    font-family: var(--serif);
+    font-size: 44px;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  @media (min-width: 56rem) {
+    .dial:global(.is-live) {
+      grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: center;
+    }
+    .dial:global(.is-live) .dial__areas {
+      min-height: 19rem;
+      align-content: start;
+    }
+  }
+
   fieldset {
     border: 0;
     margin: 0;

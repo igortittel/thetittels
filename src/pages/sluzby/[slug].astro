@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Part from '../../components/Part.astro';
 import Journey from '../../components/Journey.astro';
+import Flow from '../../components/Flow.astro';
+import Agent from '../../components/Agent.astro';
 import { services, type Service } from '../../data/services';
 import { site } from '../../data/site';
 
@@ -116,6 +118,9 @@ const schema = [
       }
     </ol>
   </section>
+
+  {service.visual?.kind === 'flow' && <Flow title={service.visual.title} lead={service.visual.lead} items={service.visual.items} />}
+  {service.visual?.kind === 'agent' && <Agent title={service.visual.title} lead={service.visual.lead} items={service.visual.items} />}
 
   {
     service.pitch && (

@@ -152,3 +152,10 @@ test('generate_lead ide len po úspechu a bez osobných údajov', async () => {
   for (const status of [400, 422, 502, 503]) assert.deepEqual((await submit(status)).events, []);
   assert.deepEqual((await submit(200, { ...valid, website: 'x' })).events, []);
 });
+
+test('každý problém v dopyte je na kolese práve raz', async () => {
+  const { areas, problems } = await load('./src/data/assessment.ts');
+  const onWheel = areas.flatMap((a) => a.problems).sort();
+  const expected = problems.map((p) => p.id).filter((id) => id !== 'x1').sort();
+  assert.deepEqual(onWheel, expected);
+});

@@ -26,6 +26,9 @@ export type Service = {
   offers?: { title: string; lead: string; items: { title: string; price: string; text: string }[] };
   // Voliteľný priebeh spolupráce krok za krokom.
   steps?: { title: string; items: { title: string; text: string }[] };
+  // Voliteľná scéna, ktorá sa hýbe pri skrolovaní. `flow`: spleť procesov, `agent`: AI vybavuje e-mail.
+  // Kresba je v src/components/Flow.astro a Agent.astro, počíta so štyrmi krokmi.
+  visual?: { kind: 'flow' | 'agent'; title: string; lead: string; items: { title: string; text: string }[] };
   // Voliteľná sekcia: prečo práve my.
   pitch?: { title: string; text: string[] };
   // Voliteľný princíp v troch vrstvách: komu je ktorá vrstva určená ako prvému.
@@ -334,11 +337,11 @@ export const services: Service[] = [
   {
     slug: 'platene-kampane',
     name: 'Platené kampane',
-    short: 'Meta a Google Ads, ktoré sa riadia podľa zisku, nie podľa preklikov.',
+    short: 'Meta, Google a ChatGPT Ads, ktoré sa riadia podľa zisku, nie podľa preklikov.',
     tag: 'KAMPANE',
     today: 'Reklama beží a nikto nevie povedať, či sa vracia.',
     after: 'Každý mesiac viete, koľko ste minuli, čo ste za to dostali a prečo.',
-    lead: 'Nastavíme a spravujeme kampane v Meta a Google Ads. Rozpočet presúvame tam, kde zarába, a čo nezarába, vypneme. Reporty píšeme ľudskou rečou: nielen čísla, ale aj čo znamenajú pre váš biznis a čo s nimi urobíme.',
+    lead: 'Nastavíme a spravujeme kampane v Meta, Google aj ChatGPT Ads. Rozpočet presúvame tam, kde zarába, a čo nezarába, vypneme. Reporty píšeme ľudskou rečou: nielen čísla, ale aj čo znamenajú pre váš biznis a čo s nimi urobíme.',
     when: [
       'Do reklamy dávate peniaze a neviete povedať, či sa vracajú.',
       'Kampane beží niekto „popri práci" a mesiace sa v nich nič nezmenilo.',
@@ -353,6 +356,10 @@ export const services: Service[] = [
       {
         q: 'Aký rozpočet na reklamu dáva zmysel?',
         a: 'Záleží na marži a cene objednávky. Pred spustením spolu spočítame, koľko môže stáť jeden zákazník, aby sa kampaň oplatila. Ak čísla nevychádzajú, povieme to skôr, než miniete prvé euro.',
+      },
+      {
+        q: 'Čo sú ChatGPT Ads a oplatia sa?',
+        a: 'Reklamy, ktoré sa zobrazujú pod odpoveďou v ChatGPT ľuďom s verziou zadarmo a s programom Go. Sú označené a odpovede neovplyvňujú. Vyberajú sa podľa toho, čo človek práve rieši, nie podľa presných kľúčových slov. V Európe sú dostupné od augusta 2026, preto ich odporúčame najprv vyskúšať s menším rozpočtom popri Meta a Google a porovnať, koľko stojí jeden zákazník.',
       },
       {
         q: 'Preberiete aj existujúci účet?',
@@ -455,6 +462,17 @@ export const services: Service[] = [
       'Reporty, faktúry alebo ponuky skladáte každý týždeň ručne.',
       'Proces stojí na jednom človeku a keď chýba, zastaví sa.',
     ],
+    visual: {
+      kind: 'flow',
+      title: 'Zo spleti jeden stroj',
+      lead: 'Takto dnes vyzerá veľa firiem: každý systém je zvlášť a údaje medzi nimi nosia ľudia. Skrolujte a pozrite sa, ako to rozmotáme.',
+      items: [
+        { title: 'Dnes: každý s každým', text: 'Objednávku niekto prepíše do faktúry, potom do skladu a nakoniec do reportu.' },
+        { title: 'Zmapujeme', text: 'Prejdeme proces s vašimi ľuďmi a označíme trasy, na ktorých sa stráca najviac času.' },
+        { title: 'Prepojíme', text: 'Systémy, ktoré už máte, napojíme na jeden stred. Údaj zadáte raz a dostane sa všade, kam má.' },
+        { title: 'Beží to samo', text: 'Bežné prípady prejdú bez zásahu. K človeku sa dostane len to, o čom treba rozhodnúť.' },
+      ],
+    },
     get: [
       'Zmapovaný proces s vyznačenými miestami, kde sa stráca čas.',
       'Návrh zmien zoradený podľa pomeru prínosu a náročnosti.',
@@ -493,6 +511,17 @@ export const services: Service[] = [
       'Chcete vedieť, kde sa AI oplatí a kde je to len módna vlna.',
       'Tím sa topí v dopytoch, e-mailoch alebo objednávkach, ktoré sa vybavujú stále rovnako.',
     ],
+    visual: {
+      kind: 'agent',
+      title: 'Jeden e-mail, štyri kroky',
+      lead: 'Zákazníčka sa pýta, kde má objednávku. Skrolujte a pozrite sa, ako ju AI agent vybaví. Ide o ukážku s vymyslenými údajmi.',
+      items: [
+        { title: 'Prečíta', text: 'Zistí, o čo ide, a vyberie to podstatné: produkt, číslo objednávky, problém.' },
+        { title: 'Dohľadá', text: 'Pozrie sa do e-shopu a ku kuriérovi. Odpoveď stojí na údajoch, nie na odhade.' },
+        { title: 'Pripraví odpoveď', text: 'Napíše ju vaším tónom a podľa pravidiel, ktoré ste mu dali.' },
+        { title: 'Opýta sa človeka', text: 'Vrátenie peňazí schvaľuje človek. Čo smie agent sám, určujete vy.' },
+      ],
+    },
     get: [
       'Prehľad činností s odhadom ušetreného času.',
       'Nastavené pracovné postupy, AI agentov a prepojenie s vašimi nástrojmi.',

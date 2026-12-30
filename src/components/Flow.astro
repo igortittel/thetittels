@@ -1,0 +1,194 @@
+---
+// Automatizácia procesov: spleť ručných prepojení sa pri skrolovaní rozmotá cez jeden stroj uprostred.
+import Scene from './Scene.astro';
+interface Props {
+  title: string;
+  lead: string;
+  items: { title: string; text: string }[];
+}
+const left = ['E-shop', 'E-mail', 'Tabuľka'];
+const right = ['Faktúra', 'Sklad', 'Report'];
+const ys = [-165, 0, 165];
+const teeth = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+
+<Scene id="h-visual" {...Astro.props}>
+  <svg class="flow" viewBox="-300 -215 600 500" data-flow>
+    <g data-lines></g>
+    <g data-packets></g>
+    <g class="gate" data-gate>
+      <path d="M0 78 V218" />
+      <rect x="-62" y="218" width="124" height="50" />
+      <text y="250">Človek</text>
+    </g>
+    <g data-hub>
+      <g data-gear>
+        {teeth.map((a) => <rect class="tooth" x="-9" y="-72" width="18" height="16" transform={`rotate(${a})`} />)}
+        <circle class="body" r="58" />
+        <circle class="hole" r="20" />
+        {[0, 60, 120, 180, 240, 300].map((a) => <circle class="hole" cy="-39" r="6" transform={`rotate(${a})`} />)}
+      </g>
+    </g>
+    {[left, right].map((side, s) => side.map((name, i) => (
+      <g transform={`translate(${s ? 220 : -220} ${ys[i]})`}>
+        <rect class="box" x="-70" y="-29" width="140" height="58" />
+        <text y="8">{name}</text>
+      </g>
+    )))}
+  </svg>
+</Scene>
+
+<script>
+  const NS = 'http://www.w3.org/2000/svg';
+  const YS = [-165, 0, 165];
+  const X = 150;
+  const N = 48;
+  const smooth = (v: number) => {
+    const x = Math.max(0, Math.min(1, v));
+    return x * x * (3 - 2 * x);
+  };
+
+  document.querySelectorAll<SVGSVGElement>('[data-flow]').forEach((svg) => {
+    const lines = svg.querySelector('[data-lines]')!;
+    const packets = svg.querySelector('[data-packets]')!;
+    const hub = svg.querySelector<SVGGElement>('[data-hub]')!;
+    const gear = svg.querySelector<SVGGElement>('[data-gear]')!;
+    const gate = svg.querySelector<SVGGElement>('[data-gate]')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Deväť spojení, každé s každým: raz ako spleť, raz upratane cez stred.
+    const links = YS.flatMap((y0, i) =>
+      YS.map((y1, j) => {
+        const k = i * 3 + j;
+        const line = document.createElementNS(NS, 'polyline');
+        line.setAttribute('class', k % 4 === 0 ? 'link is-busy' : 'link');
+        lines.append(line);
+        const at = (s: number, m: number): [number, number] => {
+          const env = Math.sin(Math.PI * s);
+          const turn = Math.PI * 2 * s * (1 + (k % 3) * 0.5) + k * 1.7;
+          const tx = -X + 2 * X * s + env * Math.sin(turn) * 85;
+          const ty = y0 + (y1 - y0) * smooth(s) + env * Math.cos(turn * 1.1 + k) * 95;
+          const hx = -X + 2 * X * s;
+          const hy = s < 0.5 ? y0 * (1 - smooth(s * 2)) : y1 * smooth(s * 2 - 1);
+          return [tx + (hx - tx) * m, ty + (hy - ty) * m];
+        };
+        return { line, at, k };
+      }),
+    );
+    const dots = links.map(({ k }) => {
+      const dot = document.createElementNS(NS, 'rect');
+      dot.setAttribute('class', 'packet');
+      dot.setAttribute('width', '14');
+      dot.setAttribute('height', '10');
+      packets.append(dot);
+      return { dot, offset: (k * 0.37) % 1 };
+    });
+
+    let merge = 0;
+    let running = 0;
+    let visible = false;
+    let raf = 0;
+
+    const draw = () => {
+      for (const { line, at } of links) {
+        line.setAttribute('points', Array.from({ length: N + 1 }, (_, i) => at(i / N, merge).map((v) => v.toFixed(1)).join(',')).join(' '));
+      }
+      hub.style.opacity = String(Math.min(1, merge * 1.6));
+      hub.setAttribute('transform', `scale(${0.4 + 0.6 * merge})`);
+      gate.style.opacity = String(running);
+      packets.setAttribute('opacity', String(running));
+    };
+    const place = (time: number) => {
+      gear.setAttribute('transform', `rotate(${merge * 120 + (running ? time * 24 : 0)})`);
+      links.forEach(({ at }, i) => {
+        const [x, y] = at((time * 0.16 + dots[i].offset) % 1, merge);
+        dots[i].dot.setAttribute('x', (x - 7).toFixed(1));
+        dots[i].dot.setAttribute('y', (y - 5).toFixed(1));
+      });
+    };
+    const loop = (now: number) => {
+      place(now / 1000);
+      raf = visible && running > 0 && !still ? requestAnimationFrame(loop) : 0;
+    };
+    const wake = () => {
+      if (!raf && visible && running > 0 && !still) raf = requestAnimationFrame(loop);
+    };
+
+    svg.closest('[data-view]')!.addEventListener('scene', (e) => {
+      const { t } = (e as CustomEvent<{ t: number }>).detail;
+      svg.classList.toggle('is-mapped', t >= 1);
+      merge = smooth((t - 1.75) / 0.9);
+      running = smooth((t - 2.8) / 0.4);
+      draw();
+      if (!raf) place(0);
+      wake();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      wake();
+    }).observe(svg);
+    draw();
+    place(0);
+  });
+</script>
+
+<style>
+  .flow {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    overflow: visible;
+  }
+  .flow :global(.link) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    transition:
+      stroke 0.4s,
+      stroke-width 0.4s;
+  }
+  /* Zmapované: vyniknú trasy, na ktorých sa stráca najviac času. */
+  .flow:global(.is-mapped) :global(.link:not(.is-busy)) {
+    stroke: var(--hair);
+  }
+  .flow:global(.is-mapped) :global(.link.is-busy) {
+    stroke-width: 3;
+  }
+  .flow :global(.packet) {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+  .box,
+  .gate rect {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.3;
+  }
+  .gate rect {
+    fill: var(--ink);
+  }
+  .gate text {
+    fill: var(--paper);
+  }
+  .gate path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.3;
+    stroke-dasharray: 5 5;
+  }
+  .tooth,
+  .body {
+    fill: var(--ink);
+  }
+  .hole {
+    fill: var(--paper);
+  }
+  text {
+    fill: var(--ink);
+    font-family: var(--serif);
+    font-size: 25px;
+    text-anchor: middle;
+  }
+</style>

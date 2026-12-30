@@ -28,6 +28,18 @@ export const problems: Problem[] = [
   { id: 'x1', label: 'Niečo iné', phrase: 'riešime niečo iné', services: [] },
 ];
 
+// Oblasti na kolese v prvom kroku. Každý problém okrem „Niečo iné“ patrí práve do jednej.
+export const areas: { name: string; ask: string; problems: string[] }[] = [
+  { name: 'Reklama', ask: 'Čo drhne v reklame?', problems: ['k1', 'k2'] },
+  { name: 'Meranie', ask: 'Čo drhne v meraní?', problems: ['t1', 't2'] },
+  { name: 'Zákazníci', ask: 'Čo drhne pri zákazníkoch?', problems: ['a1', 'a2', 'a3', 'o1', 'o2'] },
+  { name: 'Procesy', ask: 'Čo drhne v procesoch?', problems: ['p1'] },
+  { name: 'AI', ask: 'Čo drhne pri AI?', problems: ['i1', 'i2'] },
+  { name: 'Web', ask: 'Čo drhne na webe?', problems: ['w1', 'w2', 'w3'] },
+  { name: 'Značka', ask: 'Čo drhne pri značke?', problems: ['b1'] },
+  { name: 'Stratégia', ask: 'Čo drhne v stratégii?', problems: ['s1', 's2'] },
+];
+
 export type Role = { id: string; title: string; text: string; services: string[] };
 
 // Rola sa vyberá podľa toho, ktorej sada služieb sa najviac prekrýva s výberom.
@@ -35,7 +47,7 @@ export const roles: Role[] = [
   {
     id: 'ppc',
     title: 'PPC špecialista',
-    text: 'Vezmeme si kampane v Meta a Google Ads. Rozpočet pôjde tam, kde zarába.',
+    text: 'Vezmeme si kampane v Meta, Google aj ChatGPT Ads. Rozpočet pôjde tam, kde zarába.',
     services: ['platene-kampane'],
   },
   {

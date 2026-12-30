@@ -1,0 +1,164 @@
+---
+// AI v praxi: ukážka, ako agent vybaví jeden e-mail. Kreslí sa podľa skrolovania, údaje sú vymyslené.
+import Scene from './Scene.astro';
+interface Props {
+  title: string;
+  lead: string;
+  items: { title: string; text: string }[];
+}
+const reply =
+  'Dobrý deň, Jana, kávovar sme odoslali včera a kuriér ho doručí zajtra do 14:00. Mrzí nás zdržanie, dopravu vám vraciame.';
+---
+
+<Scene id="h-visual" {...Astro.props}>
+  <div class="desk" data-agent>
+    <article class="card mail">
+      <p class="lab">E-mail od zákazníčky</p>
+      <p>
+        Dobrý deň, minulý týždeň som si objednala <mark>kávovar</mark>, číslo <mark>2041</mark>. Ešte{' '}<mark>neprišiel</mark>. Viete mi povedať, kde je? Jana
+      </p>
+      <i class="scan" data-scan></i>
+    </article>
+    <div class="card find" data-find>
+      <p class="lab">E-shop a kuriér</p>
+      <dl>
+        <div data-row><dt>Objednávka 2041</dt><dd>zaplatená</dd></div>
+        <div data-row><dt>Odoslaná</dt><dd>včera</dd></div>
+        <div data-row><dt>Doručenie</dt><dd>zajtra do 14:00</dd></div>
+      </dl>
+    </div>
+    <article class="card reply" data-reply>
+      <p class="lab">Návrh odpovede</p>
+      <p data-type>{reply.split(' ').map((w) => <><span>{w}</span>{' '}</>)}</p>
+      <p class="state" data-state><span>Čaká na schválenie</span><b>Schválil človek</b></p>
+    </article>
+  </div>
+</Scene>
+
+<script>
+  const clamp = (v: number) => Math.max(0, Math.min(1, v));
+  document.querySelectorAll<HTMLElement>('[data-agent]').forEach((desk) => {
+    const marks = [...desk.querySelectorAll<HTMLElement>('mark')];
+    const scan = desk.querySelector<HTMLElement>('[data-scan]')!;
+    const find = desk.querySelector<HTMLElement>('[data-find]')!;
+    const rows = [...desk.querySelectorAll<HTMLElement>('[data-row]')];
+    const reply = desk.querySelector<HTMLElement>('[data-reply]')!;
+    const words = [...desk.querySelectorAll<HTMLElement>('[data-type] span')];
+    const state = desk.querySelector<HTMLElement>('[data-state]')!;
+
+    const show = (el: HTMLElement, v: number) => {
+      el.style.opacity = String(v);
+      el.style.transform = `translateY(${(1 - v) * 1.5}rem)`;
+    };
+    desk.closest('[data-view]')!.addEventListener('scene', (e) => {
+      const { t } = (e as CustomEvent<{ t: number }>).detail;
+      // 1. prečíta: čiara prejde po e-maile a podčiarkne to dôležité
+      const read = clamp((t - 0.15) / 0.65);
+      scan.style.top = `${read * 100}%`;
+      scan.style.opacity = read > 0 && read < 1 ? '1' : '0';
+      marks.forEach((m, i) => m.style.setProperty('--on', `${clamp((read - 0.3 - i * 0.15) / 0.2) * 100}%`));
+      // 2. dohľadá: riadky zo systémov
+      show(find, clamp((t - 0.95) / 0.2));
+      rows.forEach((r, i) => (r.style.opacity = String(clamp((t - 1.2 - i * 0.2) / 0.15))));
+      // 3. pripraví odpoveď slovo po slove
+      show(reply, clamp((t - 1.95) / 0.2));
+      const written = clamp((t - 2.1) / 0.7) * words.length;
+      words.forEach((w, i) => (w.style.opacity = i < written ? '1' : '0'));
+      // 4. človek schváli
+      state.style.opacity = String(clamp((t - 2.85) / 0.1));
+      state.classList.toggle('is-done', t >= 3.35);
+    });
+  });
+</script>
+
+<style>
+  .desk {
+    display: grid;
+    gap: 0.7em;
+    width: min(100%, 34em);
+    font-size: clamp(0.72rem, min(1.95svh, 3.9vw), 1.15rem);
+    line-height: 1.4;
+  }
+  @media (min-width: 56rem) {
+    .desk {
+      font-size: clamp(0.9rem, 2.35svh, 1.4rem);
+    }
+  }
+  .card {
+    position: relative;
+    display: grid;
+    gap: 0.4em;
+    padding: 0.8em 1em;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .find {
+    margin-left: 12%;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .find .lab {
+    color: var(--inv-mid);
+  }
+  mark {
+    color: inherit;
+    font-weight: 620;
+    background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 100% / var(--on, 0%) 2px;
+  }
+  .scan {
+    position: absolute;
+    left: -0.6em;
+    right: -0.6em;
+    height: 2px;
+    background: var(--ink);
+    opacity: 0;
+  }
+  dl {
+    display: grid;
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    padding-block: 0.2em;
+    border-top: 1px solid var(--inv-hair);
+  }
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+  .find,
+  .reply {
+    opacity: 0;
+  }
+  .state {
+    justify-self: end;
+    display: grid;
+    font-size: 0.92em;
+  }
+  .state > * {
+    grid-area: 1 / 1;
+    padding: 0.3em 0.8em;
+    border: 1px dashed var(--mid);
+    text-align: center;
+    transition:
+      opacity 0.3s,
+      transform 0.4s var(--ease);
+  }
+  .state b {
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 620;
+    opacity: 0;
+    transform: scale(1.35) rotate(-4deg);
+  }
+  .state:global(.is-done) span {
+    opacity: 0;
+  }
+  .state:global(.is-done) b {
+    opacity: 1;
+    transform: none;
+  }
+</style>
