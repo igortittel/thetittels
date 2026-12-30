@@ -60,14 +60,9 @@ export const services: Service[] = [
           text: 'Viac podstránok, rezervácie alebo predaj s platbami a dopravou.',
         },
         {
-          title: 'Dohľad nad webom',
-          price: '39 € mesačne',
-          text: 'Pre jednoduchý web: zálohy, kontrola, či web beží, a drobné úpravy do 30 minút mesačne.',
-        },
-        {
           title: 'Správa webu',
-          price: 'od 100 € mesačne',
-          text: 'Pre WordPress a väčšie weby: aktualizácie, zálohy, bezpečnosť a pravidelné úpravy v dohodnutom rozsahu.',
+          price: 'od 99 € mesačne',
+          text: 'Aktualizácie, zálohy, bezpečnosť a pravidelné úpravy. Cena závisí od rozsahu, na ktorom sa dohodneme.',
         },
       ],
     },
@@ -265,7 +260,7 @@ export const services: Service[] = [
       },
       {
         q: 'Čo po kontrole?',
-        a: 'Web sa mení a nové chyby pribúdajú. V rámci správy od 100 € mesačne bez DPH sa postaráme o aktualizácie, zálohy a priebežnú bezpečnosť.',
+        a: 'Web sa mení a nové chyby pribúdajú. V rámci správy od 99 € mesačne bez DPH sa postaráme o aktualizácie, zálohy a priebežnú bezpečnosť.',
       },
       {
         q: 'Spolupracujete s agentúrami?',
