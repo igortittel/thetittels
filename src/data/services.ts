@@ -213,7 +213,7 @@ export const services: Service[] = [
     ],
     focus: {
       title: 'Čo pri kontrole pozeráme',
-      lead: 'Pracujeme s vaším písomným súhlasom a v dohodnutom rozsahu. Automatické nástroje nájdu známe chyby, zvyšok overíme ručne.',
+      lead: 'Pracujeme s vaším písomným súhlasom a v dohodnutom rozsahu. Najprv hľadáme známe chyby, potom prejdeme prístupy, nastavenia a zálohy.',
       cta: { label: 'Mám záujem o kontrolu', href: '/kontakt/?tema=bezpecnost-webu' },
       items: [
         {
